@@ -428,10 +428,12 @@ function clearRoute() {
     rline = null;
   }
   route = null;
+  document.body.classList.remove('routed');
 }
 function draw(r) {
   clearRoute();
   route = r;
+  document.body.classList.add('routed');
   const G = new Geo(['uv', 2]),
     pts = [];
   for (let i = 0; i < r.P.length - 1; i++) {
@@ -593,7 +595,7 @@ const RIDE = {
   croc: ['Crocodile', 'W to swim, Shift to go faster, A and D or the mouse to steer. It stays in the lake.'],
 };
 function dock() {
-  for (const b of $('modes').children) {
+  for (const b of [...$('modes').children, ...$('barmodes').children]) {
     b.setAttribute('aria-pressed', b.dataset.m === mode);
     if (b.dataset.m === 'cycle') b.querySelector('span').textContent = RIDE[P?.on?.k]?.[0] || 'Cycle';
   }
@@ -616,8 +618,46 @@ function dock() {
 // the round buttons under the right thumb: only those that would do something right now
 function thumbs() {
   const k = P?.on?.k;
-  $('fist').hidden = !(mobile && mode === 'walk' && !P.wet && !P.tree);
-  $('jump').hidden = !(mobile && foot() && !P.wet && !P.tree && k !== 'car' && k !== 'croc');
+  hints();
+  if (!mobile) return;
+  $('fist').hidden = !(mode === 'walk' && !P.wet && !P.tree && (fight.close() || fight.busy));
+  $('jump').hidden = !(foot() && !P.wet && !P.tree && k !== 'car' && k !== 'croc');
+}
+// ---- the see-through controls on a computer: ways to get around, and the keys that do something right now. H hides them
+const BAR = 'iitb-campus-bar';
+let barOn = true,
+  hinted = '';
+try {
+  barOn = localStorage.getItem(BAR) !== '0';
+} catch {}
+function hints() {
+  if (mobile) return;
+  const k = P?.on?.k,
+    L = [],
+    go = P?.on ? 'Steer' : 'Move';
+  if (mode === 'map') L.push(['Drag', 'Move'], ['Right-drag', 'Turn'], ['Scroll', 'Zoom']);
+  else if (mode === 'drone') L.push(['W A S D', 'Fly'], ['E Q', 'Up, down'], ['Shift', 'Faster']);
+  else if (foot()) {
+    if (P.tree) L.push(['W S', 'Climb']);
+    else {
+      L.push(['W A S D', P.wet ? 'Swim' : go], ['Shift', P.wet || P.on ? 'Faster' : 'Run']);
+      if (k === 'car') L.push(['Space', 'Hand brake']);
+      else if (!P.wet && k !== 'croc') L.push(['Space', 'Jump', 'jump']);
+      if (!P.on && !P.wet) L.push(['F', 'Punch']);
+    }
+  }
+  if (LENS[mode]) L.push(['V', LENS[mode][1 - lens[mode]], 'view']);
+  L.push(['/', 'Find a place', 'find'], ['H', 'Hide these', 'hide']);
+  const h = L.map(([a, b, c]) => (c ? `<button data-h="${c}"><kbd>${a}</kbd>${b}</button>` : `<span><kbd>${a}</kbd>${b}</span>`)).join('');
+  if (h !== hinted) $('barkeys').innerHTML = hinted = h;
+}
+function bar(on) {
+  barOn = on;
+  $('dockbar').classList.toggle('off', !on);
+  document.body.classList.toggle('bar', on && !mobile);
+  try {
+    localStorage.setItem(BAR, on ? '1' : '0');
+  } catch {}
 }
 // ---- the menu, and who has the mouse. Click once and the mouse turns your head; Esc gives it back
 const menuOpen = () => !$('menu').hidden,
@@ -1252,6 +1292,10 @@ function inputs() {
       if (!e.repeat) swing();
       return;
     }
+    if (e.code === 'KeyH' && !mobile && !e.repeat) {
+      bar(!barOn);
+      return;
+    }
     if (e.code === 'KeyV' && !e.repeat) {
       if (LENS[mode]) setLens(1 - lens[mode]);
       return;
@@ -1289,7 +1333,9 @@ function inputs() {
     };
     b.onpointerup = b.onpointercancel = () => (altK = 0);
   }
-  $('modes').onclick = (e) => {
+  $('barmodes').innerHTML = $('modes').innerHTML;
+  bar(barOn);
+  $('modes').onclick = $('barmodes').onclick = (e) => {
     const m = e.target.closest('button')?.dataset.m;
     if (m && m !== mode) setMode(m);
     menu(false);
@@ -1300,6 +1346,17 @@ function inputs() {
     if (mode !== 'map') setMode('map');
     menu(false);
     $('q').focus();
+  };
+  $('barkeys').onclick = (e) => {
+    const h = e.target.closest('button')?.dataset.h;
+    if (!h) return;
+    if (h === 'find') return search();
+    h === 'jump' ? jump() : h === 'view' ? setLens(1 - lens[mode]) : bar(false);
+    grab();
+  };
+  $('barshow').onclick = () => {
+    bar(true);
+    grab();
   };
   $('menub').onclick = () => menu(true);
   $('menux').onclick = () => {
@@ -1744,7 +1801,7 @@ function render(first) {
     labels();
     doubt.draw(cam, mode !== 'map' && mode !== 'drone');
   }
-  if (!m && lodT % 2) mini();
+  if (!m && lodT % 2 && (!mobile || route)) mini();
 }
 function loop(now) {
   requestAnimationFrame(loop);

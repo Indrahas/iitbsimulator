@@ -30,6 +30,7 @@ The camera behind you is a boom tested against walls and ground every frame (`js
 | F, or the fist button | Punch, on foot. Keep pressing for a combination, or hit while running. People reel, fall, flee or hit back |
 | Space, or the arrow button | Jump, also on a cycle, a scooter and most animals |
 | 1 to 5 | Walk, cycle, tum-tum, drone, map |
+| H | Hides or shows the see-through buttons on a computer |
 | Mouse | Looks around, no button held. Click once to keep it in the game, Esc lets go and opens the menu |
 | `moodi` | Cheat code: the Mood Indigo guest list turns up. Type it again to send them off. On a phone, go to Map and type it in the search box |
 

@@ -547,6 +547,15 @@ export function makeFight(scene, P, life, parked) {
     for (const w of life.folk?.list || []) see(w, w.g.position);
     return b;
   }
+  // is there anybody a punch could reach in a step or two? (the fist button on a phone shows only then)
+  const close = () => {
+    for (const L of [life.agents, life.crew?.list || [], life.folk?.list || []])
+      for (const o of L) {
+        const g = o.g.position;
+        if (o.p && !o.prof && up(o) && o.g.visible && abs(g.x - P.x) < 3.5 && abs(g.z - P.z) < 3.5 && abs(g.y - P.y) < 1.5) return true;
+      }
+    return false;
+  };
   const can = () => P.g.visible && !P.on && !P.wet && !P.tree && !P.air && !P.ko;
   function punch() {
     if (!can()) return false;
@@ -738,6 +747,7 @@ export function makeFight(scene, P, life, parked) {
     ko,
     hurt,
     Y,
+    close,
     get busy() {
       return Y.k > 0 || Y.gd > 0 || Y.rt < REEL;
     },

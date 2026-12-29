@@ -186,7 +186,7 @@
       }
       #side {
         position: fixed;
-        left: 122px;
+        left: 158px;
         top: 14px;
         width: 312px;
         max-height: calc(100% - 100px);
@@ -390,12 +390,140 @@
       }
       #menub svg,
       #modes svg,
+      #barmodes svg,
       #jump svg {
         fill: none;
         stroke: currentColor;
         stroke-width: 2;
         stroke-linecap: round;
         stroke-linejoin: round;
+      }
+      #menub span {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      #menub span::before {
+        content: 'Menu';
+      }
+      .touch #menub span::before {
+        content: 'Controls';
+      }
+      /* the see-through controls of a computer. No blur: it would cost frames over a moving picture */
+      #dockbar {
+        position: fixed;
+        left: 14px;
+        bottom: 14px;
+        width: min(400px, calc(50% - 150px));
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        pointer-events: none;
+      }
+      #barmodes,
+      #barkeys {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      #dockbar button,
+      #dockbar span {
+        color: #fff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+      }
+      #dockbar button {
+        pointer-events: auto;
+      }
+      #barmodes button,
+      #barkeys > *,
+      #barshow {
+        background: rgba(14, 26, 22, 0.42);
+        transition: background 0.15s;
+      }
+      #dockbar button:hover {
+        background: rgba(14, 26, 22, 0.72);
+      }
+      #barmodes button {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: 1px;
+        width: 64px;
+        height: 52px;
+        border-radius: 11px;
+        font-weight: 600;
+        font-size: 12.5px;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      #barmodes svg {
+        width: 23px;
+        height: 23px;
+        stroke-width: 1.8;
+      }
+      #barmodes kbd {
+        position: absolute;
+        right: 5px;
+        top: 2px;
+        min-width: 0;
+        padding: 0;
+        background: none;
+        font-size: 12px;
+        line-height: 16px;
+      }
+      #barmodes button[aria-pressed='true'],
+      #barmodes button[aria-pressed='true']:hover {
+        background: rgba(28, 90, 156, 0.82);
+      }
+      #barkeys > *,
+      #barshow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 28px;
+        padding: 0 9px 0 5px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      #dockbar kbd {
+        color: #fff;
+      }
+      #barkeys kbd,
+      #barshow kbd {
+        background: rgba(255, 255, 255, 0.2);
+        line-height: 19px;
+      }
+      #dockbar.off :is(#barmodes, #barkeys),
+      #dockbar:not(.off) #barshow,
+      .touch #dockbar,
+      body:has(#talk:not([hidden])) #dockbar,
+      body:has(#menu:not([hidden])) #dockbar {
+        display: none;
+      }
+      @media (max-width: 1240px) {
+        .bar #toast {
+          bottom: 170px;
+        }
+      }
+      @media (max-width: 1000px) {
+        #dockbar {
+          width: calc(50% - 130px);
+        }
+        #barmodes button {
+          width: 53px;
+          height: 46px;
+          font-size: 11.5px;
+        }
+        .bar #toast {
+          left: auto;
+          right: 14px;
+          bottom: 90px;
+          transform: none;
+          max-width: 300px;
+        }
       }
       #menu {
         position: fixed;
@@ -682,8 +810,8 @@
         width: 124px;
         height: 124px;
         border-radius: 50%;
-        background: rgba(250, 250, 240, 0.28);
-        border: 2px solid rgba(255, 255, 255, 0.6);
+        background: rgba(250, 250, 240, 0.14);
+        border: 2px solid rgba(255, 255, 255, 0.4);
         touch-action: none;
       }
       #alt {
@@ -697,7 +825,7 @@
         width: 56px;
         height: 56px;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.88);
+        background: rgba(255, 255, 255, 0.55);
         color: #1d2623;
         font-size: 20px;
         touch-action: none;
@@ -710,7 +838,7 @@
         height: 54px;
         margin: -27px;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.88);
+        background: rgba(255, 255, 255, 0.5);
       }
       #about {
         position: fixed;
@@ -772,10 +900,10 @@
       }
       #fist {
         position: fixed;
-        right: 104px;
+        right: calc(max(20px, env(safe-area-inset-right)) + 74px);
         bottom: max(26px, env(safe-area-inset-bottom));
-        width: 58px;
-        height: 58px;
+        width: 52px;
+        height: 52px;
         display: grid;
         place-items: center;
         border-radius: 50%;
@@ -788,12 +916,12 @@
         position: fixed;
         right: max(20px, env(safe-area-inset-right));
         bottom: max(26px, env(safe-area-inset-bottom));
-        width: 72px;
-        height: 72px;
+        width: 62px;
+        height: 62px;
         display: grid;
         place-items: center;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.55);
         color: #1d2623;
         box-shadow: 0 6px 20px rgba(10, 25, 20, 0.35);
         touch-action: none;
@@ -1026,7 +1154,7 @@
       .touch #act {
         left: auto;
         right: max(20px, env(safe-area-inset-right));
-        bottom: calc(max(26px, env(safe-area-inset-bottom)) + 88px);
+        bottom: calc(max(26px, env(safe-area-inset-bottom)) + 76px);
         transform: none;
         padding: 0 18px;
         min-height: 54px;
@@ -1045,7 +1173,11 @@
       }
       .touch.moving #toast {
         bottom: auto;
-        top: 128px;
+        top: 74px;
+      }
+      /* the small map only comes up when there is a line to follow; otherwise it is under Controls */
+      .touch:not(.routed) #mini {
+        display: none;
       }
       .touch.moving:has(#hud:not([hidden])) #toast {
         top: 166px;
@@ -1067,6 +1199,9 @@
         display: none;
       }
       @media (max-width: 760px) {
+        body:not(.moving) #menub span {
+          display: none;
+        }
         #side {
           left: 72px;
           right: 10px;
@@ -1099,11 +1234,11 @@
           border-radius: 18px 18px 0 0;
         }
         #mini {
-          width: 96px;
-          height: 96px;
+          width: 84px;
+          height: 84px;
         }
         #tour {
-          top: 122px;
+          top: 74px;
         }
         #hud {
           top: 76px;
@@ -1154,6 +1289,9 @@
         .touch.moving #toast {
           top: 12px;
         }
+        .touch.moving:has(#hud:not([hidden])) #toast {
+          top: 92px;
+        }
       }
     </style>
     <script type="importmap">
@@ -1169,7 +1307,7 @@
     <canvas id="view" aria-label="3D map of the IIT Bombay campus"></canvas>
     <div id="labels"></div>
     <button id="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><kbd>Esc</kbd>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span></span><kbd>Esc</kbd>
     </button>
     <div id="side">
       <section class="panel" id="find">
@@ -1217,6 +1355,11 @@
       <p></p>
       <div class="row"><button class="btn go" id="tournext"></button><button class="btn" id="tourskip"></button></div>
     </section>
+    <div id="dockbar" role="group" aria-label="Controls">
+      <div id="barmodes"></div>
+      <div id="barkeys"></div>
+      <button id="barshow"><kbd>H</kbd>Show controls</button>
+    </div>
     <aside class="panel" id="menu" hidden aria-label="Menu">
       <header>
         <h1>IITB virtual campus<small>आई आई टी मुंबई, पवई</small></h1>
@@ -1290,6 +1433,8 @@
           <dd>Walk, cycle, tum-tum, drone, map</dd>
           <dt><kbd>V</kbd></dt>
           <dd>Change the view</dd>
+          <dt><kbd>H</kbd></dt>
+          <dd>Hide or show the buttons at the bottom left</dd>
           <dt><kbd>/</kbd></dt>
           <dd>Find a place</dd>
           <dt><kbd>Esc</kbd></dt>
@@ -1325,8 +1470,9 @@
         <li><b>Tum-tum</b>: sit back while the shuttle does its round. Ride in your seat or watch from outside.</li>
       </ul>
       <p>
-        Keys 1 to 5 pick one of them, or use the menu at the top left. V switches between the two views of each mode. The camera behind you
-        is kept clear of walls: it swings aside, then moves closer, and in a tight gap it drops into your eyes until there is room again.
+        Keys 1 to 5 pick one of them, or use the buttons at the bottom left (on a phone: Controls, top left). H hides those buttons. V
+        switches between the two views of each mode. The camera behind you is kept clear of walls: it swings aside, then moves closer, and
+        in a tight gap it drops into your eyes until there is room again.
       </p>
       <h3>Places you can walk into</h3>
       <ul>

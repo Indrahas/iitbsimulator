@@ -33,10 +33,10 @@ const STEPS = (touch) => [
     ok: (d) => d.acted > 0,
   },
   {
-    h: 'Everything else is in the menu',
+    h: 'Everything else',
     p: touch
-      ? 'Top left: cycle, tum-tum, drone, map, time of day, monsoon and the 8:30 dash.'
-      : 'Press <b>Esc</b>. Or use the number keys: <b>1</b> walk, <b>2</b> cycle, <b>3</b> tum-tum, <b>4</b> drone, <b>5</b> map.',
+      ? 'Tap <b>Controls</b>, top left: cycle, tum-tum, drone, map, time of day, monsoon and the missions.'
+      : 'The keys are at the <b>bottom left</b>, and <b>H</b> hides them. Press <b>Esc</b> for time of day, monsoon and the missions.',
     ok: (d) => d.menu > 0,
   },
   {
