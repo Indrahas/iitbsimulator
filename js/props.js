@@ -1,6 +1,7 @@
 // Street furniture and big infrastructure at their OpenStreetMap positions, plus parked cycles, cars and the campus wall.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { split } from './split.js';
 import { D, ground, farGround, rng, lampLit, Geo, col, mobile, buildingAt, lakeAt, X0, X1, Z0, Z1 } from './core.js';
 import { onRoad, resample, obb } from './world.js';
 import { box, circle, drop, near as solidNear } from './solid.js';
@@ -369,6 +370,7 @@ export function makeProps(scene) {
   for (const m of [sm, fm]) {
     m.castShadow = m.receiveShadow = true;
     scene.add(m);
+    split(scene, m, 700);
   }
   // parked cycles at the stands and hostels, cars and scooters in the lots
   const M = new THREE.Matrix4(),
@@ -538,6 +540,7 @@ export function makeProps(scene) {
     );
   }
   // parked cycles and scooters: a good model close by, a simple one further off. You can take one and leave it anywhere
+  const FAR = (mobile ? 260 : 420) ** 2;
   const fleet = (k, near, far, a, o, w, l) => {
     const N = a.length + 60,
       C = mobile ? 20 : 64,
@@ -594,8 +597,9 @@ export function makeProps(scene) {
           f = 0;
         for (const q of L) {
           const d = (q.x - cam.x) ** 2 + (q.z - cam.z) ** 2,
-            t = d < 900 && n < C ? A : Z,
-            i = t === A ? n++ : f++;
+            t = d < 900 && n < C ? A : Z;
+          if (d > FAR) continue; // too small to see from there
+          const i = t === A ? n++ : f++;
           if (i >= (t === A ? C : N)) continue;
           t.setMatrixAt(i, q.m);
           t.setColorAt(i, q.c);

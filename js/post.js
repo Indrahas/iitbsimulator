@@ -1,11 +1,11 @@
 // Final image: HDR render, contact shadows from depth, glow, sun shafts, film curve and light colour grading.
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { U, mobile } from './core.js';
+import { U, lite } from './core.js';
 const VS = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
 export function makePost(R) {
   const T = (o = {}) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false, ...o });
-  const hdr = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: mobile ? 0 : 4 });
+  const hdr = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: lite ? 0 : 4 });
   hdr.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
   const ao = T({ type: THREE.UnsignedByteType }),
     ao2 = T({ type: THREE.UnsignedByteType }),

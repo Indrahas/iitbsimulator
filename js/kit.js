@@ -58,8 +58,12 @@ class Buf {
       for (const q of lamps) {
         const dy = q[1] - y;
         if (dy < -0.5 || dy > 5) continue;
-        const d = hypot(q[0] - x, dy * 0.8, q[2] - z);
-        if (d < q[3]) s += (1 - d / q[3]) ** 2 * q[4];
+        const dx = q[0] - x,
+          dz = q[2] - z,
+          d2 = dx * dx + dy * dy * 0.64 + dz * dz;
+        if (d2 >= q[3] * q[3]) continue;
+        const d = Math.sqrt(d2);
+        s += (1 - d / q[3]) ** 2 * q[4];
       }
       l[i * 2 + 1] = min(1.2, s);
     }

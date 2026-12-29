@@ -30,6 +30,22 @@ for (const [, f, n] of (list?.[1] || '').matchAll(/'([^']+)': ?(\d+)/g)) {
   const size = fs.existsSync(path.join(ROOT, f)) ? fs.statSync(path.join(ROOT, f)).size : 'missing';
   if (size !== +n) bad.push(`js/core.js says ${f} has ${n} bytes, it is ${size}`);
 }
+// index.html asks for every module and data file early: the list has to match
+{
+  const seen = new Set(),
+    go = (f) => {
+      if (seen.has(f)) return;
+      seen.add(f);
+      for (const [, m] of read(f).matchAll(/(?:from|import)\s*\(?'(\.[^']+)'/g)) go(path.posix.join(path.posix.dirname(f), m));
+    };
+  go('js/main.js');
+  for (const [, f] of (list?.[1] || '').matchAll(/'([^']+)': ?\d+/g)) seen.add(f);
+  const early = new Set(
+    [...read('index.html').matchAll(/<link rel="(?:modulepreload|preload)"[^>]*? href="((?:js|data|tex)\/[^"]+)"/g)].map((m) => m[1]),
+  );
+  for (const f of seen) if (!early.has(f)) bad.push(`index.html does not ask for ${f} early: add a line to the list in its head`);
+  for (const f of early) if (!seen.has(f)) bad.push(`index.html asks for ${f}, which nothing uses`);
+}
 for (const f of all.filter((f) => /\.(m?js|json|html|md|py|yml|txt)$/.test(f)))
   if (/(?<![\w.~-])\/(Users|home)\/\w|[A-Z]:\\Users\\|-----BEGIN [A-Z ]*PRIVATE KEY/.test(read(f).replace(/^.*-----BEGIN \[.*$/m, '')))
     bad.push(`${f}: holds a personal folder path or a key`);

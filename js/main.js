@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
-import { D, U, load, ground, farGround, buildingAt, slug, mobile, calm, Geo, col, X0, Z0, X1, Z1, WX, WZ } from './core.js';
+import { D, U, load, ground, farGround, buildingAt, slug, mobile, lite, weak, calm, Geo, col, X0, Z0, X1, Z1, WX, WZ } from './core.js';
 import { makeWorld, ribbon, shadeAt, onRoad } from './world.js';
 import { makeBuildings } from './buildings.js';
 import { makeTrees, makeGrass } from './trees.js';
@@ -24,6 +24,7 @@ import { makeProfs } from './profs.js';
 import { makeTalk } from './talk.js';
 import { makeTour, toured } from './tour.js';
 import { makeMissions } from './missions.js';
+import { makeSound } from './sound.js';
 const $ = (i) => document.getElementById(i),
   esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const CAT = {
@@ -104,7 +105,8 @@ let sel = null,
   talk,
   boards,
   route = null,
-  q = mobile ? 0 : 2,
+  q = lite ? 0 : 2,
+  sound = null,
   quest = null, // the missions: js/missions.js
   drag = null;
 const lens = { map: 0, walk: 1, cycle: 1, ride: 0 },
@@ -224,11 +226,44 @@ const FOV = () =>
     cycle: lens.cycle ? 58 : 70,
     ride: lens.ride ? 56 : 72,
   })[mode];
-let budget = mobile ? 1.1e6 : 2.5e6; // pixels drawn per frame, lowered on slow machines
+// How much is drawn: [detail, sharpness]. It starts at the level that ran well last time and moves with the speed measured in pace()
+const LEVELS = lite
+  ? [
+      [0, 1],
+      [0, 0.84],
+      [0, 0.7],
+      [0, 0.58],
+    ]
+  : [
+      [2, 1],
+      [1, 1],
+      [1, 0.82],
+      [0, 0.82],
+      [0, 0.68],
+      [0, 0.55],
+    ];
+const KEEP = 'iitb-speed-' + (lite ? 'lite' : 'full');
+let level = (() => {
+  try {
+    return Math.min(LEVELS.length - 1, Math.max(0, localStorage.getItem(KEEP) | 0));
+  } catch {
+    return 0;
+  }
+})();
+const budget = mobile ? 1.1e6 : weak ? 1.3e6 : 2.5e6; // most pixels per frame
+function setLevel(n) {
+  level = n;
+  q = LEVELS[n][0];
+  grass.userData.thin(lite ? [1, 1, 0.8, 0.6][n] : [1, 0.75, 0.75, 0.5, 0.5, 0.4][n]);
+  size();
+  try {
+    localStorage.setItem(KEEP, n);
+  } catch {}
+}
 const size = () => {
   const w = innerWidth,
     h = innerHeight;
-  R.setPixelRatio(Math.min(devicePixelRatio, 1.5, Math.sqrt(budget / (w * h))));
+  R.setPixelRatio(Math.min(devicePixelRatio, 1.5, Math.sqrt(budget / (w * h))) * LEVELS[level][1]);
   const k = R.getPixelRatio();
   R.setSize(w, h, false);
   post.resize(Math.round(w * k), Math.round(h * k));
@@ -647,7 +682,7 @@ function hints() {
     }
   }
   if (LENS[mode]) L.push(['V', LENS[mode][1 - lens[mode]], 'view']);
-  L.push(['/', 'Find a place', 'find'], ['H', 'Hide these', 'hide']);
+  L.push(['/', 'Find a place', 'find'], ['M', sound?.on ? 'Sound off' : 'Sound on', 'sound'], ['H', 'Hide these', 'hide']);
   const h = L.map(([a, b, c]) => (c ? `<button data-h="${c}"><kbd>${a}</kbd>${b}</button>` : `<span><kbd>${a}</kbd>${b}</span>`)).join('');
   if (h !== hinted) $('barkeys').innerHTML = hinted = h;
 }
@@ -909,6 +944,11 @@ function setRain(v) {
   st.rain = W.rainOn = v;
   $('rain').setAttribute('aria-checked', v);
   W.setHour(st.hour);
+}
+function setSound(v) {
+  sound.set(v);
+  $('sound').setAttribute('aria-checked', v);
+  hints();
 }
 // ---- labels
 const LB = [];
@@ -1321,6 +1361,10 @@ function inputs() {
       bar(!barOn);
       return;
     }
+    if (e.code === 'KeyM' && !e.repeat) {
+      setSound(!sound.on);
+      return;
+    }
     if (e.code === 'KeyV' && !e.repeat) {
       if (LENS[mode]) setLens(1 - lens[mode]);
       return;
@@ -1377,6 +1421,7 @@ function inputs() {
     const h = e.target.closest('button')?.dataset.h;
     if (!h) return;
     if (h === 'find') return search();
+    if (h === 'sound') return setSound(!sound.on);
     h === 'jump' ? jump() : h === 'view' ? setLens(1 - lens[mode]) : bar(false);
     grab();
   };
@@ -1402,6 +1447,8 @@ function inputs() {
     jump();
   };
   $('rain').onclick = () => setRain(!st.rain);
+  $('sound').onclick = () => setSound(!sound.on);
+  $('sound').setAttribute('aria-checked', sound.on);
   $('dash').onclick = () => {
     menu(false);
     quest.on?.k === 'dash' ? quest.end() : quest.dash();
@@ -1597,11 +1644,6 @@ function cheat() {
 // ---- loop
 let last = performance.now(),
   t = 0,
-  fr = 0,
-  slow = 0,
-  fast = 0,
-  drops = 0,
-  acc = 0,
   lodT = 0;
 const pv = new THREE.Vector3(),
   fw = new THREE.Vector3(),
@@ -1803,6 +1845,7 @@ function step(dt) {
   }
   step.ex = ex;
   W.tick(dt, cam);
+  sound.tick(dt);
   routeMat.map.offset.y = (-t * 0.9) % 1;
 }
 function render(first) {
@@ -1837,30 +1880,49 @@ function loop(now) {
   const dt = Math.min(0.05, raw);
   step(dt);
   render();
-  acc += raw;
-  if (++fr === 60) {
-    const f = fr / acc;
-    fr = acc = 0;
-    if (document.hidden) slow = 0;
-    else if (f < 27) {
-      fast = 0;
-      if (++slow > 1) {
-        slow = 0;
-        if (q > 0) {
-          q--;
-          drops++;
-        } else if (budget > 7e5) {
-          budget *= 0.75;
-          size();
-          render();
-        }
-      }
-    } else {
-      slow = 0;
-      if (f > 56 && q < (mobile ? 0 : 2) && drops < 3 && ++fast > 3) {
-        fast = 0;
-        q++;
-      }
+  pace(raw);
+}
+// Every 45 frames: too slow, one level down; smooth for a while, one level up again
+const PACE = { sum: 0, n: 0, slow: 0, fast: 0, from: null, idle: 0, stuck: false, wait: 2, bad: LEVELS.length, cool: 20 };
+function pace(raw) {
+  const p = PACE;
+  if (document.hidden) return void (p.sum = p.n = 0);
+  p.sum += Math.min(raw, 0.25);
+  if (++p.n < 45) return;
+  const f = p.n / p.sum;
+  p.sum = p.n = 0;
+  if (p.wait > 0) return void p.wait--; // the first moments, and those after a change, say nothing
+  if (p.from) {
+    // did the last step down help? Some phones hold every page at 30 pictures a second to save power: then give the sharpness back
+    if (f < p.from.f * 1.07) p.idle++;
+    else p.idle = 0;
+    const back = p.idle >= 2 && f > 25 ? p.from.top : null;
+    p.from = null;
+    if (back !== null) {
+      p.stuck = true;
+      p.wait = 1;
+      return setLevel(back);
+    }
+  }
+  if (f < (p.stuck ? 25 : 46)) {
+    p.fast = 0;
+    if (++p.slow > 1 && level < LEVELS.length - 1) {
+      p.slow = 0;
+      p.from = { f, top: p.idle ? p.top : level };
+      p.top = p.from.top;
+      p.bad = level;
+      p.stuck = false;
+      p.wait = 1;
+      setLevel(Math.min(LEVELS.length - 1, level + (f < 28 ? 2 : 1))); // far too slow: two at once
+    }
+  } else {
+    p.slow = 0;
+    // a level that was too slow before gets another chance only after a long smooth stretch, longer every time
+    if (f > 56 && level > 0 && ++p.fast > (level - 1 === p.bad ? p.cool : 6)) {
+      if (level - 1 === p.bad) p.cool *= 2;
+      p.fast = 0;
+      p.wait = 1;
+      setLevel(level - 1);
     }
   }
 }
@@ -1882,33 +1944,40 @@ function begin() {
 async function start(prev) {
   try {
     boot3d();
-    await load((f) => ($('bar').style.width = f * 70 + '%'));
-    prepare();
-    const nap = (m, p) => {
-      $('bootmsg').textContent = m;
-      $('bar').style.width = p + '%';
-      return new Promise((r) => setTimeout(r, 20));
+    // a breath between two jobs, so that the loading screen keeps moving
+    let busy = performance.now();
+    const nap = async (p, m) => {
+      boot.to(p, m);
+      if (!m && performance.now() - busy < 40) return;
+      if (!document.hidden) await new Promise((r) => (requestAnimationFrame(() => setTimeout(r)), setTimeout(r, 120)));
+      busy = performance.now();
     };
-    await nap('Pouring concrete and filling Powai Lake', 76);
+    await load((f) => boot.to(f * 0.5));
+    await nap(0.51, 'Shaping the ground');
+    prepare();
+    await nap(0.53);
     index();
     W = makeWorld(scene);
-    await nap('Raising the hostels and a slice of Mumbai', 82);
+    await nap(0.57, 'Putting up the buildings');
     B = makeBuildings(scene);
-    await nap('Opening the doors', 84);
-    raise(scene);
-    await nap('Parking the cycles', 86);
+    await nap(0.61);
+    await raise(scene, (k) => nap(0.61 + k * 0.19));
+    await nap(0.8, 'Laying out the streets');
     streets = makeStreets(scene);
+    await nap(0.82);
     props = makeProps(scene);
-    await nap(`Planting ${mobile ? '55,000' : '108,000'} trees and shrubs`, 90);
+    await nap(0.84, 'Planting the trees');
     T = makeTrees(scene, R);
     grass = makeGrass(scene);
-    await nap('Waking everyone up for the 8:30', 97);
+    await nap(0.87, 'Bringing people in');
     graph = makeGraph();
     for (const p of W.posts) circle(...p);
     lake = makeLake(scene);
     P = makePlayer(scene, { trees: T, parked: props.parked, lake });
+    await nap(0.88);
     life = makeLife(scene, graph, find, P);
     crew = life.crew = makeCrew(scene, P);
+    await nap(0.91);
     boards = makeProfs(scene, items);
     life.folk = makeFolk(scene, P, items, graph);
     life.folk.onSalute = () =>
@@ -1930,8 +1999,10 @@ async function start(prev) {
         talk.pop(a, { t: s, g }, 2.4);
       };
     }
+    await nap(0.94);
     fight = P.fight = life.fight = makeFight(scene, P, life, props.parked);
-    fight.onHit = (o) => {
+    fight.onHit = (o, big) => {
+      sound.hit(big);
       talk.hurt(o);
       once(
         'hit',
@@ -1939,7 +2010,10 @@ async function start(prev) {
         6200,
       );
     };
-    fight.onDown = () => once('down', '<strong>You have been floored</strong>Give it a moment, you will get up again.');
+    fight.onDown = () => {
+      sound.hit(true);
+      once('down', '<strong>You have been floored</strong>Give it a moment, you will get up again.');
+    };
     V = makeViews(cam);
     talk = makeTalk({ P, cam, life, items, graph, draw, clearRoute, say: (h) => toast(h), now: () => st, box: $('talk'), boards });
     quest = makeMissions({
@@ -1968,6 +2042,8 @@ async function start(prev) {
       dist,
       esc,
     });
+    await nap(0.96);
+    sound = makeSound({ P, cam, now: () => st, mode: () => mode });
     makeLabels();
     doubt.setup((q) => {
       $('about').hidden = true;
@@ -1979,7 +2055,7 @@ async function start(prev) {
     tour = makeTour({ box: $('tour'), touch: mobile, did });
     inputs();
     dock();
-    size();
+    setLevel(level);
     st.rain = !!prev?.rain;
     W.rainOn = st.rain;
     $('rain').setAttribute('aria-checked', st.rain);
@@ -1995,14 +2071,21 @@ async function start(prev) {
       begin();
     }
     step(0.001);
+    // the graphics card prepares its programs in the background; doing it here also means no jerk when something new comes into view
+    await nap(0.97, 'Almost there');
+    R.setRenderTarget(post.hdr);
+    await Promise.race([R.compileAsync(scene, cam).catch(() => {}), new Promise((r) => setTimeout(r, 2500))]);
+    R.setRenderTarget(null);
+    await nap(0.99);
     render(true);
     requestAnimationFrame((n) => {
       last = n;
       loop(n);
+      requestAnimationFrame(() => boot.done()); // the picture is really there
     });
-    $('boot').style.opacity = 0;
-    $('boot').style.pointerEvents = 'none'; // a tap in the first second must reach the map
-    setTimeout(() => $('boot').remove(), 750);
+    // a phone may take the graphics memory away while you are in another app
+    $('view').addEventListener('webglcontextlost', (e) => e.preventDefault());
+    $('view').addEventListener('webglcontextrestored', () => location.reload());
     window.claude?.hot?.snapshot?.(() => ({
       hour: live ? null : st.hour,
       rain: st.rain,
@@ -2062,6 +2145,15 @@ async function start(prev) {
       R,
       roofAt,
       keys,
+      get level() {
+        return level;
+      },
+      setLevel,
+      pace,
+      get sound() {
+        return sound;
+      },
+      setSound,
       set q(v) {
         q = v;
       },
@@ -2080,9 +2172,11 @@ async function start(prev) {
     };
   } catch (e) {
     console.error(e);
-    $('bootmsg').textContent = /WebGL/i.test(e.message)
-      ? 'This map needs WebGL, which this browser has switched off.'
-      : 'The map did not load. Reload the page to try again. (' + e.message + ')';
+    boot.fail(
+      /WebGL/i.test(e.message)
+        ? 'This map needs WebGL, which this browser has switched off.'
+        : 'The map did not load. Try again. (' + e.message + ')',
+    );
   }
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);

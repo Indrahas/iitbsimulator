@@ -1,5 +1,6 @@
 // Extruded footprints with procedural facades. One mesh for campus, one for the neighbourhood.
 import * as THREE from 'three';
+import { split } from './split.js';
 import { D, U, GL, ground, farGround, rng, lampLit, Geo, col, mobile, buildingAt, pixels } from './core.js';
 import { obb, resample, SURF, onRoad } from './world.js';
 import { box as solid } from './solid.js';
@@ -380,6 +381,8 @@ export function makeBuildings(scene) {
       r = new THREE.Mesh(R.build(), rm);
     w.castShadow = r.castShadow = w.receiveShadow = r.receiveShadow = true;
     scene.add(w, r);
+    split(scene, w, 450, true);
+    split(scene, r, 450, true);
     if (camp) {
       out.walls = w;
       out.roofs = r;
@@ -388,6 +391,7 @@ export function makeBuildings(scene) {
   const trim = new THREE.Mesh(X.build(), trimMat());
   trim.castShadow = trim.receiveShadow = true;
   scene.add(trim);
+  split(scene, trim, 450);
   nameBoards(scene, boards);
   if (!D.ownCorridor) corridor(scene);
   const M = new THREE.Matrix4(),
@@ -578,10 +582,12 @@ function city(scene) {
   g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(T, 2));
   g.setIndex(I);
-  const ib = new THREE.InstancedInterleavedBuffer(a, 8);
-  g.setAttribute('iA', new THREE.InterleavedBufferAttribute(ib, 4, 0));
-  g.setAttribute('iB', new THREE.InterleavedBufferAttribute(ib, 4, 4));
-  g.instanceCount = n;
+  // in squares of 1.5 km, each drawn only when it is in view
+  const cells = new Map();
+  for (let i = 0; i < n; i++) {
+    const k = Math.floor(a[i * 8] / 1500) + '|' + Math.floor(a[i * 8 + 2] / 1500);
+    (cells.get(k) || cells.set(k, []).get(k)).push(i);
+  }
   const VX = 'attribute vec4 iA,iB;vec3 tn(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c);}\n',
     BV = 'vec3 transformed=iA.xyz+tn(position*vec3(iB.x,iA.w,iB.y),iB.z);';
   const m = lampLit(
@@ -615,17 +621,38 @@ function city(scene) {
     },
     { noShade: 1, solid: 1 },
   );
-  const me = new THREE.Mesh(g, m);
-  me.renderOrder = 5;
-  me.frustumCulled = false;
-  me.castShadow = me.receiveShadow = true;
   const dm = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
   dm.onBeforeCompile = (s) => {
     s.vertexShader = VX + s.vertexShader.replace('#include <begin_vertex>', BV);
   };
   dm.customProgramCacheKey = () => 'cityDepth';
-  me.customDepthMaterial = dm;
-  scene.add(me);
+  for (const L of cells.values()) {
+    const q = new THREE.InstancedBufferGeometry(),
+      A = new Float32Array(L.length * 8),
+      box = new THREE.Box3(),
+      lo = new THREE.Vector3(),
+      up = new THREE.Vector3();
+    L.forEach((i, k) => {
+      const o = i * 8,
+        r = Math.hypot(a[o + 4], a[o + 5]);
+      A.set(a.subarray(o, o + 8), k * 8);
+      box.expandByPoint(lo.set(a[o] - r, a[o + 1], a[o + 2] - r));
+      box.expandByPoint(up.set(a[o] + r, a[o + 1] + a[o + 3], a[o + 2] + r));
+    });
+    q.index = g.index;
+    for (const k in g.attributes) q.setAttribute(k, g.attributes[k]);
+    const ib = new THREE.InstancedInterleavedBuffer(A, 8);
+    q.setAttribute('iA', new THREE.InterleavedBufferAttribute(ib, 4, 0));
+    q.setAttribute('iB', new THREE.InterleavedBufferAttribute(ib, 4, 4));
+    q.instanceCount = L.length;
+    q.boundingBox = box;
+    q.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
+    const me = new THREE.Mesh(q, m);
+    me.renderOrder = 5;
+    me.castShadow = me.receiveShadow = true;
+    me.customDepthMaterial = dm;
+    scene.add(me);
+  }
 }
 function hipRoof(R, o, y, c, id, k_ = 1) {
   const e = 0.7,

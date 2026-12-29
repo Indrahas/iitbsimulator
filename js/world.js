@@ -1,8 +1,9 @@
 // Terrain, painted ground, water, roads, lamps, sky and time of day.
 import * as THREE from 'three';
-import { X0, Z0, X1, Z1, S, WX, WZ, U, D, GL, ground, farGround, rng, lampLit, Geo, col, mobile, pixels, buildingAt } from './core.js';
+import { split } from './split.js';
+import { X0, Z0, X1, Z1, S, WX, WZ, U, D, GL, ground, farGround, rng, lampLit, Geo, col, lite, pixels, buildingAt } from './core.js';
 import { FB, WEED, WAKE } from './lake.js';
-const Q = mobile ? 2048 : 4096,
+const Q = lite ? 2048 : 4096,
   K = Q / WX;
 const path = (g, r) => {
   g.beginPath();
@@ -97,7 +98,7 @@ function paint() {
   g.imageSmoothingQuality = 'high';
   g.drawImage(s, 0, 0, Q, QH);
   // surface kinds: red = bare soil, green = paving, blue = leaf litter, the rest is grass
-  const Qs = mobile ? 1024 : 2048,
+  const Qs = lite ? 1024 : 2048,
     Ks = Qs / WX,
     sp = canvas(Qs, Math.round(WZ * Ks)),
     h = sp.getContext('2d');
@@ -543,6 +544,7 @@ export function makeWorld(scene) {
   terr.renderOrder = 3;
   terr.receiveShadow = true;
   scene.add(terr);
+  split(scene, terr, 410);
   {
     // Mumbai beyond the campus: Copernicus elevation with the satellite image draped on it
     const F = D.far,
@@ -833,6 +835,7 @@ export function makeWorld(scene) {
   const rmesh = new THREE.Mesh(RG.build(), rm);
   rmesh.receiveShadow = true;
   scene.add(rmesh);
+  split(scene, rmesh, 500);
   const km = lampLit(
       std({ vertexColors: true, roughness: 0.92 }),
       (s) => {
@@ -850,8 +853,9 @@ export function makeWorld(scene) {
     kmesh = new THREE.Mesh(KG.build(), km);
   kmesh.receiveShadow = kmesh.castShadow = true;
   scene.add(kmesh);
+  split(scene, kmesh, 500);
   // sky: clouds are ray-marched into a panorama whenever the light changes, then reused for reflections and ambient light
-  const CW = mobile ? 1024 : 2048,
+  const CW = lite ? 1024 : 2048,
     rt = (w, h, o) =>
       new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, wrapS: THREE.RepeatWrapping, depthBuffer: false, ...o }),
     cloudT = rt(CW, CW / 2),
@@ -879,7 +883,7 @@ export function makeWorld(scene) {
     fragmentShader: `precision highp sampler3D;varying vec2 v;uniform sampler3D nz;${ATM}${DIR}
     float den(vec3 p,float lo){float h=(p.y-1.3)/mix(1.5,2.4,uCloud);if(h<0.||h>1.)return 0.;vec4 a=texture(nz,p*.052+vec3(.31,0.,.17));float cov=mix(.60,.16,uCloud);float base=a.r*.72+a.g*.28;base-=cov+.10*(texture(nz,p*.017).r-.5);float sh=smoothstep(0.,.09,h)*smoothstep(1.,.25,h);float d=base*sh*2.6;if(d<=0.||lo>.5)return max(d,0.);vec4 b=texture(nz,p*.31);d-=(1.-b.g)*.26*(1.-uCloud*.4)+(1.-texture(nz,p*.9).g)*.09;return max(d,0.);}
     void main(){vec3 d=dirOf(v);if(d.y<.012){gl_FragColor=vec4(0.,0.,0.,0.);return;}
-      float t0=1.3/d.y,t1=(1.3+mix(1.5,2.4,uCloud))/d.y;t1=min(t1,t0+9.);const int N=${mobile ? 18 : 34};float dt=(t1-t0)/float(N),T=1.,mu=dot(d,uSun);vec3 L=vec3(0.);
+      float t0=1.3/d.y,t1=(1.3+mix(1.5,2.4,uCloud))/d.y;t1=min(t1,t0+9.);const int N=${lite ? 18 : 34};float dt=(t1-t0)/float(N),T=1.,mu=dot(d,uSun);vec3 L=vec3(0.);
       float ph=mix(.85,mix((1.-.36)/pow(1.36-1.2*mu,1.5)*.42,(1.-.72)/pow(1.72-1.697*mu,1.5)*.18,.35),.65);float j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));vec3 sc=uSunC*(uSunI*.42)*(1.-uNight*.95),amb=mix(uHor,uTop,.45)*.75;
       for(int i=0;i<N;i++){vec3 p=d*(t0+(float(i)+j)*dt);float q=den(p,0.);if(q>.002){float o=0.;for(int k=1;k<5;k++)o+=den(p+uSun*float(k)*.16,1.)*.16;float tr=exp(-o*5.5)+.22*exp(-o*1.3),h=clamp((p.y-1.3)/1.6,0.,1.),a=1.-exp(-q*dt*9.);L+=T*a*(sc*tr*ph*(1.-exp(-q*14.)*.55)+amb*(.42+.75*h));T*=1.-a;if(T<.02)break;}}
       float f=exp(-max(t0-5.,0.)*.032)*smoothstep(.012,.07,d.y);gl_FragColor=vec4(mix(vec3(0.),L,f),(1.-T)*f);}`,
@@ -960,8 +964,8 @@ export function makeWorld(scene) {
     sun2 = new THREE.DirectionalLight('#fff', 0),
     hemi = new THREE.HemisphereLight('#fff', '#6b6a45', 1);
   for (const [l, z] of [
-    [sun, mobile ? 2048 : 4096],
-    [sun2, mobile ? 2048 : 4096],
+    [sun, lite ? 2048 : 4096],
+    [sun2, lite ? 2048 : 4096],
   ]) {
     l.castShadow = true;
     l.shadow.mapSize.setScalar(z);
@@ -969,13 +973,13 @@ export function makeWorld(scene) {
     scene.add(l, l.target);
   }
   scene.add(hemi);
-  sun.shadow.radius = mobile ? 1.4 : 2.6;
+  sun.shadow.radius = lite ? 1.4 : 2.6;
   sun2.shadow.radius = 1.5;
   scene.fog = new THREE.FogExp2('#fff', 0.0001);
   const glow = lampPosts(scene);
   W.posts = lampPosts.pts;
   // rain
-  const N = mobile ? 900 : 2600,
+  const N = lite ? 900 : 2600,
     rp = new Float32Array(N * 6),
     R = rng(9);
   for (let i = 0; i < N; i++) {
@@ -1096,7 +1100,7 @@ export function makeWorld(scene) {
     return ch;
   };
   // mirror image of the shore, drawn small and only when a lake is near
-  const rT = new THREE.WebGLRenderTarget(mobile ? 256 : 896, mobile ? 256 : 560, { type: THREE.HalfFloatType }),
+  const rT = new THREE.WebGLRenderTarget(lite ? 256 : 896, lite ? 256 : 560, { type: THREE.HalfFloatType }),
     rc = new THREE.PerspectiveCamera(),
     fr = new THREE.Frustum(),
     pmx = new THREE.Matrix4(),
@@ -1107,7 +1111,7 @@ export function makeWorld(scene) {
   W.reflect = (R, cam, on) => {
     let bestL = null,
       bd = cam.position.y - farGround(cam.position.x, cam.position.z) < 8 ? 320 : 1200;
-    if (on && !mobile) {
+    if (on && !lite) {
       pmx.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
       fr.setFromProjectionMatrix(pmx);
       for (const l of W.lakes) {

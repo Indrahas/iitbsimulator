@@ -30,6 +30,32 @@ export const BONES = [
 ];
 const PAR = [-1, 0, 1, 2, 3, 2, 5, 6, 2, 8, 9, 0, 11, 12, 0, 14, 15, 7, 17, 7, 10, 20, 10, 13, 16];
 let S = null;
+// undoes tools/shrink_bodies.py, in place
+function unstep(b, V, T) {
+  const u = new Uint8Array(b).slice(0, V * 9 + T * 6),
+    zig = (at, n, i) => {
+      const z = u[at + i] | (u[at + n + i] << 8);
+      return (z >> 1) ^ -(z & 1);
+    };
+  for (let k = 0; k < 3; k++)
+    for (let i = 0, s = 0; i < V; i++) {
+      s += zig(k * V * 2, V, i);
+      S.p[i * 3 + k] = s;
+    }
+  const at = V * 6;
+  for (let i = 0, s = 0; i < T; i++) {
+    s += zig(at, T, i);
+    S.t[i * 3] = s;
+    S.t[i * 3 + 1] = s + zig(at + T * 2, T, i);
+    S.t[i * 3 + 2] = s + zig(at + T * 4, T, i);
+  }
+  const an = at + T * 6;
+  for (let k = 0; k < 3; k++)
+    for (let i = 0, s = 0; i < V; i++) {
+      s += u[an + k * V + i];
+      S.n[i * 3 + k] = s;
+    }
+}
 function open_() {
   if (S) return S;
   const o = D.bodies,
@@ -60,6 +86,7 @@ function open_() {
     cache: new Map(),
   };
   delete o.d;
+  if (o.steps) unstep(b, V, T);
   return S;
 }
 export const rig = (k) => open_().rig[k];

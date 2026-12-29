@@ -1,13 +1,13 @@
 // 100,000 trees. Close ones are full models, the next ring is lighter models, and the rest are impostors:
 // flat cards that show a pre-rendered picture of the tree from the right angle, with its own normals so the sun still lights it.
 import * as THREE from 'three';
-import { D, U, GL, ground, farGround, rng, lampLit, mobile, pixels, X0, Z0, X1, Z1, WX, WZ, S } from './core.js';
+import { D, U, GL, ground, farGround, rng, lampLit, lite, pixels, X0, Z0, X1, Z1, WX, WZ, S } from './core.js';
 import { kindAt, onRoad, SURF } from './world.js';
 import { leafAtlas } from './leaves.js';
 import { SP, grow } from './species.js';
 const N = 16,
   FR = 8,
-  PX = mobile ? 64 : 128,
+  PX = lite ? 64 : 128,
   AW = (N / 4) * FR * PX;
 const HEMI = `vec3 hDec(vec2 e){vec2 t=vec2(e.x+e.y,e.x-e.y)*.5;return normalize(vec3(t.x,1.-abs(t.x)-abs(t.y),t.y));}
 vec2 hEnc(vec3 d){d/=abs(d.x)+abs(d.y)+abs(d.z);return vec2(d.x+d.z,d.x-d.z);}
@@ -29,7 +29,7 @@ export function makeTrees(scene, renderer) {
   // ---- impostor pictures: every species from 64 directions, colour and normals in one pass
   const rt = new THREE.WebGLRenderTarget(AW, AW, {
     count: 2,
-    samples: mobile ? 0 : 4,
+    samples: lite ? 0 : 4,
     generateMipmaps: true,
     minFilter: THREE.LinearMipmapLinearFilter,
     magFilter: THREE.LinearFilter,
@@ -53,7 +53,7 @@ export function makeTrees(scene, renderer) {
       new THREE.ShaderMaterial({
         glslVersion: THREE.GLSL3,
         side: THREE.DoubleSide,
-        alphaToCoverage: !mobile,
+        alphaToCoverage: !lite,
         uniforms: {
           leafT: { value: leafT },
           uSurf: U.uSurf,
@@ -112,7 +112,7 @@ export function makeTrees(scene, renderer) {
   }
   const campusN = T.length / 3,
     mask = pixels(D.i_mask, 800, 800);
-  for (let i = 0, n = 0; i < (mobile ? 26000 : 90000) && n < (mobile ? 6000 : 17000); i++) {
+  for (let i = 0, n = 0; i < (lite ? 26000 : 90000) && n < (lite ? 6000 : 17000); i++) {
     const x = X0 + R() * WX,
       z = Z0 + R() * WZ,
       q = kindAt(x, z);
@@ -123,7 +123,7 @@ export function makeTrees(scene, renderer) {
       r = R();
     if (!D.opened?.(x, z) && !D.cleared?.(x, z)) put(x, z, ground(x, z) - 0.05, h, k, r, false);
   } // undergrowth
-  for (let i = 0, n = 0; i < 400000 && n < (mobile ? 16000 : 58000); i++) {
+  for (let i = 0, n = 0; i < 400000 && n < (lite ? 16000 : 58000); i++) {
     const x = R() * 7900 - 3950,
       z = R() * 7900 - 3950;
     if (x > X0 && x < X1 && z > Z0 && z < Z1) continue;
@@ -157,14 +157,14 @@ export function makeTrees(scene, renderer) {
   const IF =
     HEMI +
     `uniform sampler2D iA,iB;uniform vec3 tints[16],barks[16];varying vec2 vCorner,vFr;varying float vYaw,vSlot,vRnd,vFadeI,vHt;varying vec2 vScl;
-    vec4 impA,impB;float cvI;bool impostor(){vec2 c=(vec2(mod(vSlot,4.),floor(vSlot/4.))+(vFr+.5+vCorner*.49)/${FR}.)/4.;vec2 dx=dFdx(c)*${AW}.,dy=dFdy(c)*${AW}.;float l=clamp(.5*log2(max(max(dot(dx,dx),dot(dy,dy)),1e-6)),0.,${mobile ? 3 : 4}.);
+    vec4 impA,impB;float cvI;bool impostor(){vec2 c=(vec2(mod(vSlot,4.),floor(vSlot/4.))+(vFr+.5+vCorner*.49)/${FR}.)/4.;vec2 dx=dFdx(c)*${AW}.,dy=dFdy(c)*${AW}.;float l=clamp(.5*log2(max(max(dot(dx,dx),dot(dy,dy)),1e-6)),0.,${lite ? 3 : 4}.);
     impA=textureLod(iA,c,l);float a=impA.a*(1.+l*.22);cvI=clamp((a-.45)/max(fwidth(a),.03)+.5,0.,1.);if(cvI<=.02||impA.a<.12)return false;impB=textureLod(iB,c,l)/impA.a;impA.rgb/=impA.a;impA.rgb*=impA.rgb;return true;}
 `;
   const TINT = `vec3 leafTint(float slot,float r,vec2 w){vec3 t=tints[int(slot+.5)];float n=vn(w*.011),q=r*7.;t*=mix(vec3(.82,.92,.84),vec3(1.14,1.08,.88),fract(q))*(.86+.28*n);t=mix(t,t*vec3(.72,1.02,.62),uWet*.7);return mix(t,t*vec3(1.35,1.02,.55),step(.94,fract(r*13.7))*.55);}\n`;
   const im = new THREE.MeshLambertMaterial();
   im.defines = { LEAF: '(impB.a>.75?1.:.15)' };
   im.shadowSide = THREE.DoubleSide;
-  im.alphaToCoverage = !mobile;
+  im.alphaToCoverage = !lite;
   lampLit(
     im,
     (s) => {
@@ -225,7 +225,7 @@ export function makeTrees(scene, renderer) {
   const mats = [0, 1].map((l) => {
     const m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
     m.defines = { LEAF: '(lf?1.:0.)' };
-    m.alphaToCoverage = !mobile;
+    m.alphaToCoverage = !lite;
     return lampLit(
       m,
       (s) => {
@@ -279,7 +279,7 @@ export function makeTrees(scene, renderer) {
     return m;
   });
   imD.customProgramCacheKey = () => 'impDepth';
-  const cap = [mobile ? 160 : 420, mobile ? 500 : 1700],
+  const cap = [lite ? 160 : 420, lite ? 500 : 1700],
     inst = [0, 1].map((l) =>
       models[l].map((g, i) => {
         const c = i === 6 || i === 12 ? cap[l] * 2 : cap[l],
@@ -370,8 +370,8 @@ export function makeTrees(scene, renderer) {
 }
 // ---- grass: a patch of tufts that travels with the viewer, growing only where the ground map says grass
 export function makeGrass(scene) {
-  const n = mobile ? 80 : 230,
-    sz = mobile ? 0.4 : 0.25,
+  const n = lite ? 80 : 230,
+    sz = lite ? 0.4 : 0.25,
     B = 7,
     P = [],
     Nn = [],
@@ -406,20 +406,22 @@ export function makeGrass(scene) {
   g.setAttribute('aB', new THREE.Float32BufferAttribute(T, 2));
   g.setIndex(I);
   g.instanceCount = n * n;
+  const uGn = { value: n }; // tufts along one side: fewer when the picture has to be made faster
   const m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
   m.defines = { LEAF: '.8' };
   lampLit(
     m,
     (s) => {
+      s.uniforms.uGn = uGn;
       s.vertexShader =
-        `attribute vec2 aB;varying vec2 vB;varying vec3 vC;uniform vec3 uEye;uniform float uTime,uWet;uniform highp sampler2D uHgt;uniform sampler2D uSplat,uMacro;
+        `attribute vec2 aB;uniform float uGn;varying vec2 vB;varying vec3 vC;uniform vec3 uEye;uniform float uTime,uWet;uniform highp sampler2D uHgt;uniform sampler2D uSplat,uMacro;
     float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
     float hgt(vec2 p){vec2 g=(p-vec2(${X0}.,${Z0}.))/${S}.;g=clamp(g,vec2(0.),vec2(${D.NX - 1}.001,${D.NZ - 1}.001)-1.01);ivec2 i=ivec2(floor(g));vec2 f=g-vec2(i);float a=texelFetch(uHgt,i,0).r,b=texelFetch(uHgt,i+ivec2(1,0),0).r,c=texelFetch(uHgt,i+ivec2(0,1),0).r,d=texelFetch(uHgt,i+ivec2(1,1),0).r;return f.x+f.y<=1.?a+(b-a)*f.x+(c-a)*f.y:d+(c-d)*(1.-f.x)+(b-d)*(1.-f.y);}
     ` +
         s.vertexShader.replace(
           '#include <begin_vertex>',
-          `float id=float(gl_InstanceID);vec2 c=floor(uEye.xz/${sz})+vec2(mod(id,${n}.),floor(id/${n}.))-${n / 2}.;float r1=hs(c),r2=hs(c+31.7),r3=hs(c*1.3+7.1);vec2 p=(c+vec2(r1,r2))*${sz};
-      vec2 uv2=(p-vec2(${X0}.,${Z0}.))/vec2(${WX}.,${WZ}.);vec3 sp=textureLod(uSplat,uv2,0.).rgb;float gr=1.-max(sp.r,max(sp.g,sp.b)),dd=distance(p,uEye.xz),R0=${((n * sz) / 2).toFixed(1)};float wild=smoothstep(.12,.4,sp.b+sp.r*.6);
+          `float id=float(gl_InstanceID);vec2 c=floor(uEye.xz/${sz})+vec2(mod(id,uGn),floor(id/uGn))-uGn*.5;float r1=hs(c),r2=hs(c+31.7),r3=hs(c*1.3+7.1);vec2 p=(c+vec2(r1,r2))*${sz};
+      vec2 uv2=(p-vec2(${X0}.,${Z0}.))/vec2(${WX}.,${WZ}.);vec3 sp=textureLod(uSplat,uv2,0.).rgb;float gr=1.-max(sp.r,max(sp.g,sp.b)),dd=distance(p,uEye.xz),R0=uGn*${sz / 2};float wild=smoothstep(.12,.4,sp.b+sp.r*.6);
       float k=smoothstep(.40,.62,gr+(r3-.5)*.3)*(1.-smoothstep(R0*.62,R0*.97,dd+r3*2.))*step(abs(uv2.x-.5),.499)*step(abs(uv2.y-.5),.499);
       float h=mix(.055+.05*r3,.10+.24*r2*r3,wild)*(1.+.5*uWet);float a=r1*6.283;vec3 q=position;q.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*q.xz;q.xz*=(.55+wild*.7);q.y*=h;q.xz*=mix(1.,1.8,smoothstep(6.,24.,dd));
       q.xz+=vec2(sin(uTime*1.7+p.x*.6+p.y*.3),cos(uTime*1.3+p.y*.5))*.03*aB.x*aB.x*(1.+uWet)*(.5+wild);vec3 transformed=vec3(p.x,k>.02?hgt(p)-.01:-9999.,p.y)+q*k;vB=aB;
@@ -440,5 +442,9 @@ export function makeGrass(scene) {
   me.renderOrder = 5;
   me.layers.set(1);
   scene.add(me);
+  me.userData.thin = (k) => {
+    uGn.value = 2 * Math.round((n * k) / 2);
+    g.instanceCount = uGn.value ** 2;
+  };
   return me;
 }

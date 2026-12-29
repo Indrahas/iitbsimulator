@@ -14,6 +14,7 @@ const TYPES = {
   '.json': 'application/json',
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
+  '.webp': 'image/webp',
 };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -46,7 +47,7 @@ function chrome() {
   return found;
 }
 
-export async function open(url, { width = 1280, height = 800, phone = false } = {}) {
+export async function open(url, { width = 1280, height = 800, phone = false, cpu = 1, net = null, before = '' } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iitb-test-'));
   const flags = [
     '--headless=new',
@@ -103,8 +104,12 @@ export async function open(url, { width = 1280, height = 800, phone = false } = 
     };
     await send('Runtime.enable');
     await send('Page.enable');
+    if (net) await send('Network.enable');
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: phone ? 2 : 1, mobile: phone });
     if (phone) await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+    if (cpu > 1) await send('Emulation.setCPUThrottlingRate', { rate: cpu }); // 4 is about a cheap phone
+    if (net) await send('Network.emulateNetworkConditions', { offline: false, ...net });
+    if (before) await send('Page.addScriptToEvaluateOnNewDocument', { source: before });
     await send('Page.navigate', { url });
     let ready = false;
     for (let i = 0; i < 150 && !ready; i++) {

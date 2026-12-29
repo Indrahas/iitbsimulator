@@ -240,6 +240,12 @@ export function daylight() {
     lit.set(id, v);
     return v;
   };
+  // the eight cells round the last point: the next corner of a wall is mostly among the same ones
+  const box = new Float64Array(8);
+  let bi = NaN,
+    bj = 0,
+    bk = 0,
+    have = 0;
   return (x, y, z) => {
     const a = x / Q[0] - 0.5,
       b = y / Q[1] - 0.5,
@@ -250,12 +256,22 @@ export function daylight() {
       u = a - i,
       v = b - j,
       w = c - k;
+    if (i !== bi || j !== bj || k !== bk) {
+      bi = i;
+      bj = j;
+      bk = k;
+      have = 0;
+    }
     let s = 0,
       n = 0;
     for (let p = 0; p < 8; p++) {
       const q = (p & 1 ? u : 1 - u) * (p & 2 ? v : 1 - v) * (p & 4 ? w : 1 - w);
       if (q < 0.02) continue;
-      const l = at(i + (p & 1), j + ((p >> 1) & 1), k + (p >> 2));
+      if (!(have & (1 << p))) {
+        box[p] = at(i + (p & 1), j + ((p >> 1) & 1), k + (p >> 2));
+        have |= 1 << p;
+      }
+      const l = box[p];
       if (l >= 0) {
         s += l * q;
         n += q;

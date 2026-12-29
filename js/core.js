@@ -8,6 +8,26 @@ export const X0 = -1880,
   WX = X1 - X0,
   WZ = Z1 - Z0;
 export const mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 560;
+// The graphics chip, as the browser names it. Weak ones get the lighter campus that phones get. ?lite tries it on any computer
+const chip = (() => {
+  if (mobile) return '';
+  try {
+    const g = document.createElement('canvas').getContext('webgl2'),
+      e = g.getExtension('WEBGL_debug_renderer_info'),
+      s = String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER));
+    g.getExtension('WEBGL_lose_context')?.loseContext();
+    return s;
+  } catch {
+    return '';
+  }
+})();
+export const weak =
+  /[?&]lite\b/.test(location.search) ||
+  /swiftshader|llvmpipe|software|basic render|intel.*\bu?hd\b|intel.*graphics \d{3,4}\b|mali|adreno|powervr|geforce (gt |mx|9|8|7|6)|radeon (hd|r[2-5])\b/i.test(
+    chip,
+  ) ||
+  (navigator.deviceMemory || 8) < 4;
+export const lite = mobile || weak;
 export const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const V3 = (x = 0, y = 0, z = 0) => ({ value: new THREE.Vector3(x, y, z) }),
   T0 = { value: null };
@@ -120,14 +140,14 @@ const FILES = {
   'data/city.json': 421101,
   'data/far.json': 90428,
   'data/props.json': 14863,
-  'data/bodies.json': 4260421,
+  'data/bodies.json': 4260431,
   'data/light.json': 1201019,
   'tex/sat.jpg': 221092,
   'tex/far.jpg': 209835,
   'tex/mask.jpg': 152219,
   'tex/farwater.png': 13618,
-  'tex/surf.jpg': 682770,
-  'tex/surfn.jpg': 1227950,
+  'tex/surf.webp': 611428,
+  'tex/surfn.webp': 711742,
 };
 const un64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 let H, NX, NZ;
@@ -159,7 +179,16 @@ export async function load(progress) {
       return get(f, tries - 1);
     }
   };
-  await Promise.all(Object.keys(FILES).map((k) => get(k)));
+  // the signs on the buildings are painted with the web fonts, so wait for those too, but not for long
+  const fonts = Promise.race([
+    (async () => {
+      // empty answers mean that the list of fonts itself has not arrived yet
+      const all = () => Promise.all(['600 20px Mukta', '700 20px Mukta', '700 20px "Baloo 2"'].map((k) => document.fonts.load(k, 'Aआ')));
+      while (!(await all()).every((r) => r.length)) await new Promise((r) => setTimeout(r, 60));
+    })().catch(() => {}),
+    new Promise((r) => setTimeout(r, 3000)),
+  ]);
+  await Promise.all([fonts, ...Object.keys(FILES).map((k) => get(k))]);
   const t = D.terrain,
     i = new Int16Array(un64(t.h).buffer);
   NX = t.nx;

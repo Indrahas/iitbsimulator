@@ -4,6 +4,7 @@ import { D, U, X0, Z0, WX } from '../core.js';
 import { level, PLACES, PAVED, lowFloors } from '../inside.js';
 import { moveTrees } from '../streets.js';
 import { Place } from '../kit.js';
+import { letGo } from '../split.js';
 import main from './main.js';
 import som from './som.js';
 import lhc from './lhc.js';
@@ -57,10 +58,14 @@ export function prepare() {
       return q;
     });
 }
-export function raise(scene) {
+// rest: lets the browser draw between two places, so the loading screen keeps moving
+export async function raise(scene, rest) {
+  const all = LIST.reduce((n, m) => n + m.parts.length, 0);
+  let done = 0;
   for (const m of LIST) {
     const t = performance.now();
     for (const o of m.parts) {
+      await rest?.(done++ / all);
       const p = new Place(scene, o);
       o.build(p);
       p.finish();
@@ -140,7 +145,11 @@ function near(scene) {
     q.renderOrder = m.renderOrder;
     if (m.customDepthMaterial) q.customDepthMaterial = m.customDepthMaterial;
     q.layers.mask = m.layers.mask;
-    for (const o of L) o.visible = false;
+    for (const o of L) {
+      o.visible = false;
+      for (const k in A) if (k !== 'position') o.geometry.deleteAttribute(k); // clicks only need the shape
+    }
+    letGo(g);
     scene.add(q);
     CELLS.push(q);
   }

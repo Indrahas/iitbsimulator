@@ -79,6 +79,8 @@ Solid things are circles and boxes in one grid (`js/solid.js`). Everything that 
 - `js/crew.js`: the cheat code
 - `js/lake.js`: floating water hyacinth that parts around a swimmer, wake and spray
 - `js/life.js`: routes, traffic that gives way, wildlife
+- `js/sound.js`: all the sound, worked out in code: air, birds, crickets, water, rain, traffic, steps. No recordings
+- `js/split.js`: cuts big meshes into squares, so that only what is in view is drawn
 - `js/bodies.js`: puts people and animals together from sculpted parts, plus skin, cloth, hair, fur and scales
 - `js/motion.js`: walking and running with planted feet, arms and hands, cycling, sitting, four-legged gaits
 - `js/views.js`: cameras
@@ -86,7 +88,8 @@ Solid things are circles and boxes in one grid (`js/solid.js`). Everything that 
 - `js/main.js`: search, labels, directions, modes
 - `data/`, `tex/`: the campus, already processed
 - `tests/`: `check.mjs` (quick, no browser) and `run.mjs` (tries the map in Chrome)
-- `tools/bake.mjs`: saves the daylight again. The Python scripts in `tools/` made the data and are kept for reference. They expect their inputs in sibling folders, so they will not run as they are. `tools/streets.py` holds the measured road widths, footpaths, kerbs, markings and fences and writes them into `data/roads.json`. The exception is `tools/sculpt/`, which makes the people and animals in `data/bodies.json` and needs numpy, scipy and numba. From that folder: `python3 build_h.py`, `python3 beast.py`, then `python3 packup.py ../../data/bodies.json`, and put the new file size in `FILES` in `js/core.js`
+- `tools/bootmap.mjs`: draws the campus plan of the loading screen again and puts it into `index.html`. Run it after changing roads, buildings or lakes
+- `tools/bake.mjs`: saves the daylight again. The Python scripts in `tools/` made the data and are kept for reference. They expect their inputs in sibling folders, so they will not run as they are. `tools/streets.py` holds the measured road widths, footpaths, kerbs, markings and fences and writes them into `data/roads.json`. The exception is `tools/sculpt/`, which makes the people and animals in `data/bodies.json` and needs numpy, scipy and numba. From that folder: `python3 build_h.py`, `python3 beast.py`, then `python3 packup.py ../../data/bodies.json` and `python3 ../shrink_bodies.py`, and put the new file size in `FILES` in `js/core.js`
 
 ## Sources
 

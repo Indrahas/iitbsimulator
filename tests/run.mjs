@@ -7,6 +7,8 @@ const JUDGE = {
   load: (r) => (r = JSON.parse(r)) && !r.lost && !r.failed.length && r.people > 300,
   phone: (r) => r.ok,
   start: (r) => r.ok,
+  speed: (r) => r.ok,
+  sound: (r) => r.ok,
   fear: (r) => r.ok,
   missions: (r) => r.ok,
   buttons: (r) => r.ok,
