@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>IITB virtual campus</title>
+    <meta
+      name="description"
+      content="Walk, cycle or fly around a fan-made 3D model of the IIT Bombay campus. Not an official IIT Bombay product."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="IITB virtual campus" />
+    <meta
+      property="og:description"
+      content="Walk, cycle or fly around a fan-made 3D model of the IIT Bombay campus. Not an official IIT Bombay product."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- When the web address is known, add: <meta property="og:image" content="https://YOUR-ADDRESS/tex/share.jpg" /> -->
+    <meta
+      name="claude:search"
+      content="An unofficial, explorable 3D map of the IIT Bombay campus in Powai. Look down on it, fly a drone, walk, cycle or ride the tum-tum shuttle, search hostels and departments, get walking directions, change the time of day and turn on the monsoon. A campus simulator built from open map and satellite data, with 33,000 mapped campus trees, between two lakes."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fbfaf5, #17211f);
+        --ink: light-dark(#1d2623, #eef1ea);
+        --dim: light-dark(#5b6661, #a9b5ae);
+        --line: light-dark(#dcdccf, #31403b);
+        --sign: #1c5a9c;
+        --geru: #b1452a;
+        --fill: light-dark(#efeee4, #22302c);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #b9d0d0;
+        color: var(--ink);
+        font:
+          16px/1.45 Mukta,
+          system-ui,
+          sans-serif;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      :focus-visible {
+        outline: 3px solid #f0a13a;
+        outline-offset: 2px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #view {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+      }
+      #labels {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      #labels button {
+        position: absolute;
+        left: 0;
+        top: 0;
+        padding: 1px 9px 0;
+        border-radius: 4px;
+        background: var(--c);
+        color: #fff;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 22px;
+        white-space: nowrap;
+        pointer-events: auto;
+        box-shadow:
+          0 1px 0 rgba(0, 0, 0, 0.35),
+          0 3px 10px rgba(0, 0, 0, 0.22);
+        will-change: transform;
+      }
+      #labels button::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        width: 2px;
+        height: 9px;
+        margin-left: -1px;
+        background: var(--c);
+      }
+      #labels .un {
+        position: absolute;
+        left: 0;
+        top: 0;
+        max-width: 240px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        border: 1.5px dashed #6b4a00;
+        background: #ffd45e;
+        color: #241a00;
+        font-weight: 600;
+        font-size: 13px;
+        line-height: 18px;
+      }
+      #labels .un[hidden] {
+        display: none;
+      }
+      #about details {
+        margin: 3px 0;
+      }
+      #about summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      #about .lnk {
+        border: 0;
+        padding: 0 2px;
+        background: none;
+        color: light-dark(#1c5a9c, #8dbdf0);
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      #about label {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 600;
+        margin: 6px 0;
+      }
+      #labels button.big {
+        font-size: 16px;
+        line-height: 26px;
+      }
+      #labels button.lake {
+        background: none;
+        box-shadow: none;
+        font:
+          italic 600 19px/26px Mukta,
+          sans-serif;
+        text-shadow: 0 1px 6px rgba(0, 30, 40, 0.7);
+      }
+      #labels button.lake::after {
+        display: none;
+      }
+      .panel {
+        background: var(--bg);
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(10, 25, 20, 0.24);
+      }
+      #side {
+        position: fixed;
+        left: 14px;
+        top: 14px;
+        width: 312px;
+        max-height: calc(100% - 112px);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: none;
+      }
+      #side > * {
+        pointer-events: auto;
+      }
+      #find {
+        overflow: hidden;
+        flex: none;
+      }
+      #find header {
+        background: var(--sign);
+        color: #fff;
+        padding: 10px 14px 9px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      h1 {
+        margin: 0;
+        font:
+          700 23px/1.05 'Baloo 2',
+          Mukta,
+          sans-serif;
+        flex: 1;
+      }
+      h1 small {
+        display: block;
+        font:
+          500 14px/1.2 Mukta,
+          sans-serif;
+        opacity: 0.92;
+        margin-top: 2px;
+      }
+      #info {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.75);
+        font-weight: 700;
+        flex: none;
+      }
+      #q {
+        width: 100%;
+        height: 46px;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        background: transparent;
+        padding: 0 14px;
+        font-size: 16px;
+        outline-offset: -3px;
+      }
+      #cats {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 9px 12px;
+        scrollbar-width: none;
+      }
+      #cats button {
+        flex: none;
+        height: 34px;
+        padding: 0 12px;
+        border-radius: 17px;
+        background: var(--fill);
+        font-weight: 500;
+        font-size: 14px;
+      }
+      #cats button[aria-pressed='true'] {
+        background: var(--c);
+        color: #fff;
+      }
+      #hits {
+        list-style: none;
+        margin: 0;
+        padding: 0 0 6px;
+        max-height: min(40vh, 330px);
+        overflow: auto;
+      }
+      #hits button {
+        width: 100%;
+        text-align: left;
+        padding: 8px 14px;
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        min-height: 42px;
+      }
+      #hits button:hover,
+      #hits .on {
+        background: var(--fill);
+      }
+      #hits i {
+        width: 9px;
+        height: 9px;
+        border-radius: 2px;
+        background: var(--c);
+        flex: none;
+      }
+      #hits span {
+        flex: 1;
+      }
+      #hits em {
+        font-style: normal;
+        color: var(--dim);
+        font-size: 13px;
+        flex: none;
+      }
+      #card {
+        padding: 14px 14px 14px;
+        overflow: auto;
+        position: relative;
+      }
+      #card h2 {
+        margin: 0 34px 2px 0;
+        font:
+          700 21px/1.15 'Baloo 2',
+          Mukta,
+          sans-serif;
+      }
+      #card p {
+        margin: 6px 0 0;
+      }
+      #card .k {
+        color: light-dark(var(--c), color-mix(in srgb, var(--c) 45%, #fff));
+        font-weight: 600;
+        font-size: 14px;
+        margin: 0;
+      }
+      #card dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 14px;
+        margin: 9px 0 0;
+        font-size: 15px;
+      }
+      #card dt {
+        color: var(--dim);
+      }
+      #card dd {
+        margin: 0;
+      }
+      .x {
+        position: absolute;
+        right: 6px;
+        top: 6px;
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+        line-height: 1;
+        color: var(--dim);
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 9px;
+        background: var(--fill);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .btn.go {
+        background: var(--sign);
+        color: #fff;
+      }
+      .btn:hover {
+        filter: brightness(0.95);
+      }
+      #route label {
+        display: block;
+        font-size: 14px;
+        color: var(--dim);
+        margin-top: 6px;
+      }
+      #route input {
+        width: 100%;
+        height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--fill);
+        padding: 0 10px;
+        font-size: 16px;
+        color: var(--ink);
+      }
+      #dock {
+        position: fixed;
+        left: 50%;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 10px;
+        width: max-content;
+        max-width: calc(100% - 20px);
+      }
+      #modes,
+      #lens {
+        display: flex;
+        background: var(--fill);
+        border-radius: 9px;
+        padding: 3px;
+      }
+      #modes button,
+      #lens button {
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 7px;
+        font-weight: 600;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      #modes button[aria-pressed='true'] {
+        background: var(--geru);
+        color: #fff;
+      }
+      #lens button {
+        font-weight: 500;
+        padding: 0 11px;
+      }
+      #lens button[aria-pressed='true'] {
+        background: var(--bg);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+        font-weight: 600;
+      }
+      #sky {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      #time {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      #time output {
+        font-weight: 600;
+        font-size: 15px;
+        width: 68px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      #hour {
+        width: 128px;
+        height: 44px;
+        accent-color: var(--geru);
+        margin: 0;
+      }
+      #rain,
+      #dash {
+        height: 44px;
+        padding: 0 13px;
+        border-radius: 9px;
+        font-weight: 600;
+        font-size: 15px;
+        background: var(--fill);
+        white-space: nowrap;
+      }
+      #rain[aria-pressed='true'] {
+        background: var(--sign);
+        color: #fff;
+      }
+      #mini {
+        position: fixed;
+        right: 14px;
+        top: 14px;
+        width: 176px;
+        height: 176px;
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 4px var(--bg),
+          0 8px 26px rgba(10, 25, 20, 0.35);
+        cursor: pointer;
+      }
+      #hud {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        padding: 8px 18px;
+        text-align: center;
+        font-weight: 600;
+        max-width: min(420px, calc(100% - 32px));
+      }
+      #hud b {
+        font:
+          700 30px/1 'Baloo 2',
+          sans-serif;
+        display: block;
+        font-variant-numeric: tabular-nums;
+      }
+      #hud.late b {
+        color: var(--geru);
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        bottom: 92px;
+        transform: translateX(-50%);
+        padding: 10px 16px;
+        max-width: min(440px, calc(100% - 32px));
+        text-align: center;
+        font-weight: 500;
+      }
+      #toast strong {
+        display: block;
+        font:
+          700 18px/1.2 'Baloo 2',
+          sans-serif;
+      }
+      #stick {
+        position: fixed;
+        left: 22px;
+        bottom: 150px;
+        width: 124px;
+        height: 124px;
+        border-radius: 50%;
+        background: rgba(250, 250, 240, 0.28);
+        border: 2px solid rgba(255, 255, 255, 0.6);
+        touch-action: none;
+      }
+      #alt {
+        position: fixed;
+        right: 18px;
+        bottom: 270px;
+        display: grid;
+        gap: 10px;
+      }
+      #alt button {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.88);
+        color: #1d2623;
+        font-size: 20px;
+        touch-action: none;
+      }
+      #stick i {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 54px;
+        height: 54px;
+        margin: -27px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.88);
+      }
+      #about {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(620px, calc(100% - 28px));
+        height: max-content;
+        max-height: calc(100% - 40px);
+        overflow: auto;
+        padding: 22px;
+        user-select: text;
+        -webkit-user-select: text;
+        z-index: 5;
+      }
+      #about h2 {
+        margin: 0 40px 6px 0;
+        font:
+          700 26px/1.1 'Baloo 2',
+          sans-serif;
+      }
+      #about h3 {
+        margin: 16px 0 4px;
+        font:
+          700 18px/1.2 'Baloo 2',
+          sans-serif;
+      }
+      #about p,
+      #about li {
+        margin: 4px 0;
+      }
+      #about ul {
+        padding-left: 20px;
+        margin: 4px 0;
+      }
+      #about a {
+        color: light-dark(#1c5a9c, #8dbdf0);
+      }
+      #act {
+        position: fixed;
+        left: 50%;
+        bottom: 208px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 0 16px 0 11px;
+        min-height: 46px;
+        border-radius: 12px;
+        background: var(--sign);
+        color: #fff;
+        font-weight: 600;
+        font-size: 16px;
+        box-shadow: 0 6px 20px rgba(10, 25, 20, 0.35);
+        white-space: nowrap;
+      }
+      #act[hidden],
+      #fist[hidden] {
+        display: none;
+      }
+      #fist {
+        position: fixed;
+        right: 14px;
+        bottom: 312px;
+        width: 60px;
+        height: 60px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #a8301a;
+        color: #fff;
+        box-shadow: 0 6px 20px rgba(10, 25, 20, 0.35);
+        touch-action: none;
+      }
+      #act kbd {
+        font:
+          700 15px/26px 'Baloo 2',
+          sans-serif;
+        min-width: 26px;
+        text-align: center;
+        border-radius: 7px;
+        background: #fff;
+        color: #1c5a9c;
+      }
+      #talk {
+        position: fixed;
+        left: 50%;
+        bottom: 92px;
+        transform: translateX(-50%);
+        width: min(760px, calc(100% - 32px));
+        padding: 11px 16px 12px;
+        z-index: 3;
+      }
+      #talk h2 {
+        margin: 0 36px 0 0;
+        font:
+          700 19px/1.2 'Baloo 2',
+          Mukta,
+          sans-serif;
+      }
+      #talk h2 b {
+        font-weight: 700;
+      }
+      #talk h2 small {
+        margin-left: 9px;
+        font:
+          500 14px/1.2 Mukta,
+          sans-serif;
+        color: var(--dim);
+      }
+      #talk p {
+        margin: 3px 0 9px;
+        font-size: 18px;
+        line-height: 1.38;
+        min-height: 1.38em;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      #talk div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      #talk div .btn {
+        min-height: 40px;
+        font-weight: 500;
+        text-align: left;
+        line-height: 1.2;
+        padding: 4px 13px;
+      }
+      #talk p {
+        white-space: pre-line;
+      }
+      #talk .gl {
+        margin: -4px 0 9px;
+        font-size: 14.5px;
+        line-height: 1.35;
+        min-height: 0;
+        color: var(--dim);
+      }
+      #talk .gl button {
+        margin: -7px 9px -7px -8px;
+        padding: 7px 8px;
+        border-radius: 8px;
+        color: var(--sign);
+        font:
+          600 13.5px/1.2 Mukta,
+          sans-serif;
+      }
+      #talk .gl button[aria-pressed='true'] {
+        background: var(--fill);
+      }
+      #talk .gl a {
+        color: inherit;
+        text-decoration: underline;
+      }
+      #talk div .btn i {
+        display: block;
+        margin-top: 1px;
+        font:
+          500 12.5px/1.2 Mukta,
+          sans-serif;
+        color: var(--dim);
+      }
+      #talk div .btn kbd ~ i {
+        margin-left: 28px;
+      }
+      #talk kbd {
+        display: inline-block;
+        min-width: 20px;
+        margin-right: 8px;
+        padding: 0 5px;
+        border-radius: 5px;
+        background: var(--bg);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+        font:
+          600 13px/20px Mukta,
+          sans-serif;
+        text-align: center;
+      }
+      #talk form {
+        display: flex;
+        gap: 7px;
+        margin-top: 9px;
+      }
+      #talk input {
+        flex: 1;
+        height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--fill);
+        padding: 0 12px;
+        font-size: 16px;
+      }
+      body:has(#talk:not([hidden])) #toast,
+      body:has(#talk:not([hidden])) #act {
+        display: none;
+      }
+      .says {
+        position: fixed;
+        left: 0;
+        top: 0;
+        max-width: 230px;
+        padding: 5px 12px 4px;
+        border-radius: 13px;
+        background: #fffdf4;
+        color: #1d2623;
+        font:
+          600 15px/1.25 Mukta,
+          sans-serif;
+        box-shadow: 0 3px 12px rgba(10, 25, 20, 0.3);
+        pointer-events: none;
+        width: max-content;
+      }
+      .says small {
+        display: block;
+        margin-top: 1px;
+        font:
+          500 12.5px/1.25 Mukta,
+          sans-serif;
+        color: #5b6661;
+      }
+      .says::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        margin-left: -6px;
+        border: 6px solid transparent;
+        border-top-color: #fffdf4;
+        border-bottom: 0;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        background: #1c5a9c;
+        color: #fff;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        padding: 24px;
+        transition: opacity 0.7s;
+        z-index: 9;
+      }
+      #boot p {
+        margin: 0;
+        font:
+          700 clamp(32px, 7vw, 54px) / 1.05 'Baloo 2',
+          sans-serif;
+      }
+      #boot small {
+        font-size: 18px;
+        margin: 6px 0 20px;
+      }
+      #boot div {
+        height: 8px;
+        width: min(300px, 70vw);
+        margin: auto;
+        background: rgba(255, 255, 255, 0.25);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      #boot em {
+        margin-top: 22px;
+        font-size: 15px;
+        font-style: normal;
+      }
+      #boot div i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: #fff;
+        border-radius: 4px;
+      }
+      #credit {
+        position: fixed;
+        right: 10px;
+        bottom: 4px;
+        font-size: 13px;
+        color: #fff;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+      }
+      #credit a {
+        color: inherit;
+      }
+      @media (max-width: 1240px) {
+        #dock {
+          gap: 8px;
+          padding: 6px 8px;
+        }
+        #modes button {
+          padding: 0 11px;
+        }
+        #lens button {
+          padding: 0 9px;
+        }
+        #hour {
+          width: 96px;
+        }
+        #rain,
+        #dash {
+          padding: 0 11px;
+        }
+        #sky,
+        #time {
+          gap: 8px;
+        }
+        #credit {
+          bottom: auto;
+          top: 3px;
+        }
+      }
+      @media (max-width: 1090px) {
+        #talk {
+          bottom: 150px;
+        }
+        #dock {
+          flex-wrap: wrap;
+          justify-content: center;
+          row-gap: 6px;
+        }
+        #toast {
+          bottom: 150px;
+        }
+        #act {
+          bottom: 270px;
+        }
+        #side {
+          max-height: calc(100% - 170px);
+        }
+      }
+      @media (max-width: 640px) {
+        #side {
+          left: 8px;
+          right: 8px;
+          top: 8px;
+          width: auto;
+          max-height: none;
+        }
+        #find header {
+          padding: 7px 12px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        h1 small {
+          display: none;
+        }
+        #q {
+          height: 44px;
+        }
+        #cats {
+          padding: 7px 10px;
+        }
+        #card {
+          position: fixed;
+          left: 8px;
+          right: 8px;
+          bottom: 202px;
+          max-height: 42vh;
+        }
+        #dock {
+          width: calc(100% - 16px);
+          max-width: none;
+          bottom: 8px;
+          padding: 7px;
+          gap: 7px;
+        }
+        #modes,
+        #lens {
+          width: 100%;
+        }
+        #modes button,
+        #lens button {
+          flex: 1;
+          padding: 0 3px;
+          font-size: 14px;
+        }
+        #lens button {
+          height: 38px;
+        }
+        #sky {
+          width: 100%;
+          gap: 7px;
+        }
+        #time {
+          flex: 1;
+          gap: 6px;
+        }
+        #hour {
+          flex: 1;
+          width: 60px;
+        }
+        #time output {
+          width: 64px;
+        }
+        #mini {
+          width: 112px;
+          height: 112px;
+          top: auto;
+          bottom: 186px;
+          right: 14px;
+        }
+        #stick {
+          bottom: 186px;
+        }
+        #alt {
+          bottom: 312px;
+        }
+        #act {
+          left: auto;
+          right: 14px;
+          bottom: 312px;
+          transform: none;
+          padding: 0 16px;
+          min-height: 52px;
+        }
+        #fist:not([hidden]) ~ #act {
+          right: 86px;
+          bottom: 316px;
+        }
+        #toast {
+          bottom: 206px;
+        }
+        .moving #toast {
+          bottom: auto;
+          top: 134px;
+        }
+        #hud {
+          top: 62px;
+        }
+        #rain,
+        #dash {
+          padding: 0 10px;
+        }
+        #talk {
+          left: 8px;
+          right: 8px;
+          bottom: 182px;
+          transform: none;
+          width: auto;
+          padding: 10px 12px 11px;
+        }
+        #talk p {
+          font-size: 16px;
+          margin: 3px 0 8px;
+        }
+        #talk .gl {
+          font-size: 13.5px;
+          margin: -4px 0 8px;
+        }
+        #talk div .btn {
+          font-size: 15px;
+          min-height: 44px;
+        }
+        .moving #cats,
+        .moving #q {
+          display: none;
+        }
+        #labels button {
+          font-size: 13px;
+          line-height: 20px;
+        }
+        #credit {
+          top: auto;
+          bottom: 178px;
+          right: 12px;
+        }
+        .moving #credit {
+          display: none;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="view" aria-label="3D map of the IIT Bombay campus"></canvas>
+    <div id="labels"></div>
+    <div id="side">
+      <section class="panel" id="find">
+        <header>
+          <h1>IITB virtual campus<small>आई आई टी मुंबई, पवई</small></h1>
+          <button id="info" aria-label="About this map">i</button>
+        </header>
+        <input id="q" type="search" placeholder="Search hostels, labs, canteens" autocomplete="off" aria-label="Search the campus" />
+        <div id="cats"></div>
+        <ul id="hits" hidden></ul>
+      </section>
+      <section class="panel" id="card" hidden></section>
+    </div>
+    <canvas id="mini" width="352" height="352" hidden aria-label="Minimap. Tap to jump there."></canvas>
+    <div id="hud" class="panel" hidden></div>
+    <div id="toast" class="panel" role="status" hidden></div>
+    <button id="fist" aria-label="Punch" hidden>
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <path
+          d="M7 14.5V11a2.4 2.4 0 0 1 4.8 0V9.6a2.5 2.5 0 0 1 5 0v.2a2.5 2.5 0 0 1 4.9.6v.7a2.3 2.3 0 0 1 4.3 1.2V18c0 5-3.200 8-8 8h-2.500C10.500 26 7 22.800 7 18.500z"
+          fill="currentColor"
+        />
+        <path
+          d="M11.800 11v3.500M16.800 10v4.500M21.700 11v3.500M7 14.500c0 2 1.500 3 3.500 3H16c1.800 0 2.600 1 2.600 2.200S17.600 22 16 22h-2"
+          fill="none"
+          stroke="#a8301a"
+          stroke-width="1.500"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <button id="act" hidden></button>
+    <section id="talk" class="panel" hidden aria-live="polite">
+      <button class="x" aria-label="End the talk">×</button>
+      <h2><b></b><small></small></h2>
+      <p></p>
+      <div></div>
+      <form><input type="text" maxlength="300" autocomplete="off" aria-label="Say something" /><button class="btn go">Bolo</button></form>
+    </section>
+    <div id="stick" hidden><i></i></div>
+    <div id="alt" hidden><button data-k="1" aria-label="Up">▲</button><button data-k="-1" aria-label="Down">▼</button></div>
+    <nav class="panel" id="dock">
+      <div id="modes" role="group" aria-label="How to move around">
+        <button data-m="map" aria-pressed="true">Map</button><button data-m="drone" aria-pressed="false">Drone</button
+        ><button data-m="walk" aria-pressed="false">Walk</button><button data-m="cycle" aria-pressed="false">Cycle</button
+        ><button data-m="ride" aria-pressed="false">Tum-tum</button>
+      </div>
+      <div id="lens" role="group" aria-label="Camera view">
+        <button aria-pressed="true">Tilted</button><button aria-pressed="false">From above</button>
+      </div>
+      <div id="sky">
+        <div id="time">
+          <output id="clock">8:30 am</output
+          ><input id="hour" type="range" min="0" max="23.75" step="0.25" value="8.5" aria-label="Time of day" />
+        </div>
+        <button id="rain" aria-pressed="false">Monsoon</button>
+        <button id="dash">8:30 dash</button>
+      </div>
+    </nav>
+    <div id="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>
+    <section id="about" class="panel" hidden>
+      <button class="x" id="aboutx" aria-label="Close">×</button>
+      <h2>About this map</h2>
+      <p>
+        A fan-made model of the IIT Bombay campus, built for fun. It is not an official IIT Bombay product, and it is no use for emergencies
+        or surveying.
+      </p>
+      <p>
+        Should something here be corrected or taken out, a name for example? Open an issue on this project's GitHub page, or tell the person
+        who sent you the link.
+      </p>
+      <h3>The five ways to look around</h3>
+      <ul>
+        <li>
+          <b>Map</b>: the whole campus from the air. Drag to move, right-drag or two fingers to turn, scroll or pinch to zoom, click a
+          building for details. Tilted, or straight from above like a paper map.
+        </li>
+        <li>
+          <b>Drone</b>: free flight. W A S D to fly, E and Q for up and down, drag to look, Shift to go fast. It stops at walls instead of
+          flying through them.
+        </li>
+        <li><b>Walk</b>: on foot. My eyes is true first person at 1.6 m. Behind me shows you from the back.</li>
+        <li><b>Cycle</b>: your own red cycle, faster, and you lean into turns. Same two views.</li>
+        <li><b>Tum-tum</b>: sit back while the shuttle does its round. Ride in your seat or watch from outside.</li>
+      </ul>
+      <p>
+        V switches between the two views of each mode. The camera behind you is kept clear of walls: it swings aside, then moves closer, and
+        in a tight gap it drops into your eyes until there is room again.
+      </p>
+      <h3>Places you can walk into</h3>
+      <ul>
+        <li>
+          <b>Main Building</b> and <b>LT PCSA</b>, joined by the covered corridor, on to the <b>SOM</b>, its Well with the steps, the bridge
+          and the roof of <b>Cafe '92</b>.
+        </li>
+        <li>
+          <b>Lecture Hall Complex 1, 2 and 3</b>: one walk on the first floor, over the Infinite Corridor through Shiru Café, or down in the
+          food court.
+        </li>
+        <li>The <b>Infinite Corridor</b> along its whole length, and the open space between Electrical and Girish Gaitonde.</li>
+        <li>
+          <b>Central Library</b>, the <b>Convocation Hall</b> with its stage, <b>KReSIT</b>, <b>VMCC</b> and the <b>open-air theatre</b>.
+        </li>
+        <li>
+          <b>Hostel 5</b>: three floors of verandahs, some rooms, the lounge and the reading room. The mess cone of
+          <b>Hostels 12, 13 and 14</b>.
+        </li>
+      </ul>
+      <h3>Things to do on foot</h3>
+      <ul>
+        <li>
+          <b>Talk to people.</b> Stand near anybody and press E. Pick a question or type your own. Ask the way to a place and they draw it
+          on the road for you.
+        </li>
+        <li>
+          <b>Ride anything.</b> Walk up to a parked cycle or scooter, or to someone riding past, and press E (or tap the blue button). The
+          cow, the dogs, the leopard and the crocodile carry you too. W to go, Shift for speed, E to get off. What you leave stays where you
+          left it.
+        </li>
+        <li>
+          <b>Pick a fight.</b> Press F next to somebody, or tap the fist. Keep pressing for a combination, run into it for a flying one.
+          Some will run, some will hit back, three good ones put a person down for a while, and five put you down. Watchmen come over when
+          they see it. Children cannot be hit.
+        </li>
+        <li>
+          <b>Climb trees.</b> Stand at the trunk of a rain tree, mango, gulmohar, copperpod, silk cotton, coconut or toddy palm and press E.
+          W up, S down, and at the top you sit on a branch. E to jump.
+        </li>
+        <li>
+          <b>Swim.</b> Walk into Powai or Vihar Lake. Shift for front crawl. The water hyacinth floats, so push straight through. In the
+          real Powai Lake, please don't: the crocodiles are real too.
+        </li>
+        <li>
+          <b>Mind your step.</b> Trees, walls, vehicles, benches, animals and people are solid. Traffic brakes for you or goes round. The
+          campus wall can be hopped with E.
+        </li>
+        <li>
+          There is a cheat code. Hint: type what everybody calls the December festival. On a phone, go to Map and type it in the search box.
+        </li>
+      </ul>
+      <h3>Also here</h3>
+      <ul>
+        <li>
+          Watchmen at the hostels, SAC, library, lecture halls and gates. Stand in front of one and he salutes. Students, joggers and
+          friends chatting are around too, real professors stand near their departments, and children play tag at the park, the KV ground
+          and the Campus School. Stop near them and they wave.
+        </li>
+        <li>8:30 dash: you wake up late in a random hostel. Reach the lecture hall in time.</li>
+        <li>Five kinds of campus wildlife are hiding out there. <span id="wild"></span></li>
+      </ul>
+      <h3>What is real</h3>
+      <ul>
+        <li>
+          Footprints, roads, names, courts, sculptures, power lines, the Tansa pipelines and Metro Line 6:
+          <a href="https://www.openstreetmap.org/relation/8546708">OpenStreetMap</a> contributors, ODbL. The metro is still being built, so
+          no trains.
+        </li>
+        <li>
+          Campus building heights:
+          <a href="https://sites.research.google/gr/open-buildings/temporal">Google Open Buildings 2.5D Temporal</a>, 2023, CC BY 4.0. The
+          card for each building says whether its height was measured, estimated or judged from photos.
+        </li>
+        <li>The city around it: <a href="https://overturemaps.org">Overture Maps</a> buildings, December 2026 release, ODbL.</li>
+        <li>
+          Colours of the ground, roofs and hills, and where the lake weed is: Sentinel-2 satellite image of 12 December 2026. Contains
+          modified Copernicus Sentinel data 2026.
+        </li>
+        <li>
+          Where the 33,000 trees on and around campus grow, and how tall they are (each trunk is placed by rule inside that cover, clear of
+          the roads): <a href="https://registry.opendata.aws/dataforgood-fb-forestsv2/">Canopy Height Maps v2</a> by Meta and World
+          Resources Institute, CC BY 4.0. Source imagery © Vantor.
+        </li>
+        <li>
+          The mix of tree species: counts in the
+          <a href="https://www.iitb.ac.in/deanpl/images/basic/WWF_Report.pdf">WWF-India campus biodiversity report</a>, 2008–09.
+        </li>
+        <li>
+          Hills: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> on AWS, and Copernicus DEM GLO-30 further out, ©
+          DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA.
+        </li>
+        <li>
+          Road widths, kerbs, railings, the outer wall, the gates and the look of the places you can walk into: read by eye from Google
+          Street View, public photos and campus videos, and measured against the footprints. All of it is modelled from scratch, no picture
+          is used in the map. Some of those pictures are more than ten years old, so newer paint and new cafés may be missing.
+        </li>
+        <li>Close-up textures of grass, bark, asphalt and plaster: <a href="https://polyhaven.com">Poly Haven</a>, CC0.</li>
+      </ul>
+      <div id="unsure" hidden>
+        <h3>Not verified</h3>
+        <p>
+          No picture, video or plan was found for <span id="unn"></span> spots. Rooms among them stay shut instead of being invented. If you
+          know what is there, that is where the map needs you.
+        </p>
+        <label><input type="checkbox" id="unsw" /> Mark them on the map</label>
+        <div id="unlist"></div>
+      </div>
+      <h3>Real professors</h3>
+      <p>
+        The faculty boards near the departments, and the few figures who carry a real name, use facts from official IIT Bombay pages: title,
+        research, courses, and a link to the page, read on 28 December 2026. They are a selection, not the full faculty. Nothing they say is
+        a quote, no figure is a likeness, and nobody can hit them. Everyone else on the map is invented.
+      </p>
+      <h3>How people talk</h3>
+      <p>Mostly insti Hindi. Press Meaning under a line to read it in English.</p>
+      <h3>What is made up</h3>
+      <p>
+        What people say. The rooms behind closed doors. Inside Hostel 5 and the School of Management, on the upper floor of the Library and
+        on the ground floors of Electrical and Girish Gaitonde, parts of the layout are a guess, because no picture shows them.
+      </p>
+      <p>
+        Which species stands at which spot, the shrubs, the trees on the hills further out (scattered where the satellite sees forest),
+        windows and wall colours of the ordinary buildings, rooftop tanks and solar panels, lamp posts, parked cars, traffic, people, and
+        any animal that lets you ride it.
+      </p>
+    </section>
+    <div id="boot">
+      <p>IITB virtual campus</p>
+      <small id="bootmsg">Planting trees in Powai</small>
+      <div><i id="bar"></i></div>
+      <em>A fan project. Not made or approved by IIT Bombay.</em>
+    </div>
+    <script>
+      addEventListener(
+        'error',
+        (e) => {
+          if (!e.target || e.target.tagName !== 'SCRIPT') return;
+          const n = +(/^try(\d)$/.exec(window.name) || [0, 0])[1];
+          if (location.hostname === 'localhost' && n < 4) {
+            window.name = 'try' + (n + 1);
+            setTimeout(() => location.reload(), 300);
+          } else document.getElementById('bootmsg').textContent = 'The connection dropped while loading. Reload the page to try again.';
+        },
+        true,
+      );
+    </script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+[out:json][timeout:170][bbox:19.1185,72.8950,19.1475,72.9260];
+(
+  nwr["building"]; nwr["building:part"]; way["highway"]; nwr["leisure"]; nwr["natural"]; nwr["landuse"]; nwr["water"]; way["waterway"];
+  nwr["amenity"]; nwr["shop"]; nwr["tourism"]; nwr["office"]; nwr["historic"]; nwr["sport"]; nwr["name"]; way["barrier"]; nwr["man_made"]; nwr["place"];
+);
+out body geom qt;
