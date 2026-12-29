@@ -267,120 +267,99 @@ export const YEARS = ['1st year (freshie)', '2nd year (sophie)', '3rd year (thir
 // ---- remarks in a bubble as you walk by (short: they have to fit over a head)
 export const PASS = {
   s: block(`
-@8-17.5 Attendance lag gayi kya? | Has attendance been taken?
+@8-17.5 Attendance ho gayi kya? | Has attendance been taken?
 @7-22 Tum-tum aayi kya? | Is the tum-tum here yet?
-@7.5-21 Late ho {gaya|gayi} yaar. | I am so late.
+@7.5-21 Late ho {gaya|gayi} yaar. | I am late.
 @7.5-22 Mess ya canteen? | Mess or canteen?
-Submission 11:59 ka hai. Hamesha 11:59. | It is due at 11:59. It is always 11:59.
-Bas ek extension mil jaye. | If only I got one more extension.
-CPI ki baat mat kar. | Do not talk about CPI.
-Tut khola hi nahi abhi tak. | I have not even opened the tutorial sheet.
-Kal quiz hai? Kaunsa quiz? | A quiz tomorrow? What quiz?
-Chai? | Tea?
+Submission kab tak hai? | When is it due?
+Tut kiya tune? | Did you do the tutorial?
+Kal quiz hai kya? | Is there a quiz tomorrow?
+Chai peeni hai? | Want some tea?
 Slides upload hui kya? | Are the slides up?
-Charger kiske paas hai? | Who has a charger?
+Charger hai kisi ke paas? | Does anybody have a charger?
 Main paanch minute mein aa {raha|rahi} hoon. | I will be there in five minutes.
-Slot clash ho gaya yaar. | Two of my courses clash.
+Mera slot clash ho raha hai. | Two of my courses clash.
 @8-24 Library mein seat milegi? | Will there be a seat in the library?
-Arre, ID card room pe reh gaya! | Oh no, my ID card is in my room!
-Group project hai. Group kahan hai? | It is a group project. Where is the group?
+ID card room pe reh gaya yaar. | I left my ID card in my room.
 Webmail dekha? | Did you check your mail?
 @7-23 Buggy full thi, paidal aa {gaya|gayi}. | The buggy was full, so I walked.
-TA ne ek number kaat liya. | The TA took off one mark.
-@16-4 Wing mein kiske paas Maggi hai? | Who in the wing has Maggi?
-@8-22 Quiz postpone ho gaya! Best day. | The quiz got postponed! Best day.
-Yaar, neend aa rahi hai. | I am so sleepy.
-@6-22,dry Kaun hai enthu? Lake chalte hain. | Who is up for it? Let us go to the lake.
-@21-4 Plan ditch. So {jaata|jaati} hoon. | Forget the plan. I am going to sleep.
-Delta kaam bacha hai. Delta. | Just a tiny bit of work left. Tiny.
-@6-23 Aaj ka goal: kal ka kaam. | Goal for today: yesterday's work.
-LDAP password phir bhool {gaya|gayi}. | I forgot my login again.
-Cycle ka lock kahan gaya? | Where is my cycle lock?
-Treat pending hai, yaad hai na? | You owe me a treat, remember?
+@16-4 Maggi hai kisi ke paas? | Does anybody have Maggi?
+@8-22 Quiz postpone ho gaya. | The quiz got postponed.
+Neend aa rahi hai yaar. | I am sleepy.
+@6-22,dry Lake chalein? | Shall we go to the lake?
+@21-4 Main so {raha|rahi} hoon, kal milte hain. | I am going to sleep, see you tomorrow.
+Thoda sa kaam bacha hai. | There is a little work left.
+Cycle kahan lagayi thi maine? | Where did I park my cycle?
+Raat ko call kar{ta|ti} hoon. | I will call you tonight.
+Tu nikal, main aat{a|i} hoon. | You go ahead, I am coming.
 @h8
-@8.45-8.8 Bhaag, 8:30 ho gaya! | Run, it is 8:30!
-@8.6-9.5 Breakfast aaj bhi chhoot gaya. | Missed breakfast again.
-@8.4-9.5 Aankh hi 8:24 pe khuli. | I woke up at 8:24.
-8:30 ki class kisne banayi? | Who invented the 8:30 class?
-Attendance ke baad so {jaunga|jaungi}. | I will sleep after attendance.
-@8.3-8.8 Pehli row hi bachi hogi ab. | Only the first row will be left now.
+@8.4-8.8 Chal jaldi, 8:30 ho raha hai. | Come on, it is almost 8:30.
+@8.6-9.5 Breakfast nahi kiya aaj. | I had no breakfast today.
+@8.4-9.5 Alarm baja hi nahi. | My alarm did not ring.
+Kaunse room mein hai class? | Which room is the class in?
 @noon
-Mess mein aaj kya hai? | What is for lunch today?
-Phir se rajma? Chalo theek hai. | Rajma again? Fine.
-Lunch ke baad seedha neend. | Straight to sleep after lunch.
-Line dekh. Canteen chalte hain. | Look at that queue. Canteen it is.
-@12-13.9 Do baje lab hai, jaldi kha. | Lab at two, eat fast.
+Mess mein kya hai aaj? | What is there in the mess today?
+Khana kha liya? | Have you eaten?
+Line lambi hai, canteen chalein? | The queue is long, shall we go to the canteen?
+@12-13.9 Do baje lab hai. | I have a lab at two.
 @eve
-SAC chal, match hai. | Come to SAC, there is a match.
-@dry Lake side walk? | A walk by the lake?
-@17-18 GC practice chhe baje! | GC practice at six!
-Samose garam hain, jaldi. | The samosas are hot, hurry.
-@dry Aaj ground pe kaun kaun hai? | Who is on the ground today?
+SAC jaa {raha|rahi} hoon, aayega koi? | I am going to SAC, is anybody coming?
+@dry Lake side chalein? | Shall we walk by the lake?
+@17-18 Practice chhe baje hai na? | Practice is at six, right?
+@dry Football ke liye kitne log hain? | How many are we for football?
 @late
-Night canteen chalu hai na? | The night canteen is open, right?
-Pehle Maggi, phir assignment. | Maggi first, then the assignment.
-@1.5-3 Do baje kaun sota hai? | Who sleeps at two?
-Aaj nightout pakka. | An all-nighter for sure.
-Ek episode, phir pakka padhai. | One episode, then I study. Really.
+Canteen khuli hai abhi? | Is the canteen still open?
+Assignment ho gaya tera? | Is your assignment done?
+Kal subah uthna hai yaar. | I have to get up in the morning.
 @rain
-Chhaata lab mein chhoot gaya. | I left my umbrella in the lab.
-Joote gaye. | There go my shoes.
-Yeh baarish nahi, Powai hai. | This is not rain, this is Powai.
-Mera chhaata kisi ne utha liya! | Somebody took my umbrella!
-@7-18 LHC tak tairna padega. | We will have to swim to LHC.
-Moze tak geele hain. | Even my socks are wet.
-@7-22 Buggy band? Aaj hi? | No buggy? Today of all days?
+Chhaata laya hai kya? | Did you bring an umbrella?
+Joote poore geele ho gaye. | My shoes are soaked.
+Ruk ja, thodi kam hone de. | Wait, let it slow down.
+@7-22 Buggy chal rahi hai kya? | Is the buggy running?
 @end
-Endsem ke baad do din {sounga|soungi}. | After endsems I will sleep for two days.
-Syllabus kitna hai? ...Itna?! | How much is the syllabus? ...That much?!
+Syllabus kahan tak hai? | How far does the syllabus go?
 Past papers hain kisi ke paas? | Does anybody have old papers?
-Library full hai. Corridor hi sahi. | The library is full. The corridor will do.
-Lock in karna hai ab. | Time to concentrate now.
+Library full hai. | The library is full.
+Kitne paper bache hain tere? | How many exams do you have left?
 @mid
-Midsem ka seating plan aaya? | Is the seating plan for the midsem out?
-Midsem ke baad se serious, pakka. | Serious from after the midsem, promise.
+Seating plan aaya kya? | Is the seating plan out?
 @place
 Shortlist aayi kya? | Is the shortlist out?
-Tie baandhna aata hai kisi ko? | Does anybody know how to tie a tie?
-Kaunsa slot hai tera? | Which interview slot do you have?
+Tie baandhna aata hai? | Do you know how to tie a tie?
+Interview kitne baje hai? | What time is the interview?
 @intern
-Test Saturday ko hai. Har Saturday. | The test is on Saturday. Every Saturday.
-Resume mein ek line aur chahiye. | I need one more line in my resume.
+Test Saturday ko hai na? | The test is on Saturday, right?
+Resume dekh lega ek baar? | Will you look at my resume once?
 @fest
-@14-23 Sound check abhi bhi chal raha hai! | The sound check is still going on!
-@9-21 Pronite ka pass mila? | Did you get a pass for the big concert?
-Aaj campus pehchan mein hi nahi aa raha. | You would not recognise the campus today.
-Chhe log ruke hain mere room mein. | Six people are staying in my room.
+@14-23 Sound check chal raha hai. | They are doing the sound check.
+@9-21 Pass mil gaya kya? | Did you get a pass?
 @y0
-@fresh,8-17 Bhaiya, LH 101 kidhar hai? | Which way is LH 101?
-@fresh,8-20 Aaj phir orientation hai. | Another orientation today.
-Mummy ka phone aaya tha. | My mother called.
+@fresh,8-17 LH 101 kidhar hai? | Which way is LH 101?
+@fresh,8-20 Orientation kitne baje hai? | What time is the orientation?
 @y3
-@spring Yeh last semester hai yaar. | It is the last semester.
-@spring Farewell ki photo kab hai? | When is the farewell photo?
+@spring Farewell kab hai? | When is the farewell?
 @y5
-Guide ne kuch bola kya? | Did my guide say anything?
-Paper "minor revision" mein aaya! | The paper came back with minor revisions!
-Simulation chal rahi hai. Kal se. | The simulation is running. Since yesterday.
+Guide se baat hui? | Did you talk to your guide?
+Paper ka review aa gaya. | The reviews of my paper are in.
 @mr
 Chala, ushir zala. | Come on, it is late.
 Chaha gheu ya ka? | Shall we have tea?
 Udya submission aahe na? | The submission is tomorrow, right?
 @lib
-Socket wali seat mil gayi! | I got a seat with a socket!
-Shh. Bas ek chapter. | Shh. Just one chapter.
+Socket wali seat hai kya? | Is there a seat with a socket?
+Dheere bol. | Speak softly.
 @lhc
 @7.5-18 LC hai ya LH? | Is it LC or LH?
-@7.5-18 AC wali side baith. | Sit on the AC side.
+@7.5-18 Peeche baithte hain. | Let us sit at the back.
 @sac
-Ek baar aur, top se! | Once more, from the top!
-Music room kiske paas hai? | Who has booked the music room?
+Ek baar aur karte hain. | Let us do it once more.
+Music room khaali hai kya? | Is the music room free?
 @hostel
-Lift phir se band hai? | Is the lift stuck again?
-Washing machine khaali hai kya? | Is a washing machine free?
+Lift band hai kya? | Is the lift not working?
+Washing machine khaali hai? | Is a washing machine free?
 @dept
-@8-18 Lab manual kiske paas hai? | Who has the lab manual?
-@9-19 Prof cabin mein hain kya? | Is the prof in the office?
+@8-18 Lab manual hai kya tere paas? | Do you have the lab manual?
+@9-19 Sir cabin mein hain kya? | Is the prof in the office?
 @lake
 @6-19 Magarmach dikha kya? | Did you see the crocodile?
 @pool
@@ -388,89 +367,70 @@ Washing machine khaali hai kya? | Is a washing machine free?
 `),
   en: block(`
 @12-14 %eat Mess is still open. | %=eat
-@8-17 Is attendance over already?
-One coffee, then the tut.
-The %dish at home. That is all I am saying. | %=dish
-I will come in five minutes. Real minutes.
-Quiz is next week, no? Tell me it is next week.
-Amma called. I said yes, I am eating.
+@8-17 Is attendance over?
 Did the slides come?
-%ok, one last round and then we study. | %=ok
-@12-15 Today the sambar? %good! | %=good
+Quiz is next week, no?
+I will come in five minutes.
+I am just going to call home.
+%ok, let us go. | %=ok
+@12-15 There is sambar today. %good. | %=good
 @rain
-At home we call this drizzle.
-My umbrella went to class with somebody else.
+Did you bring an umbrella?
 @late
-Night canteen?
-@1.5-3 Two o clock. Perfect time to begin.
+Is the night canteen open?
 @end
-Endsem first. Then sleep. Then food. Then sleep.
+How many exams do you have left?
 `),
   p: block(`
-Hmm. Proof trivial hai. | Hmm. The proof is trivial.
 @6-12 Good morning.
-@7-22 Yahan kisne park kiya hai? | Who has parked here?
-Friday tak submit kar dijiye. | Submit it by Friday, please.
+Hmm, theek hai. Kal dekhte hain. | All right. Let us look at it tomorrow.
+Friday tak submit kar dijiye. | Please submit it by Friday.
 Office hours chaar baje hain. | Office hours are at four.
-Pehle paper padhiye. | Read the paper first.
-@8-20 Meeting thi kya aaj? | Was there a meeting today?
-Tutorial khud kiya karo, beta. | Do the tutorial yourselves.
-@8-18 Phir se projector? | The projector again?
-Class mein dikhe nahi aap. | I did not see you in class.
-@rain
-Lecture hoga. Baarish mein bhi. | There will be a lecture. Rain or not.
+@8-20 Meeting kitne baje hai? | What time is the meeting?
+@8-18 Projector chal raha hai kya? | Is the projector working?
+Mail kar dijiye mujhe. | Please send me a mail.
 @end
-Paper lamba nahi hai. | The paper is not long.
+Seating plan notice board pe hai. | The seating plan is on the notice board.
 `),
   j: block(`
 Do round aur. | Two more rounds.
 @5-11 Morning!
-Left se, left se. | Keep left, keep left.
-Aaj paanch ho jayenge. | Five today, I think.
-Saans... ek minute. | Breath... one minute.
-Hill pe thoda dheere. | A little slower on the hill.
-Paani hai kisi ke paas? | Does anybody have water?
-Bas is pedh tak. | Just up to this tree.
-@rain
-Baarish mein bhaagna best hai. | Running in the rain is the best.
+Left se, left se. | On your left.
+Ek minute ruk. | Wait a minute.
+Paani hai kya? | Do you have water?
+Dheere, dheere. | Slowly.
 `),
   guard: block(`
 ID card dikhaiye. | Your ID card, please.
-Dheere, dheere. | Slowly, slowly.
 Namaskar.
-Thamba, thamba. ID? | Wait, wait. ID?
-Helmet kahan hai? | Where is your helmet?
+Thamba. ID? | Wait. ID?
 Entry kar dijiye. | Please sign the register.
 Cycle stand pe lagaiye. | Park the cycle in the stand.
 Side se, side se. | Keep to the side.
-Kay mhantay? Sab theek? | How are things? All well?
-Aage badhiye, line mein. | Move up, in line please.
+Kay mhantay? | How are things?
+Aage badhiye. | Move along, please.
 @rain
-Paus khup aahe. Andar aa jaiye. | It is raining hard. Come inside.
+Andar aa jaiye. | Come inside.
 @late
-Itni raat ko? ID card. | So late? ID card.
-@h8
-@8.45-8.8 Bhaagiye, 8:30 ho gaya! | Run, it is 8:30!
+ID card dikhaiye, der ho gayi hai. | Your ID card please, it is late.
 `),
   cook: block(`
 Next!
-Do minute, do minute! | Two minutes, two minutes!
-Garam chai! | Hot tea!
+Do minute. | Two minutes.
+Chai, chai! | Tea, tea!
 Token number?
 Parcel ya yahin? | Take away or here?
 UPI kar do. | Pay by UPI.
 Ek vada pav, do cutting! | One vada pav, two half teas!
-Chhutta nahi hai. | I have no change.
-Bolo bolo, kya du? | Tell me, what will you have?
-@7-11 Poha khatam. Upma hai. | Poha is over. There is upma.
-Kaun cheese Maggi? | Whose is the cheese Maggi?
+Chhutta hai kya? | Do you have change?
+Bolo, kya du? | What will you have?
+@7-11 Poha khatam, upma hai. | Poha is over, there is upma.
+Cheese Maggi kiski hai? | Whose is the cheese Maggi?
 @rain
-Pakode nikal rahe hain! | Pakoras coming out!
-@late
-Ek line mein, sabko milega. | One line, everybody will get some.
+Pakode garam hain. | The pakoras are hot.
 `),
   k: block(`
-Pakad ke dikhao! | Catch me if you can!
+Pakad ke dikhao! | Catch me!
 Tu out hai! | You are out!
 Didi, dekho! | Sister, look!
 Meri baari! | My turn!
@@ -478,294 +438,249 @@ Cheating mat kar! | No cheating!
 `),
   staff: block(`
 Zara side se. | Keep to the side, please.
-Patte phir gir gaye. | The leaves have fallen again.
 Geela hai, sambhal ke. | It is wet, careful.
+Udhar ka ho gaya? | Is that side done?
 `),
   driver: block(`
-Baithiye, baithiye! | Sit down, sit down!
-Aage jagah hai! | There is room in front!
+Baithiye, baithiye. | Sit down, sit down.
+Aage jagah hai. | There is room in front.
 `),
   visitor: block(`
-@6.5-18.5 Kitna hara hai yahan! | How green it is here!
-@6.5-18.5 Ek photo is pedh ke saath. | One photo with this tree.
-@!hostel Hostel kis taraf hoga? | Which way is the hostel, I wonder?
-Thoda baith lein kahin? | Shall we sit down somewhere?
-Kitna chalna padta hai yahan! | You walk so much here!
+@6.5-18.5 Kitna hara hai yahan. | How green it is here.
+@6.5-18.5 Ek photo le lo. | Take a photo.
+@!hostel Hostel kis taraf hai? | Which way is the hostel?
+Thoda baith jaate hain. | Let us sit for a bit.
 `),
   star: block(`
 Stage kis taraf hai? | Which way is the stage?
-Yahan toh jungle hai! | It is a forest here!
+Kitna bada campus hai! | What a big campus!
 Sound check hua? | Is the sound check done?
-Photo ek, bas ek! | One photo, just one!
 @6.5-18.5 Kitne ped hain yahan! | So many trees here!
 `),
 };
 
 // ---- what friends say to each other while you listen in; the turns go round the group
 export const CHATTER = scenes(`
-CPI se kya hota hai. | CPI does not matter.
-Teri kitni hai? | What is yours?
-9.6.
-Haan, phir toh kuch nahi hota. | Right, then it does not matter.
+Ghar pe bataya CPI ka? | Did you tell them about your CPI at home?
+Haan, kal raat. | Yes, last night.
+Kya bole? | What did they say?
+Papa chup the. Phir poochha khaana theek mil raha hai na. | Papa was quiet. Then he asked if I was getting proper food.
+Bas? | That is all?
+Bas. Maine aadha ghanta socha tha kya {bolunga|bolungi}. | That is all. I had spent half an hour thinking what to say.
+
+@13-24 Tu sach mein masters [karega|karegi]? | Are you really going to do a master's?
+Mann toh hai. Loan ka dekhna padega. | I want to. I have to see about the loan.
+Pehle do saal job kar le. | Work for two years first.
+Phir wapas padhne ka mann rahega? | Will I still want to study after that?
+Pata nahi. Mere cousin ka raha. | I do not know. My cousin did.
+
+Usne branch change ka form bhar diya. | He filled in the branch change form.
+Achha? Usne toh bola tha nahi karega. | Really? He said he would not.
+Ghar se phone aaya tha. | He got a call from home.
+Aur woh khud kya chahta hai? | And what does he want himself?
+Yeh maine poochha. Usne topic badal diya. | I asked him that. He changed the subject.
+
+@17-24 Tu aaj kal dinner pe nahi [dikhta|dikhti]. | I do not see you at dinner these days.
+Lab se late {aata|aati} hoon. | I get back late from the lab.
+Bol [deta|deti], plate rakh dete. | You could have said, we would keep a plate.
+Roz roz kya bolun. | I did not want to ask every day.
+Roz nahi, ek baar bol de. | Not every day, just once.
+
+Farewell ke baad sab alag ho jayenge. | After the farewell we will all be in different places.
+Call karte rahenge. | We will keep calling.
+Pichhle batch ne bhi yahi bola tha. | The last batch said that too.
+Toh? Karte hain woh? | And? Do they?
+Do teen log. Baaki birthday pe. | Two or three do. The rest on birthdays.
+
+@19-24 Guide ko bata diya result galat tha. | I told my guide the result was wrong.
+Gussa hue? | Were they angry?
+Nahi. Bole, do mahine pehle batana tha. | No. They said I should have told them two months ago.
+Woh toh sahi hai. | That is fair.
+Haan. Ab phir se shuru karna hai. | Yes. Now I start again.
 
 Assignment shuru kiya? | Did you start the assignment?
-PDF khola tha. | I opened the PDF.
-Aadha kaam ho gaya phir. | Then half of it is done.
+Nahi yaar. Tune? | No. You?
+Do question ho gaye. | I have done two questions.
+Dikha dena baad mein. | Show me later.
 
-@paf PAF ke speaker kaun laayega? | Who is bringing the speakers for PAF?
-Tu. | You.
-Kab se? | Since when?
-Abhi se. | Since now.
+Notes hain tere paas? | Do you have the notes?
+Haan, bhej{ta|ti} hoon. | Yes, I will send them.
+Thanks yaar. | Thanks.
 
-@dry,!monsoon Kal se subah chhe baje {uthunga|uthungi}. | From tomorrow I get up at six.
-Yeh tune July mein bhi bola tha. | You said that in July too.
-Tab baarish thi. | It was raining then.
-
-@10-22 Hiranandani chalte hain. | Let us go to Hiranandani.
-Paidal? | On foot?
-Auto se. Kal quiz hai, energy bacha. | By auto. Quiz tomorrow, save your energy.
+@10-22 Hiranandani chalein? | Shall we go to Hiranandani?
+Kab? | When?
+Saat baje? | At seven?
+Theek hai. | All right.
 
 @13-24 Aaj mess mein paneer tha. | There was paneer in the mess today.
-Asli paneer? | Real paneer?
-Yeh philosophy ka sawaal hai. | That is a question for philosophers.
+Achha tha? | Was it good?
+Theek tha. | It was all right.
 
-Woh bol raha tha paper easy tha. | He said the paper was easy.
-Pichhle saal topper kaun tha? | Who topped last year?
-Oh. Wahi. | Oh. Him.
+Paper kaisa gaya? | How did the exam go?
+Theek. Last wala nahi hua. | All right. I could not do the last one.
+Kisi se nahi hua woh. | Nobody could.
 
-Kal magarmach dikha! | I saw the crocodile yesterday!
-Magarmach ya lakdi? | Crocodile or a log?
-Lakdi. Par darawani wali. | A log. But a scary one.
+Meri cycle nahi mil rahi. | I cannot find my cycle.
+Kahan lagayi thi? | Where did you park it?
+Library ke paas, shayad. | Near the library, I think.
+Chal, dekhte hain. | Come, let us look.
 
-GC mein hum kahan hain? | Where are we in the GC?
-Neeche se second. | Second from the bottom.
-Improvement hai! | That is an improvement!
-
-Meri cycle gayab hai. | My cycle is gone.
-Gayab, ya kahan lagayi woh yaad nahi? | Gone, or you forgot where you parked it?
-...Library ke paas dekh ke {aata|aati} hoon. | ...I will go and check near the library.
-
-Notes hain? | Do you have the notes?
-Hain. | Yes.
-Bhej na. | Send them.
-Meri handwriting padh [lega|legi]? | Can you read my handwriting?
-...Rehne de. | ...Never mind.
-
-@10-24 Tu class mein [tha|thi] kya? | Were you in class?
-Haan, sabse peeche. | Yes, right at the back.
-Kya padhaya? | What did they teach?
-Peeche tak awaaz nahi aati. | You cannot hear anything at the back.
+@10-24 Class mein kya hua aaj? | What happened in class today?
+Naya chapter shuru kiya. | They started a new chapter.
+Attendance li? | Did they take attendance?
+Haan. | Yes.
+Arre yaar. | Oh no.
 
 @8-18 Attendance kitni hai teri? | What is your attendance?
 Unyasi. | Seventy-nine.
 Assi chahiye na? | You need eighty, no?
-Isliye toh aaj {aaya|aayi} hoon. | That is why I came today.
+Haan, isliye aaj {aaya|aayi}. | Yes, that is why I came today.
 
-Treat kab de [raha|rahi] hai? | When are you giving us a treat?
-Kis baat ki? | What for?
-Intern lagi na! | You got the internship!
-Stipend toh aane de pehle. | Let the stipend come first.
+Intern lag gayi teri? | Did you get the internship?
+Haan, kal mail aaya. | Yes, the mail came yesterday.
+Congrats! Treat kab? | Congrats! When is the treat?
+Weekend pe. | On the weekend.
 
-@6-14 Kal kitne baje [soya|soyi]? | When did you sleep yesterday?
-Kal? Mera kal abhi khatam nahi hua. | Yesterday? Mine is not over yet.
+Kapde dhone hain. Machine khaali hai? | I have to wash clothes. Is a machine free?
+Nahi, line hai. | No, there is a queue.
+Raat ko kar{ta|ti} hoon phir. | I will do it at night then.
 
-Kapde dhoye? | Did you wash your clothes?
-Machine khaali nahi thi. | The machine was not free.
-Teen hafte se? | For three weeks?
-Lambi line hai. | It is a long queue.
-
-Roommate kahan hai? | Where is your roommate?
-Library mein padh {raha|rahi} hai. | Studying in the library.
-Sach mein? | Really?
-Story toh canteen ki daali hai. | The story just posted says canteen.
-
-Maine gym join kar li! | I joined the gym!
-Kab jaana hai? | When do we go?
-Join kar li, itna kaafi hai. | I joined. That is enough.
+Roommate kahan hai tera? | Where is your roommate?
+Library mein. | In the library.
+Call kar na, dinner ke liye. | Call them, for dinner.
 
 Yeh course kaisa hai? | How is this course?
-Prof achhe hain. | The prof is nice.
+Achha hai, par assignments bahut hain. | Good, but there are lots of assignments.
 Grading?
-Prof bahut achhe hain. | The prof is very nice.
-
-Group project mein tune kya kiya? | What did you do in the group project?
-Font choose kiya. | I chose the font.
-Aur? | And?
-Heading bold ki. | I made the heading bold.
-
-SOP likh {raha|rahi} hoon. | I am writing my statement of purpose.
-Kitna hua? | How far are you?
-"Since childhood", itna. | "Since childhood", that far.
+Theek hai. | All right.
 
 Elective kaunsa liya? | Which elective did you take?
-Jo subah nahi hai. | The one that is not in the morning.
-Subject kya hai? | What is the subject?
-Bola na, jo subah nahi hai. | I told you, the one not in the morning.
+Psychology.
+Seat thi? | Were there seats?
+Haan, abhi bhi hai. | Yes, there still are.
 
-Yeh code kisne likha? | Who wrote this code?
-Tune. Pichhle hafte. | You. Last week.
-Kya soch ke? | What was I thinking?
+@!sun Weekend pe kya kar [raha|rahi] hai? | What are you doing on the weekend?
+Kuch nahi. Tu? | Nothing. You?
+Trek ka plan hai. Chalega koi? | We are planning a trek. Want to come?
+Kitne baje nikalna hai? | What time do we leave?
 
-@!sun Weekend ka kya plan hai? | What is the plan for the weekend?
-Neend. | Sleep.
-Aur Sunday ko? | And on Sunday?
-Uski recovery. | Recovering from it.
+Presentation kab hai? | When is the presentation?
+Kal do baje. | Tomorrow at two.
+Slides ho gayi? | Are the slides done?
+Aadhi. | Half.
 
-Bhai, udhaar wapas kar. | Pay me back.
-Kitna tha? | How much was it?
-Do Maggi aur ek cutting. | Two Maggis and a tea.
-Itna toh dosti mein chalta hai. | Between friends that is nothing.
-
-Presentation kaisi gayi? | How did the presentation go?
-Pehli slide pe taali baji. | They clapped at the first slide.
-Phir? | And then?
-Phir doosri slide aayi. | Then came the second slide.
-
-Naya phone? | New phone?
-Purana, naya cover. | Old one, new cover.
-
-Prof ne question poocha toh kya [bola|boli]? | What did you say when the prof asked?
-"Good question, sir." | "Good question, sir."
-Arre, woh unhe bolna hota hai! | That is what they are supposed to say!
-
-Ghar jaa [raha|rahi] hai? | Are you going home?
-Haan, char din ke liye. | Yes, for four days.
-Kitne bag hain? | How many bags?
-Ek khaali. Wapas khana aayega usme. | One empty. It comes back full of food.
+Ghar kab jaa [raha|rahi] hai? | When are you going home?
+Friday ki train hai. | I have a train on Friday.
+Wapas? | And back?
+Agle Wednesday. | Next Wednesday.
 @h8
-@8-8.6 8:30 mein chal [raha|rahi] hai? | Coming to the 8:30?
-Breakfast ya class, ek hi milega. | Breakfast or class, only one is possible.
-Toh? | So?
-Aaj paratha hai. | It is paratha today.
+@8-8.6 8:30 mein aa [raha|rahi] hai? | Coming to the 8:30?
+Haan, ruk, bag le loon. | Yes, wait, let me get my bag.
+Jaldi kar. | Be quick.
 
-Proxy? | Will you mark me present?
-Sorry rahega. Khud chal. | No chance. Come yourself.
+Breakfast kiya? | Did you have breakfast?
+Nahi, time nahi tha. | No, there was no time.
+Class ke baad canteen chalte hain. | Let us go to the canteen after class.
 @noon
-Mess chalu hai? | Is the mess open?
-Haan. | Yes.
-Kya bana hai? | What is there?
-Kal wala. Naye naam se. | Yesterday's. With a new name.
+Mess mein kya hai? | What is there in the mess?
+Rajma chawal. | Rajma and rice.
+Chal phir. | Let us go then.
 
-@12-13.5 Dahi le liya? | Did you get curd?
-Khatam. | Over.
-Abhi toh mess khula hai! | The mess has only just opened!
-Junta gyarah baje se baithi hai. | People were sitting there from eleven.
+@12-13.5 Do baje lab hai na? | We have lab at two, right?
+Haan. Lab coat le lena. | Yes. Bring your lab coat.
 @eve
-@dry Football [khelega|khelegi]? Das log hain. | Football? We are ten.
-Gyarahwa kaun hai? | Who is the eleventh?
-Tujhe hi lene aaye hain. | We came to get you.
+@dry Football khelne chalein? | Shall we go and play football?
+Kitne log hain? | How many are we?
+Das. | Ten.
+Aa {raha|rahi} hoon, joote pehen loon. | Coming, let me put on my shoes.
 
-@18-19 Chai peete hain. | Let us have tea.
-Abhi toh pi thi. | We just had some.
-Woh paanch baje wali thi. Yeh chhe baje wali hai. | That was the five o clock tea. This is the six o clock one.
+@17-19 Chai? | Tea?
+Haan, chal. | Yes, come.
 @late
-@1.5-3 Bhook lagi hai. | I am hungry.
-Raat ke do baje? | At two in the night?
-Do baje hi toh lagti hai. | That is exactly when.
-Chal, Maggi. | Come, Maggi.
+@23-3 Bhook lagi hai. | I am hungry.
+Canteen khuli hogi. | The canteen should be open.
+Chal, Maggi kha ke aate hain. | Come, let us have Maggi.
 
-So jaa yaar. | Go to sleep.
-Bas ek episode. | Just one episode.
-Yeh teesra "bas ek" hai. | That is the third "just one".
-
-@0-4.5 Kal ka assignment? | What about the assignment for tomorrow?
-Kal hai na. | It is for tomorrow, no?
-Kal shuru ho chuka hai. | Tomorrow has already begun.
+Soya nahi abhi tak? | Still not asleep?
+Submission hai subah. | I have something due in the morning.
+Kitna bacha hai? | How much is left?
+Ek ghanta aur. | One more hour.
 @rain
-Chhaata wapas kar. | Give me back my umbrella.
-Kaunsa? | Which one?
-Jo mujhse liya tha. | The one you took from me.
-Woh maine bhi kisi se liya tha. | I had taken it from somebody too.
+Chhaata hai? | Do you have an umbrella?
+Ek hi hai, aa jaa. | Only one, come under.
 
 @8-17 Class chalein? | Shall we go to class?
-Baarish dekh. | Look at the rain.
-Attendance dekh. | Look at your attendance.
-...Chal. | ...Let us go.
+Thodi kam ho jaye, phir. | When it slows down a bit.
 @end
-Kitna syllabus bacha hai? | How much is left to study?
-Poora. | All of it.
-Kal paper hai! | The exam is tomorrow!
-Isliye toh aaj shuru kiya. | That is why I started today.
+Kitna bacha hai? | How much is left?
+Do chapter. | Two chapters.
+Kal paper kitne baje hai? | What time is the exam tomorrow?
+Saadhe nau. | Half past nine.
 
-Past paper kiya? | Did you do the old paper?
-Dekha. | I looked at it.
-Solve kiya? | Did you solve it?
-Dekh ke hi so {gaya|gayi}. | I looked at it and fell asleep.
+Past paper hai? | Do you have the old paper?
+Haan, drive pe hai. | Yes, it is on the drive.
+Link bhej de. | Send me the link.
 @mid
 Midsem kitne ka hai? | How much does the midsem count?
-Pachees percent. | Twenty-five per cent.
-Matlab pachhattar bacha hai! | So seventy-five are left!
+Pachees. | Twenty-five.
+Theek hai phir. | That is fine then.
 @place
 Interview kaisa gaya? | How was the interview?
-Bole "we will get back". | They said "we will get back".
-Kab? | When?
-Woh nahi bole. | That they did not say.
-
-Yeh blazer kiska hai? | Whose blazer is this?
-Poori wing ka. | It belongs to the whole wing.
+Theek tha. Do round hue. | All right. There were two rounds.
+Result kab? | When is the result?
+Aaj raat tak bola hai. | By tonight, they said.
 @intern
 Test kaisa gaya? | How was the test?
-Teen sawaal the. | There were three questions.
-Kitne hue? | How many did you do?
-Teenon padhe. | I read all three.
+Teen mein se do hue. | I did two out of three.
+Achha hai yaar. | That is good.
 @fest
-Moodi ke liye dost aa rahe hain. | Friends are coming for Mood Indigo.
+Dost aa rahe hain kal. | My friends are coming tomorrow.
 Kitne? | How many?
-Chhe. | Six.
-Bed do hain! | There are two beds!
+Chaar. Gadda hai extra? | Four. Do you have a spare mattress?
+Ek hai. | I have one.
 @y0,fresh
-Kitne clubs mein naam diya? | How many clubs did you sign up for?
-Nau. | Nine.
-Nau?! | Nine?!
-Sab mein samose the. | They all had samosas.
+Kaunsi branch? | Which branch?
+Civil. Teri? | Civil. Yours?
+Chemical.
+Hostel mein kaunsa floor? | Which floor in the hostel?
 
-Tujhe raasta pata hai? | Do you know the way?
-Haan. | Yes.
-Yeh pedh teesri baar aaya hai. | We have passed this tree three times.
+LHC kidhar hai? | Which way is LHC?
+Seedha, shayad. | Straight, I think.
+Map dekh le ek baar. | Check the map once.
 @lib
-@9-24 Yeh seat kiski hai? | Whose seat is this?
-Bottle ki. | It belongs to the bottle.
-Bottle kab se padh rahi hai? | Since when has the bottle been studying?
-Subah saat se. | Since seven.
+@9-24 Yahan koi baitha hai? | Is anybody sitting here?
+Haan, bas aa raha hai. | Yes, they will be right back.
+Okay. | Okay.
 @lhc
 @7.5-18 Aaj kaunsa room hai? | Which room is it today?
-Wahi, kal wala. | The same as yesterday.
-Kal main {aaya hi nahi tha|aayi hi nahi thi}. | I did not come yesterday.
+Kal wala hi. | The same as yesterday.
 @lake
-@dry Kitna shaant hai yahan. | It is so peaceful here.
-Kal quiz hai. | There is a quiz tomorrow.
-Kar diya na mood kharab. | And there goes the peace.
+@dry Achha lagta hai yahan. | It is nice here.
+Haan. Roz aana chahiye. | Yes. We should come daily.
 @sac
-Ek baar aur, top se. | Once more from the top.
-Yeh "ek baar aur" aathvi baar hai. | This is the eighth "once more".
-Isliye toh achha ho raha hai. | That is why it is getting better.
+Ek baar aur karte hain. | Let us do it once more.
+Beech wala part theek nahi hai. | The middle part is not right.
+Haan, wahin se shuru kar. | Yes, start from there.
 @dept
-@9-19 Guide aaye kya? | Is the guide here?
-Nahi. | No.
-Kal aayenge? | Will he come tomorrow?
-Unhe bhi nahi pata. | He does not know either.
+@9-19 Sir hain cabin mein? | Is the prof in the office?
+Nahi, meeting mein hain. | No, in a meeting.
+Kab tak aayenge? | Until when?
+Chaar baje bola hai. | Four, they said.
 @hostel
-Bandar room mein ghusa tha. | A monkey got into my room.
+Bandar aaya tha room mein. | A monkey came into my room.
 Kya le gaya? | What did it take?
-Biscuit. Assignment chhod gaya. | The biscuits. It left the assignment.
-Samajhdar hai. | Clever animal.
+Biscuit ka packet. | A packet of biscuits.
+Khidki band rakha kar. | Keep the window shut.
 
 Lift chal rahi hai? | Is the lift working?
-Haan, apni marzi se. | Yes, as it pleases.
-Teen dabaya toh? | And if I press three?
-Paanch dekh ke aa. | Enjoy the view from five.
+Haan, theek ho gayi. | Yes, it is fixed.
 @visit
 @!hostel Hostel kis taraf hai? | Which way is the hostel?
-Beta bola tha pedh ke paas. | He said near the tree.
-Yahan toh sab pedh hi pedh hain. | But there is nothing but trees here.
+Usne bola tha seedha. | He said straight ahead.
+Phone kar lo ek baar. | Call him once.
 
-Kitna bada campus hai! | What a big campus!
-Auto le lein? | Shall we take an auto?
-Paidal chalo, dekhte hue jayenge. | Let us walk and look around.
-
-@mb,6.5-18.5 Ek photo le lo Main Building ke saath. | Take a photo with the Main Building.
-Aankhein band ho gayi meri. | My eyes were closed.
-Phir se. Is baar muskura ke. | Again. And smile this time.
+@mb,6.5-18.5 Main Building ke saath ek photo le lo. | Take a photo with the Main Building.
+Ruko, sab aa jao. | Wait, everybody come in.
 @te
 @11-23 Tinnava? | Have you eaten?
 Ledu. Mess lo emundi? | No. What is there in the mess?
@@ -820,37 +735,26 @@ Chala! | Let us go!
 // a professor with students. p: and s: say who speaks
 export const CORRIDOR = scenes(`
 s:[Sir|Ma’am], ek doubt tha. | I had a question.
-p:Boliye. | Tell me.
+p:Haan, boliye. | Yes, tell me.
 s:Yeh step kaise aaya? | How did you get this step?
-p:Algebra se. | By algebra.
+p:Upar wali equation se. Dikhaiye. | From the equation above. Show me.
 
 s:[Sir|Ma’am], quiz ke marks kab aayenge? | When will we get the quiz marks?
-p:Jab main padh {lunga|lungi}. | When I have read them.
-s:Kitne bache hain? | How many are left?
-p:Aapka wala upar hi rakha hai. | Yours is right on top.
+p:Is hafte. | This week.
+s:Okay, thank you. | Okay, thank you.
 
 s:[Sir|Ma’am], extension mil sakta hai? | Could we have an extension?
-p:Reason?
-s:Do aur submissions hain. | We have two other submissions.
-p:Toh teen ho jayenge. Friday. | Then you have three. Friday.
+p:Kitne din? | How many days?
+s:Do din. | Two days.
+p:Friday tak de dijiye. | Give it by Friday.
 
 p:Report padhi maine. | I read your report.
-s:Kaisi lagi, [sir|ma’am]? | How did you like it?
-p:Font achha hai. | The font is good.
+s:Kaisi hai, [sir|ma’am]? | How is it?
+p:Theek hai. Section teen dobara likhiye. | It is fine. Rewrite section three.
 
-s:Project ka topic, [sir|ma’am]? | What about a project topic?
-p:Pehle do papers padhiye. | First read two papers.
-s:Padh liye. | We have.
-p:Toh aur do. | Then two more.
-
-@9.5-18 p:Aap log 8:30 mein the? | Were you in the 8:30?
-s:Haan, [sir|ma’am]. | Yes.
-p:Aaj class thi hi nahi. | There was no class today.
-
-s:[Sir|Ma’am], paper easy hoga? | Will the paper be easy?
-p:Straightforward hai. | It is straightforward.
-s:Pichhli baar bhi yahi bola tha. | That is what you said last time.
-p:Pichhli baar bhi tha. | It was, last time too.
+s:Project ke liye baat karni thi. | I wanted to talk about a project.
+p:Kal gyarah baje aa jaiye. | Come tomorrow at eleven.
+s:Ji, [sir|ma’am]. | Yes.
 `);
 // ---- where you stand; the first match wins. Only things that are true or plainly a joke
 const lore = (...a) => {
@@ -861,180 +765,159 @@ const lore = (...a) => {
 export const LORE = lore(
   /SOM Well/,
   `
-Yeh SOM Well hai. Paani nahi milega, par dost zaroor mil jaate hain. | This is the SOM Well. There is no water in it, but you will always find a friend.
-Bas bolo "Well pe mil", sab samajh jaate hain. | Just say "meet at the Well", everybody knows where.
-Batch photo in hi seedhiyon pe hoti hai. Har baar kisi ki aankhein band hoti hain. | Batch photos are taken on these steps. Somebody always has their eyes closed.`,
+Yeh SOM Well hai. Sab yahin baithte hain. | This is the SOM Well. Everybody sits here.
+"Well pe mil" bolte hain, matlab yahi. | When people say "meet at the Well", they mean this.
+Batch photo in hi seedhiyon pe hoti hai. | Batch photos are taken on these steps.`,
   /School of Management|SOM/,
   `
-Yeh SOM hai. Neeche sab khula hai, isliye aadhi insti yahin se shortcut leti hai. | This is SOM. The ground floor is all open, so half the institute cuts through it.
-SOM. Bagal mein Well hai, wahi asli meeting point hai. | SOM. The Well is next to it, and that is the real meeting point.
-Placement ke time yahan itne blazer dikhte hain, lagta hai kisi ki shaadi hai. | In placement season you see so many blazers here, it looks like a wedding.`,
+Yeh SOM hai, School of Management. Neeche se seedha nikal sakte ho. | This is SOM, the School of Management. You can walk straight through below.
+SOM. Bagal mein Well hai. | SOM. The Well is next to it.`,
   /Cafe .92|Café .92/,
   `
-Cafe 92, chhat ke upar. Coffee theek hai, hawa zabardast hai. | Cafe 92, up on the roof. The coffee is fine, the breeze is great.
-Yahan se seedha Main Building nikal jao, road pe utarna hi nahi padta. | From here you can go straight to the Main Building without coming down to the road.`,
+Cafe 92, chhat ke upar. Coffee mil jaati hai. | Cafe 92, up on the roof. You can get coffee.
+Yahan se Main Building upar hi upar jaa sakte ho. | From here you can go to the Main Building without coming down.`,
   /Saxena|PCSA/,
   `
-Yeh PCSA hai, purana Lecture Theatre. Kaafi log abhi bhi LT hi bolte hain. | This is PCSA, the old Lecture Theatre. Many still call it LT.
-Talk mein free samose hain? Toh talk yahin hogi. | Free samosas at a talk? Then the talk is here.
-GC ke time shaam ko practice yahan bhi chalti hai. | In GC season there is evening practice here too.`,
+Yeh PCSA hai, purana Lecture Theatre. Kaafi log LT hi bolte hain. | This is PCSA, the old Lecture Theatre. Many people still call it LT.
+Talks aur bade lectures yahan hote hain. | Talks and big lectures are held here.`,
   /Main Building/,
   `
-MB, yaani Main Building. Har form ka janm yahin hota hai, aur ant bhi. | MB, the Main Building. Every form is born here, and dies here.
-Is corridor mein May mein bhi thandak rehti hai. | This corridor stays cool even in May.
-Accounts, academic office, sab yahin. Pen saath laana, wahan sab pen maangte hain. | Accounts and the academic office are here. Bring a pen, everybody there asks for one.`,
+Yeh Main Building hai, sab MB bolte hain. | This is the Main Building, everybody calls it MB.
+Accounts aur academic office yahin hain. | The accounts and academic offices are here.`,
   /Lecture Hall/,
   `
-Yeh LHC hai. Subah ki 8:30 wali race yahin khatam hoti hai. | This is LHC. The 8:30 race every morning ends here.
-Upar se dono complex jude hue hain. Ek mein late ho, doosre se andar aa jao. | The two blocks are joined upstairs. If you are late in one, enter through the other.
-AC itna tez hai ki log May mein bhi hoodie laate hain. | The AC is so strong that people bring hoodies in May.
-LH, LC, LT... pehle hafte mein sab galat room mein baithte hain. | LH, LC, LT... in the first week everybody sits in the wrong room.`,
+Yeh LHC hai, Lecture Hall Complex. Zyada tar classes yahin hoti hain. | This is LHC, the Lecture Hall Complex. Most classes are here.
+Upar se dono complex jude hue hain. | The two blocks are joined upstairs.
+AC tez hota hai, jacket le aana. | The AC is strong, bring a jacket.`,
   /Infinity|Infinite/,
   `
-Infinite Corridor. Infinite nahi hai, par 8:29 pe lagta hai. | The Infinite Corridor. It is not infinite, but at 8:29 it feels like it.
-Baarish mein yahi corridor sabka dost hai. Ek dept se doosre dept, bina bheege. | In the rain this corridor is everybody's friend. From one department to the next without getting wet.
-Yahan seedha chalte raho. Koi na koi jaan-pehchaan wala mil hi jayega. | Just keep walking straight. You are sure to meet somebody you know.`,
+Yeh Infinite Corridor hai. Saare depts isse jude hain. | This is the Infinite Corridor. It connects the departments.
+Baarish mein sab yahin se jaate hain. | When it rains everybody goes through here.`,
   /Library/,
   `
-Central Library. Sirf AC ke liye bhi aana banta hai. | Central Library. Worth coming for the AC alone.
-Endsem mein log yahan suraj se pehle seat pakadte hain. | During endsems people claim a seat here before sunrise.
-Bagal wala pedh dekha? Insti ki saari gossip usi ko pata hai. | Did you see the tree next to it? It knows all the gossip on campus.
-Yahan sabse zyada demand kitaab ki nahi, socket ki hai. | What people want most here is not a book, it is a socket.`,
+Central Library. Exam time pe seat nahi milti. | The Central Library. In exam time you do not get a seat.
+Library hai. ID card lagta hai andar. | This is the library. You need the ID card inside.`,
   /Convocation/,
   `
-Yeh Convo hai. Orientation bhi yahin, degree bhi yahin. Beech mein chaar saal. | This is Convo. Orientation here, degree here too. Four years in between.
-InSync ka dance show yahin hota hai. Seat chahiye toh jaldi aana. | The InSync dance show is held here. Come early if you want a seat.`,
+Yeh Convo hai, Convocation Hall. Orientation bhi yahin hoti hai. | This is Convo, the Convocation Hall. Orientation is here too.
+InSync ka dance show yahin hota hai. | The InSync dance show is held here.`,
   /Gaitonde/,
   `
-GG building. Neeche khula hai, toh project group yahin bante hain aur yahin tootte hain. | The GG building. It is open below, so project groups are formed here, and fall apart here.
-"Gaitonde pe mil" bolo, chalees log aa jaate hain. | Say "meet at Gaitonde" and forty people turn up.`,
+GG building, Girish Gaitonde. Neeche khuli jagah hai, log baithte hain. | The GG building, Girish Gaitonde. It is open below, people sit there.`,
   /Electrical/,
   `
-Yeh Elec hai. GG ke saath wali khuli jagah mein hawa bhi milti hai, aur guide se bachne ka mauka bhi. | This is Electrical. In the open bit next to GG you get a breeze, and a chance to avoid your guide.`,
+Yeh Electrical hai. Saamne GG building hai. | This is Electrical. The GG building is opposite.`,
   /KReSIT|Computer|Kanwal|CSE/,
   `
-KReSIT, CS walon ka adda. Raat ke teen baje light jal rahi ho toh normal hai. | KReSIT, home of the CS people. Lights on at three in the night are normal.
-Canteen neeche hai, bugs upar. | The canteen is downstairs, the bugs are upstairs.
-Bahar jo globes hain, sab wahin milte hain. Matlab kisi ko nahi pata. | Everybody meets at the globes outside. Nobody knows what they mean.`,
+KReSIT, CSE wale yahan baithte hain. | KReSIT, the CSE people are here.
+Bahar jo globes hain, wahin milte hain sab. | People meet at the globes outside.`,
   /Open Air Theatre|OAT/,
   `
-OAT, yaani Open Air Theatre. PAF yahin hota hai. | OAT, the Open Air Theatre. PAF happens here.
-Seedhiyan pathar ki hain. Do ghante ke show mein cushion le aana. | The steps are stone. For a two-hour show, bring a cushion.
-Yahan log do minute ke liye baithte hain aur do ghante baad uthte hain. | People sit down here for two minutes and get up after two hours.`,
+OAT, Open Air Theatre. PAF yahin hota hai. | The OAT, Open Air Theatre. PAF happens here.
+Shaam ko log aise hi baithne aate hain. | In the evening people just come here to sit.`,
   /Activity Centre|SAC/,
   `
-SAC. Music, dance, TT, aur OAT. Paanch minute ke liye yahan koi nahi aata. | SAC. Music, dance, table tennis and the OAT. Nobody comes here for five minutes.
-Yahan raat ke teen baje tak practice chalti hai. Wahi aath steps, hazaar baar. | Practice goes on here till three in the night. The same eight steps, a thousand times.
-Road painting yahin se shuru hoti hai, H4 tak. Us raat koi nahi sota. | Road painting begins here and goes up to H4. Nobody sleeps that night.`,
+SAC. Music, dance, TT, sab yahin hota hai. | SAC. Music, dance and table tennis are all here.
+Raat ko practice chalti hai yahan. | There is practice here at night.`,
   /Swimming|Pool/i,
   `
-Swimming pool. Andar gate se jaana hai, fence se nahi. | The swimming pool. You go in by the gate, not over the fence.
-Garmi mein yahan aadhi insti tairti hai, aadhi kinare khadi rehti hai. | In summer half the institute swims here, and the other half stands at the edge.`,
+Swimming pool. Entry gate se hai. | The swimming pool. You enter by the gate.`,
   /Gymkhana|Pitch|field|Ground|Court|Track/i,
   `
-Gymkhana side. GC ke time hostels ka shor poore campus mein sunai deta hai. | The gymkhana side. In GC season you hear the hostels shouting all over campus.
-Shaam ko yahan cricket, football, running, sab ek saath hota hai. Ball se bach ke. | In the evening there is cricket, football and running all at once. Mind the ball.`,
+Gymkhana. Shaam ko cricket aur football hota hai. | The gymkhana. There is cricket and football in the evening.
+GC ke matches yahin hote hain. | The GC matches are played here.`,
   /Hospital/,
   `
-Campus ka hospital. Khaansi ho, moch ho ya certificate, line ek hi hai. | The campus hospital. Cough, sprain or certificate, it is the same queue.
-Students ka ilaaj yahan free hai. ID card saath rakhna. | Treatment is free for students here. Bring the ID card.`,
+Campus ka hospital. Students ke liye free hai, ID card lagta hai. | The campus hospital. It is free for students, you need the ID card.`,
   /Victor|VMCC/,
   `
-VMCC. Conference, placement talk, aur bahut hi serious carpet. | VMCC. Conferences, placement talks and very serious carpets.
-Yahan sab formal mein aate hain. Neeche chappal, par shirt formal. | Everybody comes here in formals. Slippers below, but the shirt is formal.`,
+VMCC. Conferences aur talks yahan hote hain. | VMCC. Conferences and talks are held here.`,
   /ASPIRE|Research Park/,
   `
-ASPIRE, Research Park. Yahan startup wale baithte hain. Sabke paas laptop aur ek idea hai. | ASPIRE, the Research Park. The start-up people sit here. All of them have a laptop and one idea.`,
+ASPIRE, Research Park. Startups aur companies ke office hain. | ASPIRE, the Research Park. Start-ups and companies have offices here.`,
   /Boat/,
   `
-Boathouse. Kinare baitho, par boat mat kholna. | The boathouse. Sit by the water, but do not untie a boat.`,
+Boathouse. Yahan baithna achha lagta hai. | The boathouse. It is nice to sit here.`,
   /Powai|Lake|Drain Wall/,
   `
-Powai Lake. Sunset free hai. | Powai Lake. The sunset is free.
-Magarmach ko khana mat dena. Uska apna mess hai. | Do not feed the crocodile. It has its own mess.
-Quiz kharab gaya toh log yahan aate hain. Achha gaya toh Hiranandani. | After a bad quiz people come here. After a good one, to Hiranandani.`,
+Powai Lake. Shaam ko sunset achha dikhta hai. | Powai Lake. The sunset is nice from here.
+Magarmach hai lake mein, kinare se door rehna. | There is a crocodile in the lake, keep away from the edge.`,
   /Sameer/,
   `
-Sameer Hill. "Graduate hone se pehle ek baar chadhna hai", sab bolte hain. Final year mein phir bolte hain. | Sameer Hill. "Climb it once before you graduate", everybody says. In final year they say it again.
-Upar se poora campus dikhta hai, lake ke saath. Neeche se sirf chadhai dikhti hai. | From the top you see the whole campus and the lake. From below you only see the climb.`,
+Sameer Hill. Upar se campus aur lake dono dikhte hain. | Sameer Hill. From the top you see the campus and the lake.`,
   /Gulmohar/,
   `
-Gulmohar. Treat matlab yahin. Jiski intern lagi, uska bill. | Gulmohar. A treat means here. Whoever got the internship pays.
+Gulmohar. Treat dene sab yahin aate hain. | Gulmohar. People come here for treats.
 Isi building mein Book World aur Canara Bank bhi hai. | Book World and Canara Bank are in this building too.`,
   /Shack|Chaayos/,
   `
-Shack. Sab yahan "bas ek chai" bol ke aate hain. | The Shack. Everybody comes for "just one tea".`,
+Shack. Chai ke liye achhi jagah hai. | The Shack. A good place for tea.`,
   /Hostel 1\b/,
   `
-H1, Queen of the Campus. Yeh naam kam se kam 1990 se chala aa raha hai. | H1, Queen of the Campus. It has had that name at least since 1990.
-Domino’s bilkul paas mein hai. H1 walon ke paise wahin jaate hain. | Domino’s is right next door. That is where the money of H1 goes.`,
+H1. Isko Queen of the Campus bolte hain. | H1. They call it Queen of the Campus.
+Domino’s bilkul paas mein hai. | Domino’s is right next door.`,
   /Hostel 2\b/,
   `
-H2. Badi building, badi awaaz. Lambi drive sirf tab lambi lagti hai jab mess band hone wala ho. | H2. Big building, big voices. The drive is only long when the mess is about to close.`,
+Yeh Hostel 2 hai. | This is Hostel 2.`,
   /Hostel 3\b/,
   `
-H3. Puncture ho jaye toh yaad rakhna, cycle paas mein hi theek hoti hai. | H3. Remember it when you have a puncture, there is a cycle repair shop close by.`,
+Hostel 3. Cycle repair paas mein hai. | Hostel 3. There is a cycle repair shop close by.`,
   /Hostel 4\b/,
   `
-H4, Madhouse. Council ki website pe bhi yahi likha hai. | H4, the Madhouse. Even the council website says so.
-Road painting ki raat yeh poori sadak canvas ban jaati hai. | On road painting night this whole road becomes a canvas.`,
+H4, isko Madhouse bolte hain. | H4, they call it the Madhouse.
+Road painting isi sadak pe hoti hai. | Road painting is done on this road.`,
   /Hostel 5\b/,
   `
-H5. Reading room mein sab padhne aate hain, pankhe ke neeche sote hain. | H5. Everybody comes to the reading room to study, and falls asleep under the fan.`,
+H5. Reading room achha hai yahan ka. | H5. It has a good reading room.`,
   /Hostel 6\b/,
   `
-H6, Vikings. Board pe likha hai, aur GC mein sunai bhi deta hai. | H6, the Vikings. It is on the board, and in the GC you can hear it too.`,
+H6, Vikings. Board pe bhi likha hai. | H6, the Vikings. It is on the board too.`,
   /Hostel 7\b/,
   `
-H7, Lady of the Lake. Hostel ke naamon mein sabse sundar. | H7, Lady of the Lake. The prettiest of all hostel names.`,
+H7. Isko Lady of the Lake bolte hain. | H7. They call it Lady of the Lake.`,
   /Hostel 9\b/,
   `
-H9, yaani Pluto. Planet ki list se hata diya, insti ki list se nahi. | H9, also Pluto. Struck off the list of planets, not off ours.`,
+H9. Pluto bhi bolte hain isko. | H9. It is also called Pluto.`,
   /Hostel 10/,
   `
-H10. Lawn sabse achhe, gate sabse strict. | H10. The best lawns and the strictest gate.
-Girls hostel hai. Milne aaye ho toh pehle register. | It is a women's hostel. If you are visiting, the register comes first.`,
+H10, girls hostel hai. Milna ho toh register mein likhna padta hai. | H10, it is a women's hostel. To visit you sign the register.`,
   /Hostel 11/,
   `
 H11, girls hostel. Register mein naam likhna padega. | H11, a women's hostel. You will have to sign the register.`,
   /Hostel 13/,
   `
-H13, House of Titans. Upar bridge pe lounge hai, wahin sab milte hain. | H13, House of Titans. There is a lounge up on the bridge, that is where everybody meets.`,
+H13. Lounge upar bridge pe hai. | H13. The lounge is up on the bridge.`,
   /Hostel (12|14)/,
   `
-H12, 13, 14, teeno judwa lagte hain. July mein naye log galat lobby mein ghoomte rehte hain. | H12, 13 and 14 look like triplets. In July new people keep wandering into the wrong lobby.
-H12 khud ko Crown of the Campus bolta hai. Zyada PG log yahan rehte hain. | H12 calls itself the Crown of the Campus. Mostly postgraduates live here.
-Teen hostel, ek mess, beech mein ek cone. Kho nahi sakte. | Three hostels, one mess and a cone in the middle. You cannot get lost.`,
+H12, 13 aur 14 ek jaise dikhte hain. Mess common hai. | H12, 13 and 14 look the same. They share a mess.
+Zyada tar PG log rehte hain yahan. | Mostly postgraduates live here.`,
   /Hostel (15|16)/,
   `
-H15 aur H16, freshies ka ghar. Ek room mein do log aur chaar suitcase. | H15 and H16, home of the freshers. Two people and four suitcases to a room.
-Pehle hafte mein yahan sab "hi, kaunsi branch?" bolte hain. | In the first week everybody here says "hi, which branch?".`,
+H15 aur H16. Freshies yahin rehte hain. | H15 and H16. The first-years live here.`,
   /Tansa/,
   `
-Tansa House. H4 ke saamne, aur raat ko snack centre ke paas sabse zyada bheed. | Tansa House, near H4. At night the biggest crowd is at the snack centre.`,
+Tansa House, H4 ke paas. Snack centre bhi hai. | Tansa House, near H4. There is a snack centre too.`,
   /Hostel/,
   `
-Har hostel wala bolega uska hostel best hai. Sab galat hain, mera best hai. | Everybody will tell you their hostel is the best. They are all wrong, mine is.
-Yahan ke room chhote hain, dosti badi. Aur kapdon ka dher usse bhi bada. | The rooms here are small and the friendships big. The pile of clothes is bigger still.`,
+Yeh hostel area hai. | This is the hostel area.
+Hostel hai. Mess neeche hota hai zyada tar. | It is a hostel. The mess is mostly on the ground floor.`,
   /Market Gate|YP/,
   `
-YP gate. Cycle, kitaab, haircut, post office, sab yahin. | YP gate. Cycles, books, haircuts, the post office, it is all here.
-Cycle kharab hai? Market gate ke paas theek karwa lo. | Is your cycle broken? Get it repaired near the market gate.`,
+YP gate, Market Gate bhi bolte hain. Bahar dukaanein hain. | YP gate, also called Market Gate. There are shops outside.
+Cycle theek karwani ho toh yahin paas mein hai. | If your cycle needs repair, there is a place near here.`,
   /Gate/,
   `
-Yeh gate hai. Iske bahar Mumbai shuru hoti hai, horn ke saath. | This is the gate. Outside it Mumbai begins, with its horns.
-Andar shaanti, bahar traffic. Beech mein ek ID card. | Peace inside, traffic outside. One ID card in between.`,
+Yeh gate hai. ID card dikhana padta hai. | This is the gate. You have to show your ID card.`,
   /Kendriya|Campus School/,
   `
-School hai. Chhutti ke time road pe dhyan se, bachche tez hote hain. | It is a school. Be careful on the road when it closes, children are fast.`,
+Yeh school hai. Chhutti ke time bheed hoti hai. | This is a school. It gets crowded when it closes.`,
   /IDC/,
   `
-IDC, design wale. Insti ki sabse achhi deewarein yahin hain. | IDC, the design people. The best walls on campus are here.`,
+IDC, design school hai. | IDC, the design school.`,
   /Physics|Chem|Bio|Aero|Energy|Metall|Mechan|Civil|Math|Earth|Lab|Science/,
   `
-Dept area hai. Corridor mein shaanti, lab mein tabahi. | It is the department area. Peace in the corridors, chaos in the labs.
-Yahan dopahar do baje se lab chalti hai. Paanch baje sab ka chehra ek jaisa hota hai. | Labs run here from two in the afternoon. By five all faces look the same.
-Yahan teen tarah ke log milte hain: jinka experiment chal gaya, jinka nahi chala, aur TA. | You meet three kinds of people here: those whose experiment worked, those whose did not, and the TA.`,
+Yeh dept area hai. Labs dopahar ko hoti hain. | This is the department area. Labs are in the afternoon.
+Classes aur labs hain yahan. | There are classrooms and labs here.`,
 );
 
 // ---- the students. Buttons: question | meaning; k: what you may type instead; the answers are under the same name below
@@ -1077,7 +960,11 @@ export const ASK = {
     'Koi jaanwar dikha? | Seen any animals?',
     /animal|leopard|tendu|crocodile|croc|magar|snake|saa?mp|monkey|bandar|\bcow\b|gaay|dogs?\b|kutt|billi|\bcat\b|jaa?nwar/i,
   ),
-  secret: Q('secret', 'Koi raaz ki baat? | Tell me a secret of this place', /secret|raa?z\b|story|rumou?r|gossip|kahani|kuch.*batao/i),
+  secret: Q(
+    'secret',
+    'Yahan dekhne layak kya hai? | What is worth seeing here?',
+    /worth|to see|kya dekh|dekhne|secret|raa?z\b|story|rumou?r|gossip|kahani|kuch.*batao/i,
+  ),
   lingo: Q('lingo', 'Insti ki bhasha sikhao | Teach me some campus slang', /lingo|slang|bhasha|matlab|meaning of|what does .* mean|word/i),
   intern: Q('intern', 'Intern ya placement? | Internship or job?', /intern|placement|\bjob\b|package|naukri|company|resume/i),
   paf: Q('paf', 'PAF kya hota hai? | What is PAF?', /\bpaf\b|performing|natak|drama/i),
@@ -1109,7 +996,6 @@ export const STUDENT = {
     'intern',
     'paf',
     'gc',
-    'moodi',
     'sleep',
     'home',
     'tumtum',
@@ -1119,375 +1005,314 @@ export const STUDENT = {
     'prof',
   ],
   greet: block(`
-Haan bolo, kya hua? | Yes, tell me, what is it?
-Kho gaye kya? Tension nahi, yahan sab khote hain. | Lost? Do not worry, everybody gets lost here.
-@10-22 Arre hi! Agar survey hai toh aaj teen bhar {chuka|chuki} hoon. | Oh, hi! If this is a survey, I have done three already today.
-@7-22 Hi! Tum-tum aane tak time hai, bolo. | Hi! I have time until the tum-tum comes.
-Hey, tumhe kahin dekha hai. Bagal wali wing mein? | Hey, I have seen you somewhere. From the wing next door?
-@8.5-10.5 Please bol do ki 10:30 wali cancel ho gayi. | Please tell me the 10:30 class is cancelled.
-Haan ji? Bas "ek chhota sa form" mat bolna. | Yes? Just do not say "one small form".
-@9-16 Oh hi! Do minute hain, uske baad lab. | Oh hi! I have two minutes, then lab.
-@8-24,!lib Hello! Library dhoondh rahe ho? Seat toh main bhi dhoondh {raha|rahi} hoon. | Hello! Looking for the library? I am looking for a seat in it myself.
-Bolo bolo. Kaam taalne ka bahana chahiye tha. | Go on. I needed an excuse to put off work.
-@8-20 Hi! Chalte chalte baat karein? Nahi? Theek hai, late hi sahi. | Hi! Shall we talk while walking? No? Fine, I will be late then.
-Kya scene hai? | What is up?
-Arre, naye ho kya? Swagat hai insti mein. | Oh, are you new? Welcome to insti.
-Ek second, message bhej doon... haan, bolo. | One second, let me send this message... yes, tell me.
+Haan, bolo? | Yes?
+Hi! Kya hua? | Hi! What is it?
+Haan bolo, kuch chahiye? | Yes, do you need something?
+Hey. Kisi ko dhoondh rahe ho? | Hey. Are you looking for somebody?
+Hi. Naye ho yahan? | Hi. Are you new here?
+Ek second... haan, bolo. | One second... yes, tell me.
+Hi! Kahan jaana hai? | Hi! Where do you want to go?
+@7-22 Hi. Tum-tum ka wait kar {raha|rahi} hoon, bolo. | Hi. I am waiting for the tum-tum, tell me.
+@9-16 Hi! Thodi der mein lab hai, bolo. | Hi! I have a lab in a bit, tell me.
 @h8
-@8-8.6 8:30 ki class hai aur main yahan khad{a|i} hoon. Jaldi bolo! | I have an 8:30 class and I am standing here. Quick!
-Good morning. "Good" thoda zyada ho gaya. | Good morning. "Good" is a bit much.
-Abhi {utha|uthi} hoon, aasaan sawaal poochhna. | I just woke up, ask me something easy.
+@8-8.6 Haan? 8:30 ki class hai, thoda jaldi. | Yes? I have an 8:30 class, so quickly please.
+Good morning. Abhi {utha|uthi} hoon. Bolo. | Good morning. I just got up. Tell me.
 @noon
-Mess jaa {raha|rahi} hoon. Chalna hai? | I am going to the mess. Want to come?
-Bolo, par jaldi. Paneer khatam ho jayega. | Tell me, but fast. The paneer will run out.
+Hi. Lunch ke liye jaa {raha|rahi} hoon. Tumne khaya? | Hi. I am going for lunch. Have you eaten?
 @eve
-Hi! Din khatam, ab asli din shuru. | Hi! The day is over, now the real day begins.
-@dry Lake ki taraf jaa {raha tha|rahi thi}. Bolo. | I was on my way to the lake. Tell me.
+Hi! Class khatam, ab free hoon. Bolo. | Hi! Classes are over, I am free now. Tell me.
+@dry Hi. Lake ki taraf jaa {raha tha|rahi thi}. | Hi. I was going towards the lake.
 @late
-Itni raat ko? Matlab tum bhi insti ke ho. | So late? Then you really are from insti.
-@hostel Shh, wing so rahi hai. Jhooth. Koi nahi so raha. | Shh, the wing is asleep. Not true. Nobody is.
-@1.5-3 Do baje hain, brain band hai, canteen chalu hai. Bolo. | It is two, my brain is closed, the canteen is open. Tell me.
+Haan? Itni raat ko kya hua? | Yes? What is it, so late?
+Hi. Neend nahi aa rahi kya? | Hi. Cannot sleep?
 @rain
-Andar aa jao, bheeg jaoge! | Come inside, you will get wet!
-Chhaata hai? Nahi? Mere paas bhi nahi. | An umbrella? No? Me neither.
-Is baarish mein bhi ghoom rahe ho? Respect. | Walking around in this rain? Respect.
+Andar aa jao, bheeg jaoge. | Come inside, you will get wet.
+Hi. Chhaata nahi hai kya? | Hi. No umbrella?
 @end
-Endsem chal raha hai, main abhi aadha insaan hoon. Bolo. | It is endsem time, I am half a human. Tell me.
-Syllabus ke alaawa kuch bhi poochh lo. | Ask me anything except the syllabus.
+Hi. Exam chal rahe hain, thoda thak {gaya|gayi} hoon. Bolo. | Hi. It is exam time, I am a bit tired. Tell me.
 @mid
-Midsem hafta hai. Aankhein laal hain, dil saaf hai. | It is midsem week. Red eyes, clean heart.
+Hi. Midsem hai kal. Bolo? | Hi. I have a midsem tomorrow. Yes?
 @place
-Hi. Formal pe mat jao, andar se main wahi hoon. | Hi. Ignore the formals, I am the same person inside.
+Hi. Interview se aa {raha|rahi} hoon. Bolo. | Hi. I am just back from an interview. Tell me.
 @fest
-Moodi mein aaye ho kya? Sahi time pe aaye. | Are you here for Mood Indigo? You came at the right time.
-Hi! Aaj campus mera kam, doosron ka zyada hai. | Hi! Today the campus belongs more to others than to me.
+Hi! Moodi ke liye aaye ho? | Hi! Are you here for Mood Indigo?
 @y0
-@fresh Hi! Main bhi nay{a|i} hoon. Dono saath mein kho jaate hain. | Hi! I am new too. Let us get lost together.
-Namaste! Aap senior hain? Nahi? Phir theek hai. | Hello! Are you a senior? No? Then it is fine.
-@y3
-Hi. Chaar saal se yahan hoon, phir bhi log mujhse raasta poochhte hain aur main galat batat{a|i} hoon. | Hi. Four years here, people ask me the way, and I still get it wrong.
-Bolo. Final year hai, ab har cheez pe emotional ho jaat{a|i} hoon. | Tell me. It is final year, I get emotional about everything.
+@fresh Hi! Main bhi nay{a|i} hoon yahan. | Hi! I am new here too.
 @y5
-Hello. Agar guide ne bheja hai, toh main lab mein hoon. | Hello. If my guide sent you, I am in the lab.
-Haan bolo. Thesis se bada koi problem nahi ho sakta. | Yes, tell me. No problem can be bigger than my thesis.
+Hi. Lab se break pe hoon, bolo. | Hi. I am on a break from the lab, tell me.
 @mr
 Namaskar! Kay mhantay? | Hello! How is everything?
-Are, bola na! Kay havay? | Come, tell me! What do you need?
+Haan, bola. Kay pahije? | Yes, tell me. What do you need?
 @lib
-Dheere bolo, library ke paas hain. | Speak softly, we are near the library.
+Hi. Thoda dheere, library hai. | Hi. Softly please, this is the library.
 @lhc
-@7.5-18 Class dhoondh rahe ho? LH, LC, ya kismat? | Looking for a class? LH, LC, or luck?
-@lake
-Hi. Yahan sab dheere baat karte hain, pata nahi kyun. | Hi. Everybody talks softly here, I do not know why.
+@7.5-18 Hi. Class dhoondh rahe ho? Room number kya hai? | Hi. Looking for a class? What is the room number?
 @sac
-@10-3 Hi! Practice shuru hone mein "paanch minute" hain. Aadhe ghante se. | Hi! Practice starts in "five minutes". For the last half hour.
+@10-3 Hi! Practice shuru hone wali hai, bolo. | Hi! Practice is about to start, tell me.
 @hostel
 @8-23 Kisse milna hai? Room number pata hai? | Whom do you want to see? Do you know the room number?
 `),
   again: block(`
-Arre, phir se tum! Bolo. | Oh, you again! Tell me.
-Wapas aa gaye? Itni achhi baatein {karta|karti} hoon main? | Back already? Am I that good to talk to?
-Hum roz milne lage hain. Wing change kar lo. | We meet every day now. Move into my wing.
-Haan, ab kya bhool gaye? | Yes, what did you forget now?
-Aa gaye? Chai pilaoge is baar? | You are back? Will you buy the tea this time?
-Do baar ek din mein! Attendance laga doon tumhari? | Twice in a day! Shall I mark you present?
+Hey, phir mil gaye. | Hey, we meet again.
+Haan, bolo? | Yes?
+Mil gaya jo dhoondh rahe the? | Did you find what you were looking for?
+Arre hi! Kya hua? | Oh hi! What is it?
+Wapas? Bolo. | Back? Tell me.
 `),
   bye: block(`
 Chalo, milte hain. | Okay, see you.
-Chal, bhaag{ta|ti} hoon. Sach mein bhaagna padega. | I have to run. Really run.
-Theek hai, phir milenge. Paani peete rehna. | All right, see you again. Drink water.
-Chalo bye! Kahin dikho toh hi bolna. | Bye! Say hi if you see me somewhere.
-Okay, all the best. Kis cheez ka, pata nahi. | Okay, all the best. For what, I do not know.
-@8-17 Nikal{ta|ti} hoon, warna DX lag jayegi. | I am off, or my attendance will finish me.
+Okay, bye! | Okay, bye!
+Theek hai, main nikal{ta|ti} hoon. | All right, I am off.
+Chal, baad mein milte hain. | See you later.
+@8-17 Chalo, class hai meri. | Okay, I have a class.
 @late
-Good night. Matlab, good assignment. | Good night. I mean, good assignment.
+Good night.
 @mr
 Chala, bhetu nantar. | Okay, we will meet later.
 @end
-Chalo, padhne ka natak karne jaa {raha|rahi} hoon. | Okay, I am going to pretend to study.
+Chalo, padhna hai. Bye. | Okay, I have to study. Bye.
 `),
   other: block(`
-Yeh out of syllabus hai. | That is outside the syllabus.
-Kya arbit sawaal hai. Respect. | What an arbitrary question. Respect.
-Iske fundae mere paas nahi hain, sorry. | I have no wisdom on that one, sorry.
-Endsem ke baad bataun? | Can I tell you after the endsems?
-Meri wing mein kisi ko pata hoga. Hamesha hota hai. | Somebody in my wing will know. Somebody always does.
-Hmm. Google bhi yahin aa ke chup ho jata hai. | Hmm. Even Google goes silent at this point.
-Pata nahi yaar. Jhooth bol doon? | No idea. Shall I make something up?
-Iska jawab senior ke paas hota hai. Aur senior online nahi hai. | Seniors have the answer to that. And they are not online.
+Pata nahi yaar. | No idea.
+Yeh mujhe nahi pata, sorry. | I do not know that, sorry.
+Hmm, kisi senior se poochh lo. | Hmm, ask a senior.
+Samajh nahi aaya, phir se bolo? | I did not get that, say it again?
+Matlab? | Meaning?
+Sure nahi hoon. | I am not sure.
 `),
   hurt: block(`
-Oye! Phir se nahi. Haath neeche. | Hey! Not again. Hands down.
-Abhi tak dard hai. Sorry bologe ya door khade rahoon? | It still hurts. Will you say sorry, or shall I stay over here?
-Yeh GC boxing nahi hai. | This is not the boxing GC.
-Pehle sorry, phir baat. | First sorry, then we talk.
-Dekho, main yahan padhne {aaya|aayi} hoon. Maar-peet out of syllabus hai. | Look, I came here to study. Fighting is outside the syllabus.
-Attendance ke liye itna gussa? Haath jeb mein rakho. | So much anger? Keep your hands in your pockets.
+Oye! Kya kar rahe ho? | Hey! What are you doing?
+Maara kyun mujhe? | Why did you hit me?
+Pehle sorry bolo. | Say sorry first.
+Door raho yaar. | Stay away from me.
+Mujhe baat nahi karni tumse. | I do not want to talk to you.
 `),
   a: {
     eat: block(`
 Sabse paas %food hai, %m. | The nearest is %food, %m.
-%food chale jao, bas %m hai. Chai bhi le lena. | Go to %food, it is only %m. Have a tea too.
-Bhook lagi hai? %food, %m. Arrows follow karo. | Hungry? %food, %m. Follow the arrows.
+%food chale jao, %m hai. | Go to %food, it is %m.
+%food, %m. Arrows follow karo. | %food, %m. Follow the arrows.
 @late
-%food, %m. Band ho toh time ko dosh dena, mujhe nahi. | %food, %m. If it is closed, blame the hour and not me.
-Itni raat ko? %food try karo, %m. Warna Maggi zindabad. | So late? Try %food, %m. If not, long live Maggi.
-@rain
-%food, %m. Baarish mein pakode, aur kya chahiye. | %food, %m. Pakoras in the rain, what more do you want.
+%food, %m. Khula hoga shayad. | %food, %m. It should be open.
 `),
     way: block(`
 Haan, kahan jaana hai? | Sure, where do you want to go?
-Bolo, kahan? Hostel, dept, gate? | Tell me, where? A hostel, a department, a gate?
-Pakka. Bas naam bolo. | Of course. Just say the name.
+Bolo, kahan? | Tell me, where?
+Haan, naam batao. | Sure, tell me the name.
 `),
     study: block(`
-%dept, %year. Midsem ke baad poochhna toh aur achha {bataunga|bataungi}. | %dept, %year. Ask me again after the midsems, it will sound better.
-%dept. Ghar walon ko abhi bhi samajh nahi aata main kya {karta|karti} hoon. | %dept. My family still does not know what I do.
-%dept, %year. Mazaa bhi aata hai, neend bhi. | %dept, %year. It is fun, and it makes me sleepy.
+%dept, %year. | %dept, %year.
+%dept mein hoon, %year. Tum? | I am in %dept, %year. And you?
+%dept. Achha chal raha hai abhi tak. | %dept. It is going well so far.
 `),
     CSE: block(`
-CSE. Nahi, laptop theek nahi {karta|karti} main. | CSE. No, I do not repair laptops.
-CSE. Meri machine pe toh chal raha hai. | CSE. It works on my machine.
+CSE. Is sem mein assignments bahut hain. | CSE. There are a lot of assignments this semester.
+CSE. Zyada time KReSIT mein hi nikalta hai. | CSE. I spend most of my time in KReSIT.
 `),
     Elec: block(`
-Elec. Pankha theek karna nahi aata, haan. | Electrical. No, I cannot repair a fan.
-Elec. Circuit simulation mein chalta hai, table pe dhuaan deta hai. | Electrical. The circuit works in the simulation and smokes on the table.
+Elec. Lab kaafi rehti hai. | Electrical. We have a lot of labs.
+Electrical. GG ke saath wali building. | Electrical. The building next to GG.
 `),
     Mech: block(`
-Mech. Workshop mein ghis ghis ke haath ka shape badal gaya. | Mechanical. So much filing in the workshop that my hands changed shape.
-Mech. Machine jitni badi, viva utna chhota. | Mechanical. The bigger the machine, the shorter the viva.
+Mech. Is sem mein workshop hai. | Mechanical. We have workshop this semester.
+Mechanical. Thermo thoda mushkil lag raha hai. | Mechanical. I am finding thermo a bit hard.
 `),
     Aero: block(`
-Aero. Haan, planes. Nahi, abhi tak udaya nahi. | Aero. Yes, planes. No, I have not flown one.
-Aero. Paper plane bhi ab galat lagta hai. | Aero. Even paper planes look wrong to me now.
+Aero. Chhoti batch hai, sab ek doosre ko jaante hain. | Aero. It is a small batch, we all know each other.
+Aerospace. Wind tunnel dekhne layak hai. | Aerospace. The wind tunnel is worth seeing.
 `),
     Chemical: block(`
-Chemical. Chemistry nahi, woh alag dept hai. Sab yahi poochhte hain. | Chemical. Not chemistry, that is another department. Everybody asks.
-Chemical. Pipe dekh ke pressure drop yaad aata hai. | Chemical. I see a pipe and think of the pressure drop.
+Chemical. Chemistry nahi, woh alag dept hai. | Chemical. Not chemistry, that is another department.
+Chemical engineering. Lab reports bahut hain. | Chemical engineering. Lots of lab reports.
 `),
     Civil: block(`
-Civil. Bridge ko aise dekh{ta|ti} hoon jaise log khaane ko. | Civil. I look at bridges the way others look at food.
-Civil. Har building mein crack dhoondhna aadat hai. | Civil. Looking for cracks in every building is a habit.
+Civil. Abhi structures padh rahe hain. | Civil. We are doing structures now.
+Civil. Survey ke liye campus mein ghoomna padta hai. | Civil. We walk around campus for surveying.
 `),
     MEMS: block(`
-MEMS, metallurgy aur materials. Haan, sab poochhte hain matlab kya hai. | MEMS, metallurgy and materials. Yes, everybody asks what it means.
-MEMS. Sabse garam lab hamari hai. Sach mein garam, furnace hai. | MEMS. We have the hottest labs. Really hot, there is a furnace.
+MEMS, matlab metallurgy aur materials. | MEMS, that is metallurgy and materials.
+MEMS. Furnace wali lab garam rehti hai. | MEMS. The furnace lab gets hot.
 `),
     'Engineering Physics': block(`
-Engineering Physics. Aadha physics, aadha "main yahan kyun hoon". | Engineering Physics. Half physics, half "why am I here".
-EP. Cat zinda hai ya nahi, yeh toh nahi pata, attendance zinda nahi hai. | EP. Whether the cat is alive I cannot say, but my attendance is dead.
+Engineering Physics. Quantum chal raha hai abhi. | Engineering Physics. We are doing quantum now.
+EP. Theory zyada hai, par mujhe pasand hai. | Engineering Physics. A lot of theory, but I like it.
 `),
     Economics: block(`
-Economics. Mess bill kyun badha, main bata sakt{a|i} hoon. Kam nahi kara sakt{a|i}. | Economics. I can explain why the mess bill went up. I cannot bring it down.
-Eco. Sab free hai, bas opportunity cost hai. | Economics. Everything is free, except the opportunity cost.
+Economics. Haan, IIT mein bhi hai. | Economics. Yes, IIT has it too.
+Eco. Maths kaafi hai isme bhi. | Economics. There is a lot of maths in it too.
 `),
     Maths: block(`
-Maths. Nahi, calculation nahi aati. Proof aata hai. | Maths. No, I cannot do sums. I can do proofs.
-Maths. Pichhle semester se number nahi dekha, sab letters hain. | Maths. I have not seen a number since last semester, only letters.
+Maths. Zyada tar proofs hi hote hain. | Maths. It is mostly proofs.
+Maths. Is sem mein analysis hai. | Maths. We have analysis this semester.
 `),
     Chemistry: block(`
-Chemistry. Lab coat pe jo daag hai, woh bhi ek experiment hai. | Chemistry. The stain on my lab coat is also an experiment.
-Chemistry. Yield 12 percent. Personality 100. | Chemistry. Yield 12 per cent. Personality 100.
+Chemistry. Hafte mein do din lab hai. | Chemistry. We have lab twice a week.
+Chemistry. Organic theek hai, physical mushkil hai. | Chemistry. Organic is fine, physical is hard.
 `),
     'Env. Science': block(`
-Env. Science. Lake ka paani dekh ke mujhe sirf numbers dikhte hain. | Environmental Science. When I look at the lake I only see numbers.
-Env. Paani ka sample lene jaat{a|i} hoon, log samajhte hain picnic hai. | Environmental. I go to take water samples, people think it is a picnic.
+Env. Science. Lake ke paani pe project kar {raha|rahi} hoon. | Environmental Science. I am doing a project on the lake water.
+Environmental. Field work zyada hota hai. | Environmental. We do a lot of field work.
 `),
     Energy: block(`
-Energy. Khud mein nahi hai, padh {raha|rahi} hoon. | Energy. I have none, so I study it.
-Energy dept. Solar panel pe research, isliye baarish se personal dushmani hai. | Energy. I work on solar panels, so the monsoon is my personal enemy.
+Energy. Solar pe kaam kar {raha|rahi} hoon. | Energy. I am working on solar.
+Energy Science. Naya dept hai, achha hai. | Energy Science. It is a newer department, it is good.
 `),
     'IDC Design': block(`
-IDC, design. Haan, Comic Sans dekh ke dukh hota hai. | IDC, design. Yes, Comic Sans hurts me.
-IDC. Final file ka naam "final_final_7" hai. | IDC. My final file is called "final_final_7".
+IDC, design. Project submission hai is hafte. | IDC, design. I have a project due this week.
+Design. Studio mein hi rehte hain zyada tar. | Design. We are mostly in the studio.
 `),
     hostel: block(`
-Hostel %hostel. Best hostel hai, objectively. | Hostel %hostel. The best one, objectively.
-H%hostel. Wingies achhe hain, wifi bhi. Baaki adjust. | H%hostel. Good people in my wing, good wifi. The rest we manage.
-H%hostel. Room chhota hai, view bada hai. | H%hostel. Small room, big view.
-H%hostel. Lift hai. Chalti kab hai, yeh alag topic hai. | H%hostel. There is a lift. When it works is another topic.
+Hostel %hostel. | Hostel %hostel.
+H%hostel mein. Wing achhi hai. | In H%hostel. It is a good wing.
+H%hostel. Room chhota hai, par theek hai. | H%hostel. The room is small, but it is fine.
 @y0
-H%hostel, freshies wala. Roommate raat ko kharraate {leta|leti} hai, par notes achhe {banata|banati} hai. | H%hostel, with the other freshers. The person I share with snores but takes good notes.
+H%hostel, saare freshies wahin hain. | H%hostel, all the first-years are there.
 @y5
-H%hostel. Itne saal se ki warden bhi "aap" bolte hain. | H%hostel. For so many years that even the warden is formal with me.
+H%hostel. Kaafi saal ho gaye wahan. | H%hostel. I have been there for years.
 `),
     mess: block(`
-Dal aisi hai ki plate ka design dikhta hai. | The dal is so thin that you can see the pattern of the plate.
-Theek hai yaar. Ghar jao toh pata chalta hai ghar kya hota hai. | It is all right. When you go home you learn what home means.
-Sunday ko achha hota hai. Baaki din character banta hai. | Good on Sundays. The other days build character.
-Mess committee ko mail kiya hai. Mail achha tha, khana wahi hai. | We wrote to the mess committee. The mail was good, the food is the same.
-Ice cream wale din sab time pe aate hain. Baaki din mess khaali. | On ice cream day everybody is on time. On other days the mess is empty.
-Paratha din pe attendance 100 percent. Class ki nahi, mess ki. | On paratha day attendance is 100 per cent. In the mess, not in class.
-Main crib nahi {karta|karti}. Bas roz bat{ata|ati} hoon. | I do not complain. I just mention it daily.
+Theek hai. Sunday ko achha hota hai. | It is all right. Sundays are good.
+Dal patli hoti hai, baaki theek hai. | The dal is thin, the rest is fine.
+Aaj achha tha. Kal nahi tha. | It was good today. It was not yesterday.
+Breakfast achha hota hai. Raat ko main canteen {jaata|jaati} hoon. | Breakfast is good. At night I go to the canteen.
+Ghar jaisa nahi hai, par chal jaata hai. | Not like home, but it will do.
 `),
     klass: block(`
-Do tarah ke log hain: jinka tut ho gaya, aur jo tumse baat kar rahe hain. | There are two kinds of people: those who finished the tutorial, and those who are talking to you.
-Body class mein hai, mind Hiranandani mein. | My body is in class, my mind is in Hiranandani.
-Relative grading hai, toh please sab thoda kharab karo. | It is relative grading, so please, everybody do a little worse.
-CPI ek number hai. Yeh main har semester ke end mein bol{ta|ti} hoon. | CPI is just a number. I say that at the end of every semester.
-Prof ne bola "this is trivial". Uske baad teen board bhar gaye. | The prof said "this is trivial". Then he filled three boards.
-Fight maar {raha|rahi} hoon. Paper bhi wapas maar raha hai. | I am fighting hard. The paper is fighting back.
-Tut kal ka hai, darr aaj ka hai. | The tutorial is for tomorrow, the fear is for today.
+Theek chal rahi hai. Ek do course heavy hain. | It is going all right. One or two courses are heavy.
+Is hafte do quiz hain, usi ki padhai. | I have two quizzes this week, so I am studying for those.
+Thoda peeche hoon, weekend pe karna padega. | I am a bit behind, I have to catch up on the weekend.
+Achhi. Is sem ke profs achhe hain. | Well. The profs are good this semester.
+Tut kal tak dena hai, abhi shuru karna hai. | The tutorial is due tomorrow, I still have to start.
 @end
-Endsem hai. Coffee pee {raha|rahi} hoon, padh nahi {raha|rahi}, par coffee pee {raha|rahi} hoon. | It is endsem time. I am drinking coffee. Not studying, but drinking coffee.
-Teen paper gaye, do bache. Main bhi {thoda sa bacha|thodi si bachi} hoon. | Three papers done, two left. A little of me is left too.
+Endsem chal rahe hain. Do paper bache hain. | It is endsem time. Two exams left.
 @mid
-Midsem se seekha ki endsem se seekhna padega. | The midsem taught me that the endsem will have to teach me.
+Midsem hain is hafte. Pehla theek gaya. | Midsems are this week. The first one went all right.
 @y5
-Coursework khatam. Ab sirf ek hi exam hai, "aur kitna time lagega?" | Coursework is over. Now there is only one exam: "how much longer?"
+Coursework ho gaya, ab thesis pe kaam hai. | Coursework is done, now I work on my thesis.
 `),
     attend: block(`
-Assi percent chahiye, meri unyasi hai. Bahut tension hai. | You need eighty per cent and I have seventy-nine. I am very worried.
-Main regular hoon. Kabhi kabhi. | I am regular. Sometimes.
-Attendance le lete hain, par dhyan kahan hai, yeh nahi poochhte. | They take attendance, but they never ask where the mind is.
-DX ka naam sunte hi neend khul jaati hai. | The word DX wakes me up at once. That is the grade for too little attendance.
-8:30 wali mein aankhein band, par haath upar. Present. | In the 8:30 my eyes are closed but my hand is up. Present.
-Ek baar puri attendance thi. Pehla hafta tha. | Once I had full attendance. It was the first week.
+Assi percent chahiye. Meri abhi theek hai. | You need eighty per cent. Mine is fine for now.
+Unyasi hai, ab koi class miss nahi kar {sakta|sakti}. | Seventy-nine. I cannot miss another class.
+8:30 wali mein thodi kam hai. | A bit low in the 8:30 one.
+Kam ho jaye toh DX lag jaata hai, isliye {jaata|jaati} hoon. | If it is too low you get a DX, so I go. That is the grade for short attendance.
 `),
     fun: block(`
-Shaam ko SAC jao. Koi na koi kuch loud practice kar raha hoga. | Go to SAC in the evening. Somebody is always practising something loud.
-Lake side walk, phir Maggi. Kabhi fail nahi hota. | A walk by the lake, then Maggi. It never fails.
-Lukkha maarte hain. Yeh bhi ek skill hai. | We do nothing at all. That is a skill too.
-Raat ko wing mein baith ke arbit baatein. Subah kisi ko yaad nahi. | Sitting in the wing at night, talking about anything. Nobody remembers it in the morning.
-Inter-hostel kuch bhi. Yahan carrom bhi World Cup hai. | Anything between hostels. Even carrom is a World Cup here.
-Club join karo. Dance, music, drama, debate, khana banane ka bhi club hai. | Join a club. Dance, music, drama, debate, there is even one for cooking.
-Garba night, Salsa night, insti Holi. Aur beech mein thodi si engineering. | Garba night, Salsa night, insti Holi. And a little engineering in between.
+Shaam ko SAC jao, wahan kuch na kuch chalta rehta hai. | Go to SAC in the evening, there is always something on.
+Lake side walk karte hain, phir chai. | We walk by the lake, then have tea.
+Raat ko wing mein baith ke baatein. Bas. | We sit in the wing at night and talk. That is it.
+Clubs hain kaafi: dance, music, drama, debate. | There are many clubs: dance, music, drama, debate.
+Weekend pe Hiranandani chale jaate hain. | On weekends we go to Hiranandani.
 @eve
-@dry Abhi ground pe chalo, ek player hamesha kam hota hai. | Go to the ground now, they are always one player short.
+@dry Ground pe football chal raha hoga abhi, chale jao. | There should be football on the ground now, go there.
 `),
     tip: block(`
-Cycle lo. Phir lock lo. Isi order mein samajh aayega kyun. | Get a cycle. Then get a lock. You will learn why, in that order.
-Ek club ko haan bolo, nau ko nahi. | Say yes to one club, not to nine.
-Senior se baat karo. Busy hone ka natak karte hain, par fundae dene mein maza aata hai unhe. | Talk to seniors. They pretend to be busy, but they love giving advice.
-"Quiz mein sirf definitions aayenge" pe kabhi bharosa mat karna. | Never trust "the quiz is only definitions".
-Raat ko library se paidal wapas aana, ek baar. Alag hi campus lagta hai. | Walk back from the library at night, once. It is a different campus.
-Pehla quiz kharab jayega. Sabka jata hai. Koi batata nahi. | The first quiz will go badly. It does for everybody. Nobody says so.
-Chhaate pe naam likh do. Phir bhi jayega, par naam ke saath jayega. | Write your name on your umbrella. It will still go, but with your name on it.
-Ghar pe roz phone karo. Do minute kaafi hain. | Call home every day. Two minutes are enough.
-Pehle saal wali dosti sambhaal ke rakhna. Baaki sab CPI hai. | Take care of the friendships of the first year. The rest is just CPI.
-Class miss ho jaye toh notes maango, sharmao mat. Sab maangte hain. | If you miss a class, ask for notes and do not be shy. Everybody does.
+Cycle le lo, aana jaana aasaan ho jaata hai. | Get a cycle, it makes getting around easy.
+Shuru mein zyada clubs mat lo. Ek do kaafi hain. | Do not join too many clubs at first. One or two are enough.
+Seniors se poochh liya karo, sab help karte hain. | Ask the seniors, they all help.
+Pehla quiz kharab jaye toh tension mat lena. | Do not worry if the first quiz goes badly.
+Tuts time pe kar lo, exam mein kaam aate hain. | Do the tutorials on time, they help in the exam.
+Class miss ho jaye toh kisi se notes le lena. | If you miss a class, get the notes from somebody.
 `),
     animal: block(`
-Bandar? Unhe pata hai kis room mein biscuit hai. | Monkeys? They know which room has the biscuits.
-Hostel ke bahar wali gaay ki attendance mujhse achhi hai. | The cow outside the hostel has better attendance than me.
-@6-18 Leopard ka bolte hain log. Main andhere se pehle room pe hot{a|i} hoon. | People talk of a leopard. I am in my room before dark.
-Yahan ke kutton ka bhi apna hostel hai. Mazaak nahi, poochh lo. | Even the dogs here have their own hostels. I am serious, ask anyone.
-Magarmach lake mein hai. Woh mind his own business, tum bhi. | The crocodile is in the lake. It minds its own business, so should you.
-Ek billi hai jo har lecture attend karti hai. AC ke neeche. | There is a cat that attends every lecture. Under the AC.
-Bandar ne mera laddu khaya, assignment chhod diya. Taste hai uska. | A monkey ate my laddu and left the assignment. It has good taste.
+Bandar hote hain, khidki band rakhna. | There are monkeys, keep your window shut.
+Gaay ghoomti rehti hai hostel ke paas. | There is a cow that walks around near the hostels.
+@6-18 Leopard ka suna hai, maine dekha nahi kabhi. | I have heard about the leopard, I have never seen it.
+Magarmach lake mein hai. Kinare se thoda door rehna. | There is a crocodile in the lake. Keep a little away from the edge.
+Kutte bahut hain, par kuch karte nahi. | There are many dogs, but they do nothing.
 `),
     secret: block(`
-Khaali lecture hall ki aakhri row, sabse achhi neend. Maine nahi bataya. | The last row of an empty lecture hall is the best place to sleep. You did not hear it from me.
-Shaam ke chhe baje lake pe khade ho jao. Sab maaf kar doge. | Stand by the lake at six in the evening. You will forgive this place everything.
-Chaar saal sab crib karte hain, phir last din sabse zyada wahi rote hain. | People complain for four years, and then the same ones cry the most on the last day.
-Ek hi lift chalti hai, aur woh wali nahi jiske saamne tum khade ho. | Only one lift works, and it is never the one you are waiting for.
-Sabko lagta hai baaki sabko sab aata hai. Kisi ko nahi aata. | Everybody thinks everybody else knows it all. Nobody does.
-Library ke AC ke liye log hoodie rakhte hain. Mumbai mein. | People keep a hoodie for the library AC. In Mumbai.
+Shaam ko lake side jao, achha lagta hai. | Go to the lake side in the evening, it is nice.
+Cafe 92 ki chhat pe jao, hawa achhi hai. | Go up to the roof of Cafe 92, there is a good breeze.
+Library ke baad Convo, phir lake. Aadhe ghante mein ho jayega. | The library, then Convo, then the lake. It takes half an hour.
+Infinite Corridor dekh lo, lamba hai kaafi. | See the Infinite Corridor, it is really long.
+SOM Well pe baitho thodi der. | Sit at the SOM Well for a while.
 `),
     lingo: block(`
-"Junta" matlab sab log. "Junta, class cancel hai", isse achha sentence nahi hai. | "Junta" means everybody. "Junta, class is cancelled" is the best sentence there is.
-"Scope" ka matlab ulta hai yahan. "Aaj submit? Scope!" matlab koi chance nahi. | "Scope" means the opposite here. "Submit today? Scope!" means no chance.
-"Chamka?" matlab samajh aaya? Light jali? | "Chamka?" means did you get it? Did the light go on?
-"Arbit" matlab kuch bhi, bina matlab ka. Jaise yeh conversation. | "Arbit" means random, without a reason. Like this conversation.
-"Lukkha" matlab kuch na karna, poori mehnat se. | "Lukkha" means doing nothing, with full dedication.
-"Enthu" matlab josh. "Kaun hai enthu?" pe sab phone dekhne lagte hain. | "Enthu" means enthusiasm. At "who has enthu?" everybody looks at their phone.
-"Fight maar" matlab poori koshish kar. Kisi ko maarna nahi hai. | "Fight maar" means try your best. You are not supposed to hit anybody.
-"Sorry rahega" matlab nahi hoga. Polite bhi hai, final bhi. | "Sorry rahega" means it will not happen. Polite and final.
-"Infi" matlab do se zyada. Yahan ginti hai: zero, ek, do, infinite. | "Infi" means more than two. We count zero, one, two, infinite.
-"Craxx" matlab phod diya. Jitne zyada x, utni badi baat. | "Craxx" means a big success. The more x, the bigger.
-"Fundae" matlab senior ka gyaan. Free milta hai, isliye kabhi khatam nahi hota. | "Fundae" is the wisdom of seniors. It is free, so it never ends.
-"Pain" matlab koi bhi mushkil cheez. Lab report, 8:30, ya senior ke fundae. | "Pain" is anything hard. A lab report, the 8:30, or the advice of seniors.
-"Kat gaya" matlab nuksaan ho gaya. Mera roz katta hai. | "Kat gaya" means you lost out. It happens to me daily.
-Freshie, sophie, thirdie, fourthie. Pehla, doosra, teesra, chautha saal. Bas. | Freshie, sophie, thirdie, fourthie. First, second, third and fourth year. That is all.
+"Junta" matlab sab log. | "Junta" means everybody.
+"Scope" matlab chance nahi hai. "Aaj hoga? Scope." | "Scope" means there is no chance. "Will it happen today? Scope."
+"Chamka?" matlab samajh aaya? | "Chamka?" means did you get it?
+"Arbit" matlab kuch bhi, random. | "Arbit" means random.
+"Lukkha" matlab khaali baithna. | "Lukkha" means sitting around doing nothing.
+"Enthu" matlab josh. "Kaun hai enthu?" | "Enthu" means enthusiasm. "Who is up for it?"
+"Fight maar" matlab achhe se koshish kar. | "Fight maar" means try hard.
+"Sorry rahega" matlab nahi hoga. | "Sorry rahega" means it will not happen.
+"Infi" matlab bahut saara. | "Infi" means a lot.
+"Craxx" matlab bahut achha kiya. | "Craxx" means very well done.
+"Fundae" matlab seniors ki advice. | "Fundae" means advice from seniors.
+"Pain" matlab mushkil ya boring kaam. | "Pain" means something hard or boring.
+"Kat gaya" matlab nuksaan ho gaya. | "Kat gaya" means you lost out.
+Freshie, sophie, thirdie, fourthie. Pehle se chauthe saal tak. | Freshie, sophie, thirdie, fourthie. From first to fourth year.
 `),
     intern: block(`
-Intern test Saturday ko hota hai. Weekend naam ki cheez thi kabhi. | Internship tests are on Saturdays. There used to be a thing called weekend.
-Resume mein "leadership" likha hai. Wing ka wifi reset kiya tha. | My resume says "leadership". I once reset the wifi of our wing.
-Shortlist ka mail har tees second mein refresh kar{ta|ti} hoon. Newsletter aata hai. | I refresh my mail every thirty seconds for the shortlist. I get newsletters.
-Chill. Jiska jab hona hai, ho jaata hai. Yeh sabko bol{ta|ti} hoon, khud ko nahi. | Relax. It happens for everybody in time. I tell that to all, except myself.
+Abhi resume bana {raha|rahi} hoon. | I am working on my resume.
+Tests Saturday ko hote hain zyada tar. | The tests are mostly on Saturdays.
+Shortlist ka wait hai. | I am waiting for the shortlist.
+Seniors se mock interview karwa lo, kaam aata hai. | Do a mock interview with a senior, it helps.
 @place
-Pehla hafta hai placement ka. Poori wing ek hi tie share kar rahi hai. | It is the first week of placements. The whole wing is sharing one tie.
-Interview mein poochha "weakness?" Maine kaha 8:30. | In the interview they asked for my weakness. I said the 8:30 class.
+Placement chal rahe hain. Kal interview hai mera. | Placements are on. I have an interview tomorrow.
 @intern
-Intern season hai. Barsaat mein formal joote, isse bada test koi nahi. | It is intern season. Formal shoes in the monsoon, there is no bigger test.
+Intern season hai. Ab tak teen test diye. | It is intern season. I have taken three tests so far.
 @y0
-Abhi pehla saal hai, aur ek uncle ne package poochh liya. | It is my first year, and an uncle has already asked about my salary.
+Abhi toh pehla saal hai, socha nahi. | It is only my first year, I have not thought about it.
 `),
     paf: block(`
-PAF matlab Performing Arts Festival. Teen-chaar hostel milke ek show banate hain, set samet. | PAF is the Performing Arts Festival. Three or four hostels make one show together, sets included.
-PAF god hota hai. Itna hi samajh lo. | PAF is beyond words. That is all you need to know.
-Prod wale raat bhar set banate hain. Subah dept mein paint laga ke baithte hain. | The set builders work all night. In the morning they sit in the department with paint on them.
-Awaaz pehle record hoti hai, stage pe acting. OAT bahut bada hai na. | The voices come from the speakers, the stage is for acting. The OAT is very big.
-Mera role? Pedh. Doosre act mein pedh ki parchhai. | My role? A tree. In act two, the shadow of the tree.
+PAF matlab Performing Arts Festival. Teen-chaar hostel milke ek show banate hain. | PAF is the Performing Arts Festival. Three or four hostels make one show together.
+OAT mein hota hai. Zaroor dekhna. | It happens in the OAT. Do see it.
+Main production mein {tha|thi}, set banate hain hum log. | I was in production, we build the sets.
 `),
     gc: block(`
-GC, yaani General Championship. Hostel versus hostel, sports se leke quiz tak. | GC, the General Championship. Hostel against hostel, in everything from sports to quizzes.
-Saal bhar points jodte hain. Trophy ek hai, bahane bahut. | We collect points all year. There is one trophy and many excuses.
-Main hooting team mein hoon. Khelna nahi aata, chillana aata hai. | I am in the cheering team. I cannot play, but I can shout.
-Hostel ki izzat ka sawaal hai. Chahe chess hi kyun na ho. | The honour of the hostel is at stake. Even if it is chess.
+GC yaani General Championship. Hostels ke beech, sports se quiz tak. | GC is the General Championship. Between hostels, from sports to quizzes.
+Saal bhar points jodte hain, end mein trophy. | Points add up all year, and there is a trophy at the end.
+Hum pichhle saal chauthe aaye the. | We came fourth last year.
 `),
     moodi: block(`
-@!fest December mein aana. Char din, concerts, aur campus mein pair rakhne ki jagah nahi. | Come in December. Four days, concerts, and no place to put your feet.
-Sab bade stage pe bhaagte hain. Street plays dekho, wahi best hain. | Everybody runs to the big stage. See the street plays, they are the best.
-Techfest bhi December mein hota hai. Robot dekhne bachche aate hain, aur unke papa. | Techfest is in December too. Children come to see the robots, and so do their fathers.
-Moodi mein mere room mein chhe log the. Main corridor mein {soya tha|soyi thi}. | During Mood Indigo there were six people in my room. I slept in the corridor.
+@!fest December mein hota hai, char din ka. Concerts hote hain. | It is in December, four days long. There are concerts.
+Bheed bahut hoti hai. Street plays achhe hote hain. | It gets very crowded. The street plays are good.
 @fest
-Sound check do ghante late hai, matlab sab normal hai. | The sound check is two hours late, so everything is normal.
-Raat ko bina plan ke ghoomo. Wahi asli Moodi hai. | Walk around at night without a plan. That is the real Mood Indigo.
+Aaj shaam ka show OAT mein hai. | The show this evening is in the OAT.
 `),
     sleep: block(`
-Subah. Matlab, subah so{ta|ti} hoon. | In the morning. I mean, that is when I go to sleep.
-Do baje se pehle neend aa jaye toh doctor ke paas jaat{a|i} hoon. | If I feel sleepy before two, I see a doctor.
-Lecture mein. Aath credit ki neend. | In lectures. Eight credits of sleep.
-Endsem ke baad. Date fix nahi hai. | After the endsems. The date is not fixed.
-Kal nightout maara tha, assignment ke liye. Assignment abhi bhi baaki hai. | I stayed up all night for an assignment. The assignment is still not done.
+Do baje ke aas paas. | Around two.
+Jaldi so {jaata|jaati} hoon, barah baje tak. | I sleep early, by twelve.
+Assignment ho toh der ho jaati hai. | It gets late when there is an assignment.
+Kal theek se {soya|soyi} nahi. | I did not sleep well last night.
 `),
     home: block(`
-%town se hoon. Wahan ki chaat yaad aati hai. | I am from %town. I miss the street food there.
-%town. Mummy har phone pe poochhti hain "khana khaya?" Jawab hamesha haan hai. | %town. My mother asks "have you eaten?" on every call. The answer is always yes.
-%town. Train mein ek raat, aur bag mein ghar ka khana. Aadhe raaste mein khatam. | %town. One night by train, with food from home in the bag. Gone halfway.
-Ghar %town mein hai, par ab insti bhi thoda ghar hai. | Home is %town, but insti is a bit of a home too by now.
+%town se hoon. Tum? | I am from %town. And you?
+%town. Diwali pe {gaya tha|gayi thi} ghar. | %town. I went home for Diwali.
+%town. Train se ek raat lagti hai. | %town. It is one night by train.
 @mr
-%town {cha|chi} aahe mi. Ghari {gelo|gele} ki pahila varan bhaat. | I am from %town. At home, the first thing I eat is dal and rice.
+%town {cha|chi} aahe mi. | I am from %town.
 `),
     tumtum: block(`
-@7-22 Paanch minute mein aayegi. Hamesha paanch minute. | It comes in five minutes. It is always five minutes.
-Ab electric buggy chalti hai, par muh se tum-tum hi nikalta hai. | Electric buggies run now, but we still say tum-tum.
-Jab jaldi ho tab full, jab time ho tab khaali. | When you are in a hurry it is full. When you have time it is empty.
-@22-7 Itni raat ko? Pata nahi. Paidal chalo, raaste mein Maggi mil jayegi. | At this hour? No idea. Walk, you will find Maggi on the way.
-Das rupaye ki ride hai. Cycle wale phir bhi overtake karte hain. | It is ten rupees a ride. The cycles still overtake it.
-Auto bhi mil jaata hai. Bas jab chahiye tab nahi. | You can also find an auto. Just not when you need one.
+@7-22 Paanch das minute mein aa jayegi. | It will come in five or ten minutes.
+Hostel road pe milti hai, haath dikha do. | You get it on the hostel road, just wave.
+@22-7 Is time nahi chalti shayad. Paidal chalo. | I do not think it runs at this hour. Walk.
+Das rupaye lagte hain. | It costs ten rupees.
 `),
     cycle: block(`
-Haan, le lo. Neeche jaate time maza, upar aate time gym. | Yes, get one. Downhill it is fun, uphill it is a gym.
-Purani lena. Nayi ko sab dekhte hain, purani ko koi nahi. | Get an old one. Everybody looks at a new one, nobody at an old one.
-Lock do lagana. Ek cycle ke liye, ek dil ke liye. | Use two locks. One for the cycle, one for your peace of mind.
-Baarish mein zang lag jaata hai. Phir woh cycle nahi, sculpture hai. | It rusts in the monsoon. Then it is no longer a cycle but a sculpture.
+Haan, le lo. Door padta hai sab kuch. | Yes, get one. Everything is far apart.
+Purani mil jaati hai, sasti. | You can get an old one, cheap.
+Lock zaroor lagana. | Do lock it.
 Theek karwani ho toh Market Gate ya H3 ke paas. | For repairs go to the Market Gate, or near H3.
 `),
     plan: block(`
-@9-13 Pehle lunch. Uske baad ka abhi socha nahi. | Lunch first. I have not thought beyond that.
-Job, masters, startup, UPSC. Roz subah alag jawab hota hai. | A job, a master's, a start-up, civil services. A different answer every morning.
-Ghar walon ko bola hai "dekh rahe hain". Khud ko bhi yahi bola hai. | I told my family "let us see". I told myself the same.
-Startup karna hai. Idea nahi hai, par naam soch liya hai. | I want to start a company. I have no idea yet, but I have the name.
-@y3
-Naukri lag gayi toh shehar badlega. Maggi wahi rahegi. | If I get a job the city will change. The Maggi will stay the same.
+Abhi decide nahi kiya. Shayad masters. | I have not decided. Maybe a master's.
+Job {dekhunga|dekhungi} pehle. | I will look for a job first.
+Pata nahi yaar, dekhte hain. | No idea, let us see.
 @y5
-Pehle thesis. Uske baad ek lambi neend. Uske baad postdoc. | First the thesis. Then a long sleep. Then a postdoc.
+Pehle thesis khatam ho jaye. | Let me finish the thesis first.
 `),
     rain: block(`
-Bheeg{ta|ti} hoon. Aur kya. | I get wet. What else.
-Chhaata le ke nikl{ta|ti} hoon, bina chhaate ke wapas aat{a|i} hoon. | I leave with an umbrella and come back without one.
-July mein kapde sookhte nahi, bas kam geele hote hain. | In July clothes do not dry, they just get less wet.
-Lab mein geele joote, teen ghante. Us smell ka bhi ek course hona chahiye. | Wet shoes in the lab for three hours. That smell deserves its own course.
-Khidki se dekho toh sundar hai. Class jaana ho toh syllabus hai. | From the window it is beautiful. If you have a class, it is work.
+Room mein hi rehte hain, chai pe. | We stay in the room and have tea.
+Chhaata rakh{ta|ti} hoon, phir bhi bheeg jaat{a|i} hoon. | I carry an umbrella and still get wet.
+Kapde nahi sookhte, wahi problem hai. | The clothes do not dry, that is the problem.
+Football khelte hain, mazaa aata hai. | We play football, it is fun.
 `),
     prof: block(`
-Zyada tar achhe hain. Bas 8:30 pe thode zyada khush rehte hain. | Most of them are nice. Only a bit too cheerful at 8:30.
-Doubt poochho toh khush ho jaate hain. Extension poochho toh philosophy. | Ask them a question and they are happy. Ask for an extension and you get philosophy.
-Unke office ke bahar line mein sab ek jaise lagte hain: dare hue. | In the queue outside their office everybody looks the same: scared.
-Kuch sach mein god hain. Ek ghanta kab gaya, pata hi nahi chalta. | Some are really brilliant. You do not notice the hour go by.
-Naam nahi {lunga|lungi}. Deewaron ke bhi kaan hain, aur grading baaki hai. | No names. The walls have ears, and grading is not over.
+Achhe hain zyada tar. | Most of them are good.
+Office hours mein jao, achhe se samjhate hain. | Go to the office hours, they explain well.
+Kuch strict hain, par theek hai. | Some are strict, but it is fine.
 `),
   },
 };
@@ -1502,49 +1327,39 @@ export const JOG = role('Out for a run', {
     train: Q('train', 'Marathon ki taiyari? | Training for something?', /train|marathon|race|taiyari/i),
   },
   greet: block(`
-Hi... ek second... saans aa jaye. | Hi... one second... let me get my breath.
-Hello! Ek round ho gaya. Ya do. Ginti bhool {gaya|gayi}. | Hello! One round done. Or two. I lost count.
-Bolo, par saath mein chalna padega. | Tell me, but you have to walk along.
-Hi! Rukne ka bahana mil gaya, thank you. | Hi! A reason to stop, thank you.
-Haan? Watch pause karne do pehle. | Yes? Let me pause the watch first.
+Hi. Ek minute, saans le loon. | Hi. One minute, let me catch my breath.
+Haan, bolo? | Yes?
+Hi! Break pe hi {tha|thi}, bolo. | Hi! I was taking a break anyway, tell me.
 @5-7.5
-Good morning! Is time pe sirf hum aur kutte jaage hain. | Good morning! Only the dogs and I are up at this hour.
-@eve
-@dry Hi! Shaam ko thandi hawa hai, aaj ek round extra. | Hi! There is a cool breeze tonight, one round extra.
-@rain
-Baarish mein paseena nahi dikhta. Best din hai. | In the rain nobody sees you sweat. Best day for it.
+Good morning!
 @mr
-Namaskar! Dhavnar ka majhya barobar? | Hello! Will you run with me?
+Namaskar! Bola. | Hello! Tell me.
 `),
   other: block(`
-Oxygen wapas aane do, phir poochhna. | Ask me when I have oxygen again.
-Hmm. Agle round mein {sochunga|sochungi}. | Hmm. I will think about it on the next round.
-Pata nahi, main bas daud{ta|ti} hoon. | No idea, I just run.
+Pata nahi, sorry. | No idea, sorry.
+Yeh nahi pata mujhe. | I do not know that.
 `),
   bye: block(`
-Chalo, nikal{ta|ti} hoon. | Okay, off I go.
-Agle round pe milte hain. | See you on the next round.
-Bye! Shoelace check kar lena. | Bye! Check your shoelaces.
+Chalo, bye. | Okay, bye.
+Theek hai, main chal{ta|ti} hoon. | All right, I am off.
 `),
   a: {
     far: block(`
-Achhe din pe Main Gate tak aur wapas. Bure din pe canteen tak. | On good days to the Main Gate and back. On bad days, to the canteen.
-Paanch kilometre. Aakhri wala sirf zidd se hota hai. | Five kilometres. The last one is pure stubbornness.
-Jab tak playlist khatam na ho. | Until the playlist ends.
+Paanch kilometre, roz. | Five kilometres, every day.
+Main Gate tak aur wapas. | To the Main Gate and back.
+Teen round, zyada nahi. | Three rounds, not more.
 `),
     route: block(`
-Subah subah lake ke kinare. Chhaon, chidiya, aur bas ek chadhai. | Along the lake early in the morning. Shade, birds, and only one climb.
-Hostel road se upar, phir gymkhana hote hue neeche. 8:25 pe mat jaana, cycle wale rukte nahi. | Up the hostel road, then down past the gymkhana. Not at 8:25, the cycles do not stop.
-Track pe. Kam se kam wahan gaadi nahi aati. | On the track. At least there are no cars there.
+Lake side road. Subah khaali rehti hai. | The lake side road. It is empty in the morning.
+Hostel road se gymkhana, phir track. | The hostel road to the gymkhana, then the track.
 `),
     train: block(`
-Mumbai marathon. Sabko bata diya hai, ab daudna hi padega. | The Mumbai marathon. I have told everybody, so now I have to run.
-Inter-IIT ke trials. Aur raat ke dessert ke liye bhi. | Trials for the Inter-IIT meet. And for dessert.
-Bas fitness. Sach bolun toh Maggi ke guilt ke liye. | Just fitness. To be honest, it is guilt about the Maggi.
+Mumbai marathon ke liye. Pehli baar hai. | For the Mumbai marathon. It is my first.
+Nahi, bas fitness ke liye. | No, just to stay fit.
 `),
     rain: block(`
-Dheere. Road pe patte hote hain, slip karte hain. | Slowly. There are leaves on the road and they are slippery.
-Bheeg ke daud{ta|ti} hoon. Kapde phir bhi dhone hi the. | I run wet. The clothes had to be washed anyway.
+Halki ho toh daud {leta|leti} hoon. | If it is light I still run.
+Road slippery ho jaati hai, dheere {daudta|daudti} hoon. | The road gets slippery, I run slowly.
 `),
   },
 });
@@ -1561,82 +1376,68 @@ export const PROF = role('Professor', {
     tut: Q('tut', 'Ek doubt tha | I have a question about the course', /doubt|tutorial|\btut\b|class|attendance|marks|grade|samajh/i),
   },
   greet: block(`
-Haan, boliye. Doubt hai ya extension? | Yes, tell me. Is it a question or an extension?
-@7-19 Good day. Aap meri class mein hain? Lagta toh hai. | Good day. Are you in my class? You look like it.
-@9-19 Hello. Saath mein chaliye, meeting hai aur mujhe jaldi nahi hai. | Hello. Walk with me. I have a meeting and I am in no hurry.
-Yes? Grades ka sawaal ho toh portal dekhiye. | Yes? If it is about grades, please look at the portal.
-Haan beta, kahiye. | Yes, please go ahead.
-@8-17 Namaste. Do minute hain, uske baad lecture. | Hello. I have two minutes, then a lecture.
+Haan, boliye. | Yes, tell me.
+Yes? Kuch poochhna tha? | Yes? Did you want to ask something?
+@7-19 Hello. Aap meri class mein hain? | Hello. Are you in my class?
+@8-17 Namaste. Lecture hai thodi der mein, boliye. | Hello. I have a lecture in a bit, go on.
 @h8
-Good morning. 8:30 mein jo aate hain, unhe main yaad rakht{a|i} hoon. | Good morning. I remember those who come at 8:30.
-@end
-Haan? Paper ke baare mein kuch nahi {bataunga|bataungi}. | Yes? I will not say anything about the paper.
+Good morning. Boliye. | Good morning. Go on.
 @rain
-Andar aa jaiye, bheeg jayenge. Phir bahana milega aapko. | Come in, you will get wet. And then you will have an excuse.
+Andar aa jaiye, baarish tez hai. | Come inside, it is raining hard.
 @late
-Itni raat ko? Main toh paper check kar {raha|rahi} hoon. Aap? | So late? I am correcting papers. And you?
+Haan, boliye. Der ho gayi aaj. | Yes, go on. It got late today.
 `),
   other: block(`
-Interesting. Aapne ab tak kya try kiya hai? | Interesting. What have you tried so far?
-Yeh mere syllabus se bahar hai. | That is outside my syllabus.
-Office hours mein aaiye, sawaal likh ke. | Come to my office hours, with the question written down.
-Hmm. Iska jawab aap khud nikaliye, zyada mazaa aayega. | Hmm. Find the answer yourself, you will enjoy it more.
-Achha sawaal hai. Jawab lamba hai. | Good question. The answer is a long one.
+Yeh mera area nahi hai. | That is not my area.
+Office hours mein aaiye, baat karte hain. | Come to my office hours, we can talk.
+Mujhe dekhna padega. | I would have to check.
+Thoda aur detail mein bataiye? | Could you tell me in more detail?
 `),
   bye: block(`
-Theek hai. Chaliye, dono kaam pe wapas. | All right. Back to work, both of us.
-Class mein milte hain. Attendance {leta|leti} hoon main. | See you in class. I do take attendance.
-Achha, chalt{a|i} hoon. Tutorial kar lena. | Well, I must go. Do the tutorial.
+Theek hai. Class mein milte hain. | All right. See you in class.
+Achha, main chalt{a|i} hoon. | Well, I must go.
 `),
   hurt: block(`
-Maine security ko bata diya hai. Aur aapke guide ko bhi. | I have told security. And your guide.
-Beta, yahan behas aise nahi hoti. Yahan hum paper likhte hain. | Young person, that is not how we argue here. We write papers.
-Is vyavahaar ka koi partial marking nahi hai. | There is no partial credit for this behaviour.
+Yeh kya tareeka hai? | What is this behaviour?
+Maine security ko bata diya hai. | I have told security.
 `),
   again: block(`
-Phir se aap? Achhi baat hai. | You again? Good.
-Haan, doosra doubt? | Yes, a second question?
-Wapas? Tutorial kar liya itni jaldi? | Back already? Did you finish the tutorial so fast?
+Haan, boliye? | Yes, go on?
+Phir se aap. Kuch reh gaya? | You again. Did you forget something?
 `),
   a: {
     eat: block(`
-%food paas mein hai, %m. Khaali pet quiz mat dijiye. | %food is close, %m. Do not write a quiz on an empty stomach.
-%food, %m. Main bhi wahin {jaata|jaati} hoon, par line mein peeche rehna. | %food, %m. I go there too, but stay behind me in the queue.
-Chai ke liye %food, %m. Arrows dekh lijiye. | For tea, %food, %m. Please follow the arrows.
+%food paas mein hai, %m. | %food is close, %m.
+%food, %m. Main bhi wahin {jaata|jaati} hoon. | %food, %m. I go there too.
 `),
     quiz: block(`
-Straightforward hai. Pichhle saal bhi yahi kaha tha. | It is straightforward. I said that last year too.
-Tutorial samajh aaya toh aasaan hai. Nahi aaya toh chhota hai. | If you understood the tutorial, it is easy. If not, it is short.
-Open book hai. Isse khush mat hoiye. | It is open book. Do not be happy about that.
-Definitions aayengi. Aur unka matlab bhi. | There will be definitions. And what they mean.
+Tutorial kiye hain toh ho jayega. | If you did the tutorials you will manage.
+Class mein jo kiya wahi aayega. | It will be what we did in class.
+Open notes hai. Phir bhi padh ke aaiye. | It is open notes. Study anyway.
 `),
     ext: block(`
-Reason bataiye. Interesting wala nahi, sach wala. | Tell me the reason. Not the interesting one, the true one.
-Friday, shaam paanch baje. Uske baad portal band, aur main bhi. | Friday, five in the evening. After that the portal is closed, and so am I.
-Ek din de {sakta|sakti} hoon. Ek. | I can give you one day. One.
+Reason kya hai? | What is the reason?
+Friday shaam tak de dijiye. | Give it by Friday evening.
+Ek din de {sakta|sakti} hoon. | I can give you one day.
 `),
     work: block(`
-%dept mein kuch aisa jo das saal baad obvious lagega. Aaj mujhe bhi nahi lagta. | Something in %dept that will look obvious in ten years. Today it is not even obvious to me.
-Ek proposal pe. Research uske baad shuru hoti hai. | On a proposal. The research begins after that.
-Ek paper pe. Reviewer 2 se baat-cheet chal rahi hai. | On a paper. I am in discussion with reviewer 2.
-Students ke draft padh {raha|rahi} hoon. Lal pen khatam ho gaya. | I am reading drafts by my students. The red pen is empty.
+%dept mein ek project chal raha hai, students ke saath. | There is a project in %dept, with my students.
+Ek paper likh rahe hain abhi. | We are writing a paper now.
+Is sem mein teaching zyada hai. | I have more teaching this semester.
 `),
     change: block(`
-Buildings badh gayi, khaali kone kam ho gaye. Ped jeet rahe hain, aur main unki side pe hoon. | More buildings, fewer empty corners. The trees are winning, and I am on their side.
-Pehle corridor se lake ki awaaz aati thi, ab generator ki. Students waise hi hain: neend mein. | You could hear the lake from the corridor, now you hear a generator. The students are the same: half asleep.
-Pehle notes haath se likhte the. Ab board ki photo lete hain, aur kabhi nahi dekhte. | They used to write notes by hand. Now they photograph the board and never look at it.
+Buildings kaafi badh gayi hain. | There are a lot more buildings.
+Students zyada ho gaye hain, hostels bhi. | There are more students, and more hostels.
 `),
     adv: block(`
-Har semester ek cheez dheere aur achhe se kijiye. Baaki sab attendance hai. | Do one thing slowly and well every semester. Everything else is attendance.
-Mahine mein ek lecture apne dept ke bahar suniye. Aage baith ke. | Hear one lecture outside your department each month. Sit in front.
-Bewakoof wala sawaal poochhiye. Bees log intezaar kar rahe hote hain ki koi poochhe. | Ask the stupid question. Twenty people are waiting for somebody to ask it.
-Neend poori kijiye. Iske liye maine paper bhi padha hai. | Get enough sleep. I have even read a paper on it.
+Basics pe dhyan dijiye. | Pay attention to the basics.
+Apne dept ke bahar bhi ek do course kijiye. | Take a course or two outside your department.
+Samajh na aaye toh poochh liya kijiye. | When you do not understand, ask.
 `),
     tut: block(`
-Pehle bataiye, kahan tak samajh aaya? | First tell me, how far did you understand?
-Tutorial mein TA se poochha? Woh mujhse zyada patient hain. | Did you ask the TA in the tutorial? They are more patient than me.
-Board pe karke dekhiye. Chalk ghalti maaf kar deta hai. | Try it on the board. Chalk forgives mistakes.
-Doubt achha hai. Iska matlab aapne padha hai. | It is a good doubt to have. It means you have studied.
+Kahan tak samajh aaya? | How far did you understand?
+TA se baat kijiye, woh dikha denge. | Talk to the TA, they will show you.
+Kal class ke baad aa jaiye. | Come after class tomorrow.
 `),
   },
 });
@@ -1654,75 +1455,59 @@ export const COOK = role('Behind the counter', {
     own: Q('own', 'Khud kya [khaate|khaati] ho? | What do you eat yourself?', /yourself|khud|you eat|aap kya/i),
   },
   greet: block(`
-Bolo bolo, kya du? | Tell me, what will you have?
-Chai? Coffee? Confuse ho? Teeno hai mere paas. | Tea? Coffee? Confused? I have all three.
-Arre, bahut din baad! Same as usual? | Oh, after so long! The same as usual?
-Jaldi bolo, line hai. Achha, line nahi hai. Aaram se bolo. | Quick, there is a queue. Okay, there is no queue. Take your time.
-Haan, agla! Kya chahiye? | Yes, next! What would you like?
-Namaskar! Garam garam hai, abhi nikla hai. | Hello! It is hot, just out of the pan.
+Bolo, kya du? | Tell me, what will you have?
+Haan, kya chahiye? | Yes, what would you like?
+Chai? Coffee? | Tea? Coffee?
+Namaskar! Bolo. | Hello! Tell me.
 @h8
-Poha ya idli? Class ke pehle kha lo, baad mein kuch nahi milega. | Poha or idli? Eat before class, later there is nothing left.
+Poha aur idli hai. Kya du? | There is poha and idli. Which one?
 @noon
-Lunch time hai, bolo jaldi. Do sau log peeche hain. | It is lunch time, be quick. There are two hundred behind you.
-@late
-Abhi toh asli dukaan khuli hai. Bolo! | Now the shop is really open. Tell me!
+Haan, jaldi bolo, line hai. | Yes, quickly, there is a queue.
 @rain
-Baarish hai toh pakoda hai. Kitni plate? | Where there is rain there are pakoras. How many plates?
-@end
-Exam hai na? Chai strong bana du? | You have exams, no? Shall I make the tea strong?
+Pakode bhi hain aaj. | There are pakoras too today.
 `),
   other: block(`
-Yeh menu mein nahi hai. | That is not on the menu.
-Yeh professor se poochho. Main sirf chai banat{a|i} hoon. | Ask a professor. I only make tea.
-Haan haan. Shakkar kam ya zyada? | Yes, yes. Less sugar or more?
-Bhau, itna sochoge toh chai thandi ho jayegi. | Think that much and your tea gets cold.
+Yeh nahi hai yahan. | We do not have that here.
+Mujhe nahi pata. | I do not know.
+Kuch khana hai? | Do you want to eat something?
 `),
   bye: block(`
-Phir aana! Dost ko bhi lana. | Come again! Bring your friends.
-Theek hai. Agla! | All right. Next!
-Chalo, plate udhar rakh dena. | Okay, leave the plate over there.
+Phir aana. | Come again.
+Theek hai. Plate udhar rakh dena. | All right. Leave the plate over there.
 `),
   hurt: block(`
-Aaj chai nahi milegi. Kal dekhte hain. | No tea for you today. We will see tomorrow.
-Jo Maggi banata hai usi ko maarte ho? Socho zara. | Hitting the one who makes your Maggi? Think about it.
-Meri taraf haath uthaya? Ab se chutney extra nahi milegi. | You raised your hand at me? No more extra chutney.
+Kya kar rahe ho? Jao yahan se. | What are you doing? Go away.
+Haath mat lagao. Security bula {lunga|lungi}. | Do not touch me. I will call security.
 `),
   again: block(`
-Phir bhook lagi? Good. | Hungry again? Good.
-Wahi wala? Ek minute. | The same one? One minute.
-Aa gaye! Aapki plate abhi dhuli bhi nahi. | You are back! Your plate is not even washed yet.
+Aur kuch? | Anything else?
+Haan, bolo. | Yes, tell me.
+Wahi doon? | The same again?
 `),
   a: {
     good: block(`
-Sab achha hai. Samosa achha bhi hai aur garam bhi. | Everything is good. The samosa is good and hot.
-Cheese Maggi. Exam ke hafte mein char sau banat{a|i} hoon, thank you koi nahi bolta. | Cheese Maggi. In exam week I make four hundred, and nobody says thank you.
-Chai lo. Achhi na lage toh ek aur lo, doosri hamesha achhi lagti hai. | Take a tea. If you do not like it take another, the second is always better.
-Vada pav, abhi tel se nikla hai. Sambhal ke, gussa hai. | Vada pav, just out of the oil. Careful, it is still angry.
-Misal hai aaj. Teekha hai, pehle bol du. | There is misal today. It is hot, I tell you now.
-Bun maska aur chai. Sasta, sundar, tikau. | Bun with butter, and tea. Cheap, nice and filling.
+Samosa garam hai. | The samosas are hot.
+Vada pav lo, abhi nikla hai. | Have a vada pav, it is just out.
+Misal hai aaj, thodi teekhi hai. | There is misal today, it is a bit hot.
+Cheese Maggi sabse zyada chalti hai. | Cheese Maggi sells the most.
+Bun maska aur chai. | Bun with butter, and tea.
 `),
     price: block(`
-Board pe likha hai. Aapki assignment ki penalty se kam hai. | It is written on the board. It is less than your penalty for late work.
-Baad mein de dena, mujhe hostel pata hai aapka. | Pay me later, I know which hostel you are in.
-UPI kar do. Chhutta maangoge toh toffee {dunga|dungi}. | Pay by UPI. If you want change I will give you a toffee.
-Itna hi jitna kal tha. Kal bhi aapne poochha tha. | The same as yesterday. You asked yesterday too.
+Board pe likha hai sab. | It is all written on the board.
+UPI kar do, scanner udhar hai. | Pay by UPI, the scanner is there.
 `),
     rush: block(`
-Raat ko gyarah baje. Din bhar sote ho, raat ko sabko bhook lagti hai. | At eleven at night. You sleep all day, and at night everybody is hungry.
-Class ke beech mein: das minute, do sau log, main akel{a|i}. | Between classes: ten minutes, two hundred people, and only me.
-Baarish mein. Phir koi jaata nahi, sabko pakoda chahiye. | When it rains. Then nobody leaves and everybody wants pakoras.
-Kab khulta hai woh board pe hai. Kab khatam hota hai woh aap logon pe hai. | When we open is on the board. When we run out is up to you people.
+Raat ko gyarah ke baad. | After eleven at night.
+Class ke beech mein, das minute. | Between classes, for ten minutes.
+Lunch time pe. | At lunch time.
 `),
     know: block(`
-Naam nahi, order yaad hai. "Ek cutting, shakkar kam." | Not the names, the orders. "One small tea, less sugar."
-Das saal baad bachche leke aate hain, aur phir bhi extra chutney maangte hain. | They come back after ten years with children, and still ask for extra chutney.
-Pehle saal sharmate hain, chauthe saal counter ke andar aa jaate hain. | In the first year they are shy, in the fourth they come behind the counter.
-Aapko bhi yaad {rakhunga|rakhungi}. Bas roz aana. | I will remember you too. Just come every day.
+Naam nahi, chehre yaad rehte hain. | Not the names, I remember the faces.
+Jo roz aate hain unko haan. | Those who come every day, yes.
 `),
     own: block(`
-Ghar ka tiffin. Kisi ko batana mat. | My lunch box from home. Do not tell anybody.
-Jo last mein bachta hai. Aur aaj kal kuch bachta nahi. | Whatever is left at the end. And these days nothing is.
-Bhakri aur chutney. Aap logon ka pasta nahi. | Flatbread and chutney. Not your pasta.
+Ghar se tiffin {laata|laati} hoon. | I bring a lunch box from home.
+Yahin kha {leta|leti} hoon, last mein. | I eat here, at the end.
 `),
   },
 });
@@ -1740,71 +1525,62 @@ export const GUARD = role('Watchman', {
     long: Q('long', 'Kitne saal se yahan hain? | How long have you worked here?', /how long|years|since|worked|kitne saal|kab se/i),
   },
   greet: block(`
-Namaskar. ID card dikhaiye... haan theek hai, jaiye. | Hello. Your ID card, please... all right, go on.
-@hostel Haan ji, boliye. Kaunsa hostel? | Yes, tell me. Which hostel?
-Namaste ji. Sab theek? | Hello. Is everything all right?
-Aho, namaskar! Kay mhantay? | Hello there! How are things?
-Boliye saheb... madam... boliye. | Yes sir... madam... please go on.
+Namaskar. ID card? ...Theek hai. | Hello. ID card? ...All right.
+Haan ji, boliye. | Yes, please tell me.
+Namaste ji. Kahan jaana hai? | Hello. Where do you want to go?
+Namaskar! Kay mhantay? | Hello! How are things?
 @hostel/gate Kisse milna hai? Register mein likh dijiye. | Whom do you want to meet? Please write it in the register.
 @h8
-Good morning. Bhaagiye, sab bhaag rahe hain. | Good morning. Run, everybody is running.
+Good morning ji. | Good morning.
 @late
-Itni raat ko? Theek hai, ID dikha dijiye. | So late? All right, show me your ID.
+ID dikha dijiye. Itni raat ko kahan? | Show me your ID. Where to, so late?
 @rain
-Paus aahe khup. Idhar khade ho jaiye, bheeg jayenge. | It is raining hard. Stand here, you will get wet.
+Idhar khade ho jaiye, bheeg jayenge. | Stand here, you will get wet.
 @fest
-@10-23 Aaj bahut bheed hai. Pass hai na? | Very crowded today. You have a pass, yes?
+@10-23 Pass hai? Dikha dijiye. | Do you have a pass? Please show it.
 `),
   other: block(`
-Woh office mein poochhiye ji. | Please ask that in the office.
-Mujhe gate ka pata hai aur logon ka. Unka sab pata hai. | I know the gate and I know the people. About those I know everything.
-Ho. Kadachit. Matlab, shayad. | Yes. Maybe. I mean, perhaps.
-Yeh toh saheb log bata sakte hain. | That only the officers can tell you.
+Office mein poochhiye ji. | Please ask in the office.
+Yeh mujhe nahi pata ji. | I do not know that.
 `),
   bye: block(`
-Theek hai ji. Sambhal ke jaiye. | All right. Go carefully.
+Theek hai ji. | All right.
+Cycle mein lock lagana. | Lock your cycle.
 Chala, ya parat. | Okay, come again.
-Achha ji. Cycle mein lock lagana. | All right. Lock your cycle.
 `),
   hurt: block(`
-Aap. Wahin khade rahiye. Register mein likh {raha|rahi} hoon. | You. Stay right there. I am writing this in the register.
-Pehle namaste kart{a|i} hoon, baad mein pakadt{a|i} hoon. Yaad rakhiye. | First I greet, then I catch. Remember that.
-Ek baar aur, toh seedha security office. | Once more and it is straight to the security office.
+Aap yahin ruko. Control room ko bata {raha|rahi} hoon. | You wait here. I am telling the control room.
+Yeh mat kijiye. ID dijiye apni. | Do not do that. Give me your ID.
 `),
   again: block(`
-Aap phir? ID wahi hai na? | You again? The ID is still the same?
-Roz milte hain, achha lagta hai. | We meet daily, I like that.
-Wapas aa gaye? Kuch bhool gaye kya? | Back again? Did you forget something?
+Haan ji? | Yes?
+Wapas aa gaye? Boliye. | Back again? Tell me.
 `),
   a: {
     eat: block(`
-%food hai ji, %m. Arrows dekh ke jaiye. | There is %food, %m. Follow the arrows.
-Chai chahiye? %food, %m. Mere liye bhi ek bol dena. | You want tea? %food, %m. Order one for me too.
+%food hai ji, %m. | There is %food, %m.
+%food, %m. Arrows dekh ke jaiye. | %food, %m. Follow the arrows.
 `),
     shift: block(`
-Din mein delivery wale. "Bhaiya, kaunsi wing?" Do sau baar. | By day it is the delivery boys. "Which wing?" Two hundred times.
-Achhi chal rahi hai. Kursi hai, pankha hai, aur poora campus saamne se jaata hai. | It is going well. I have a chair, a fan, and the whole campus passes by.
+Theek chal rahi hai. Aath ghante ki hai. | It is going fine. It is eight hours long.
+Din mein delivery wale bahut aate hain. | By day there are many delivery people.
 @late
-Raat aasaan hai. Kutte, billi, aur woh jo chaabi bhool gaye. | The night is easy. Dogs, cats, and those who forgot their key.
-Raat ko thandi hawa aur chai. Bas neend nahi. | At night there is a cool breeze and tea. Only no sleep.
+Raat ko shaanti rehti hai. | It is quiet at night.
 @rain
-Baarish mein sab andar bhaagte hain. Main chhatri leke bahar. | In the rain everybody runs inside. I go outside with an umbrella.
+Baarish mein kam log aate hain. | Fewer people come when it rains.
 `),
     id: block(`
-Roz. Wahi ladka, wahi bahana. Ab toh uski poori family ko jaant{a|i} hoon. | Daily. The same boy, the same excuse. By now I know his whole family.
-Sab bolte hain "do minute". Aapke do minute aur mere do minute alag hain. | Everybody says "two minutes". Your two minutes and mine are different.
-Phone mein photo dikhate hain. Photo mein baal alag, chehra alag. | They show me a photo on the phone. The hair is different, the face too.
+Roz koi na koi bhool jaata hai. | Every day somebody forgets it.
+Phone pe photo dikha dete hain, chal jaata hai. | They show a photo on the phone, that is fine.
 `),
     odd: block(`
-Ek baar tendua dekha, pahadi ki taraf, bahut pehle. Students se zyada discipline tha usme. | I saw a leopard once, near the hill, long ago. It had more discipline than the students.
-Ek ladka neend mein chal ke mess pahunch gaya, subah char baje. Plate bhi li. | A boy walked in his sleep to the mess, at four in the morning. He even took a plate.
-Pichhle hafte koi magarmach pe baith ke gaya. Register mein nahi likha. Kaun maanega? | Last week somebody rode past on a crocodile. I did not write it down. Who would believe me?
-Bandar ne mera tiffin khol liya. Haath se, araam se. | A monkey opened my lunch box. With its hands, taking its time.
+Tendua dekha tha ek baar, pahadi ki taraf. | I saw a leopard once, near the hill.
+Bandar aate hain, tiffin le jaate hain. | Monkeys come and take the lunch box.
+Raat ko saanp dikh jaata hai kabhi kabhi. | Sometimes there is a snake at night.
 `),
     long: block(`
-Chaudah saal. Pehli batch ke bachche ab apne bachche leke aate hain. | Fourteen years. My first batch now bring children of their own.
-Itne saal ki professor bhi mujhse raasta poochhte hain. | So long that even professors ask me the way.
-Jab {aaya tha|aayi thi} tab yeh pedh mere kandhe tak tha. | When I came this tree was as high as my shoulder.
+Chaudah saal ho gaye. | Fourteen years now.
+Aath saal. Pehle gate pe {tha|thi}. | Eight years. I was at the gate before.
 `),
   },
 });
@@ -1817,51 +1593,46 @@ export const KID = role('Playing tag', {
     croc: Q('croc', 'Magarmach dekha? | Seen the crocodile?', /croc|animal|leopard|magar|jaanwar/i),
   },
   greet: block(`
-Hi! Aap bade ho? | Hi! Are you a grown-up?
-Kheloge? Aap pe daam! | Want to play? You are It!
-Didi ne bola hai ajnabi se baat nahi karni. Par hi. | My sister says not to talk to strangers. But hi.
-Hum pakdam pakdai khel rahe hain! | We are playing tag!
+Hi!
+Aap bhi kheloge? | Do you want to play too?
+Hum pakdam pakdai khel rahe hain. | We are playing tag.
 `),
   other: block(`
-Yeh toh mujhe nahi aata. | I do not know that one.
+Mujhe nahi pata. | I do not know.
 Kyun? | Why?
-Achha. Par kyun? | Okay. But why?
 `),
   bye: block(`
-Byeee!
-Pakad ke dikhao! | Catch me if you can!
-Kal bhi aana! | Come tomorrow too!
+Bye!
+Kal aana! | Come tomorrow!
 `),
-  hurt: rowsAll(`Mummyyy! | Mummy!
-Bye!`),
+  hurt: block(`
+Mummyyy! | Mummy!
+Bye!
+`),
   again: block(`
 Aap phir aa gaye! | You came back!
-Ab toh khelna padega. | Now you have to play.
+Kheloge ab? | Will you play now?
 `),
   a: {
     win: block(`
-Main! Main hamesha jeet{ta|ti} hoon. | Me! I always win.
-Koi nahi. Woh cheating karti hai. | Nobody. She cheats.
-Abhi break hai. Break mein koi nahi jeetta. | It is a break now. Nobody wins in the break.
+Main! | Me!
+Woh. Woh tez bhaagti hai. | Her. She runs fast.
 `),
     school: block(`
-Teesri mein! Science fair hai aur main jwalamukhi hoon. | Third! There is a science fair and I am the volcano.
-Doosri. Saat ka table aata hai. Aath ka nahi. | Second. I know the seven times table. Not the eight.
+Teesri mein. | Third.
+Doosri mein. Aaj chhutti hai. | Second. There is no school now.
 `),
     be: block(`
-Astronaut. Ya tum-tum driver. | An astronaut. Or a tum-tum driver.
-Jo batakh ko khana deta hai, woh. | The person who feeds the ducks.
-Bada. | Big.
+Pilot.
+Doctor. Ya cricketer. | A doctor. Or a cricketer.
+Pata nahi. | I do not know.
 `),
     croc: block(`
-Haan! Itnaaa bada! Muh khol ke so raha tha. | Yes! Thiiis big! It was sleeping with its mouth open.
-Papa bolte hain door se dekhna. | Papa says to look from far away.
+Haan! Itna bada tha! | Yes! It was this big!
+Papa ne dikhaya tha, door se. | Papa showed me, from far away.
 `),
   },
 });
-function rowsAll(s) {
-  return block(s);
-}
 export const STAR = role('Mood Indigo guest', {
   topics: ['like', 'show', 'eat', 'way', 'auto', 'see'],
   ask: {
@@ -1871,46 +1642,43 @@ export const STAR = role('Mood Indigo guest', {
     see: Q('see', 'Moodi mein kya dekhna chahiye? | What should I see at Mood Indigo?', /moodi|mood indigo|\bfest\b|dekhna/i),
   },
   greet: block(`
-Hi! Aapka campus kamaal ka hai. Stage kis taraf hai? | Hi! Your campus is wonderful. Which way is the stage?
-Aap mil gaye! Humse kaha tha koi campus dikhayega. | There you are! They told us somebody would show us around.
-@6-19 Hello! Yahan hamesha itni hariyali hoti hai? | Hello! Is it always this green here?
-@9-22 Namaste! Hum subah se ek hi pedh ke chakkar laga rahe hain. | Hello! We have been going round the same tree since morning.
+Hi! Stage kis taraf hai, pata hai? | Hi! Do you know which way the stage is?
+Hello! Aap yahin padhte ho? | Hello! Do you study here?
+@6-19 Hi! Bahut sundar campus hai. | Hi! It is a beautiful campus.
 `),
   other: block(`
-Show ke baad poochhna! | Ask me after the show!
-Haha, yeh line main stage pe use {karunga|karungi}. | Haha, I will use that line on stage.
+Show ke baad baat karein? | Can we talk after the show?
+Yeh toh nahi pata mujhe. | I do not know that.
 `),
   bye: block(`
-Show mein milte hain! | See you at the show!
-Gayab mat hona, hamare liye seat rakhna. | Do not vanish, keep a seat for us.
+Bye! Show mein aana. | Bye! Come to the show.
+Chalo, milte hain. | Okay, see you.
 `),
   hurt: block(`
-Security! ...Mazaak tha. Par sach mein, thoda peeche. | Security! ...Joking. But seriously, step back.
+Excuse me! Peeche raho please. | Excuse me! Stay back, please.
 `),
   again: block(`
-Arre, hamare guide wapas aa gaye! | Look, our guide is back!
-Phir mil gaye! Show pakka dekhoge na? | We meet again! You will come to the show, right?
+Hi again! Show mein aa rahe ho na? | Hi again! You are coming to the show, right?
 `),
   a: {
     eat: block(`
-Humein bhi bhook lagi hai! Kisi ne %food bataya, %m. | We are hungry too! Somebody told us about %food, %m.
+Kisi ne %food bataya, %m. Chalein? | Somebody told us about %food, %m. Shall we go?
 `),
     like: block(`
-College bola tha, yahan toh jungle hai jisme exam hote hain. | They said college, but this is a forest with exams in it.
-Do do lake! Itni kismat kiski hoti hai? | Two lakes! Who has that much luck?
-Ek gaay ne mujhe tab tak dekha jab tak hum hate nahi. Das mein se das. | A cow stared at me until I moved. Ten out of ten.
+Bahut achha. Itna hara nahi socha tha. | Very nice. I did not expect it to be so green.
+Bada hai kaafi. Subah se chal rahe hain. | It is quite big. We have been walking since morning.
 `),
     show: block(`
-@6-21 Aaj raat OAT mein, agar sound check khatam hua toh. | Tonight in the OAT, if the sound check ever ends.
-Jab music bajao tab. Dekho, sab ginti kar rahe hain. | Whenever you start the music. Look, they are all counting already.
+@6-21 Aaj raat, OAT mein. | Tonight, in the OAT.
+Sound check ke baad. | After the sound check.
 `),
     auto: block(`
-Haan haan! Pehle photo, phir samosa. | Yes, of course! First the photo, then a samosa.
-Bilkul. Par pedh bhi aana chahiye frame mein. | Sure. But the tree has to be in the picture too.
+Haan, bilkul. | Yes, of course.
+Sure! Jaldi le lo. | Sure! Take it quickly.
 `),
     see: block(`
-Street plays dekhiye. Sab bade stage pe bhaagte hain aur best cheez chhoot jaati hai. | See the street plays. Everybody runs to the big stage and misses the best part.
-Raat ko bas ghoomiye. Wahi asli show hai. | Just walk around at night. That is the real show.
+Street plays dekho, achhe hain. | See the street plays, they are good.
+Raat ka concert. | The concert at night.
 `),
   },
 });
@@ -1924,44 +1692,38 @@ export const DRIVER = role('Tum-tum driver', {
     fast: Q('fast', 'Thoda tez nahi chala sakte? | Can you not go a bit faster?', /fast|tez|speed|slow|dheere/i),
   },
   greet: block(`
-Baithiye, baithiye. Aage jagah hai! | Sit, sit. There is room in front!
-Kahan jaana hai? LHC? Main Building? | Where to? LHC? The Main Building?
-Pakad ke baithna, aage mod hai. | Hold on, there is a bend ahead.
-@h8
-8:30 wale? Sab latak jao, nahi, sab baith jao! | The 8:30 crowd? Everybody hang on... no, everybody sit down!
+Baithiye. Kahan jaana hai? | Sit down. Where to?
+Haan, boliye. | Yes, tell me.
 @rain
-Parda neeche kar lo, paani aa raha hai. | Pull the flap down, the rain is coming in.
+Parda neeche kar lo. | Pull the flap down.
 `),
   other: block(`
-Mujhe bas route pata hai. | I only know the route.
-Yeh aage wale stop pe poochhna. | Ask at the next stop.
+Yeh nahi pata. | I do not know that.
+Aage stop pe poochh lo. | Ask at the next stop.
 `),
   bye: block(`
-Utarte time peeche dekh ke! | Look behind you when you get off!
-Chalo, agla stop! | Okay, next stop!
+Theek hai. Sambhal ke utarna. | All right. Mind your step.
 `),
   hurt: block(`
-Ab paidal jao. | Now you can walk.
+Haath mat uthao. Utro neeche. | Do not raise your hand. Get off.
 `),
   again: block(`
-Phir aap? Pass banwa lo. | You again? Get yourself a pass.
+Haan, phir se? Baithiye. | Yes, again? Sit down.
 `),
   a: {
     eat: block(`
-%food, %m. Paas hi hai, paidal nikal jao. | %food, %m. It is close, just walk.
-%food utaar {deta|deti}, par %m ke liye kaun baithta hai? | I would drop you at %food, but who takes a ride for %m?
+%food, %m. Paas hi hai. | %food, %m. It is close.
 `),
     when: block(`
-Do minute mein. Bhar jaye toh ek minute mein. | In two minutes. If it fills up, in one.
-Bas ek aur savaari, phir chale. | One more passenger and we go.
+Do minute mein. | In two minutes.
+Thode log aa jayein, phir chalte hain. | When a few more people come, we go.
 `),
     stop: block(`
-Hostel, gymkhana, Main Building, LHC. Haath dikhao toh beech mein bhi. | Hostels, gymkhana, Main Building, LHC. Wave and I stop in between too.
-Jahan log khade hon wahan. | Wherever people are standing.
+Hostel, gymkhana, Main Building, LHC. | Hostels, gymkhana, Main Building, LHC.
 `),
     fast: block(`
-Tez chalaun toh speed breaker naaraaz ho jaate hain. | If I go faster the speed breakers get upset.
-Cycle wale overtake karte hain, karne do. | The cycles overtake me. Let them.
+Campus mein itni hi speed hai. | This is the speed limit on campus.
+Speed breaker bahut hain. | There are a lot of speed breakers.
 `),
   },
 });
@@ -1972,36 +1734,34 @@ export const VISITOR = role('Visitor', {
     think: Q('think', 'Campus kaisa laga? | How do you like the campus?', /like|kaisa|laga|campus/i),
   },
   greet: block(`
-Namaste beta. Hum pehli baar aaye hain, raasta bata doge? | Hello. It is our first time here, could you show us the way?
-@mb Namaste. Hum pehli baar aaye hain, yeh Main Building hi hai na? | Hello. It is our first time here, this is the Main Building, right?
+Namaste beta. Raasta bata doge? | Hello. Could you show us the way?
+@mb Namaste. Yeh Main Building hai na? | Hello. This is the Main Building, right?
 @!convo Suniye, convocation hall kis taraf hai? | Excuse me, which way is the convocation hall?
 @8-21 Namaste beta. Hostel mein milne aaye hain. | Hello. We have come to see somebody in the hostel.
 `),
   other: block(`
-Humein nahi pata, hum toh mehmaan hain. | We do not know, we are guests here.
+Humein nahi pata, pehli baar aaye hain. | We do not know, it is our first time here.
 `),
   bye: block(`
 Achha, chalte hain. Dhanyavaad. | Well, we will go now. Thank you.
-Theek hai beta, khush raho. | All right, stay well.
 `),
   hurt: block(`
-Arre! Yeh kya tareeka hai? | Oh! What kind of behaviour is this?
+Arre! Yeh kya kar rahe ho? | Oh! What are you doing?
 `),
   again: block(`
-Aap phir mil gaye! Hum abhi bhi dhoondh rahe hain. | We meet again! We are still looking.
+Haan beta? | Yes?
 `),
   a: {
     eat: block(`
-Suna hai %food paas mein hai, %m. Hum bhi wahin jaa rahe hain. | We heard %food is close, %m. We are going there too.
+%food paas mein hai shayad, %m. | I think %food is close, %m.
 `),
     why: block(`
-Bachche ka admission hua hai. Usse zyada hum ghabra rahe hain. | Our child got admission. We are more nervous than the child.
-Pachees saal pehle yahin {padha tha|padhi thi}. Room dhoondh {raha|rahi} hoon, building hi badal gayi. | I studied here twenty-five years ago. I am looking for my room, and the whole building has changed.
-Techfest dekhne aaye the, ped dekh ke khush ho gaye. | We came to see Techfest and were happy with the trees.
+Bachche ka admission hua hai, chhodne aaye hain. | Our child got admission, we have come to drop them off.
+Main yahin {padha tha|padhi thi}, pachees saal pehle. Kaafi badal gaya hai. | I studied here twenty-five years ago. It has changed a lot.
 `),
     think: block(`
-Bahut hara hai. Mumbai mein hain, yeh yaad hi nahi raha. | It is very green. We forgot that we are in Mumbai.
-Achha hai. Bas chadhai bahut hai. | It is lovely. Only very hilly.
+Bahut achha hai. Hariyali hai. | It is very nice. So green.
+Achha hai. Chalna bahut padta hai. | It is nice. There is a lot of walking.
 `),
   },
 });
@@ -2011,148 +1771,125 @@ export const MIX = {
   pass: block(`
 %eat | Have you eaten?
 %ok, chal. | Okay, let us go.
-Arre, yeh toh %good! | Oh, this is really good!
-Ghar ka %dish yaad aa raha hai. | I miss the %mdish from home.
+Yeh %good! | This is really good!
 `),
   greet: block(`
-%hello! Bolo, kya scene hai? | Hello! Tell me, what is up?
-@8-23 %hello! %eat Nahi? Toh chalo, main canteen jaa {raha|rahi} hoon. | Hello! Have you eaten? No? Then come, I am going to the canteen.
-Hi! Hindi mein poochh lo, jawab mein thoda %lang mil jayega. | Hi! Ask me in Hindi, the answer comes with a little %lang in it.
-Haan bolo. Ek second, ghar se phone hai... %ok, ab bolo. | Yes, tell me. One second, a call from home... okay, now tell me.
-Arre hi! %town se ho kya? Nahi? Chalo, koi nahi. | Oh, hi! Are you from %town by any chance? No? Never mind.
-@h8
-%hello. 8:30 wali class ka asar hai, aankhein aadhi khuli hain. Bolo. | Hello. That is what an 8:30 class does, my eyes are half open. Tell me.
-@noon
-%eat Main mess jaa {raha|rahi} hoon, chalna hai? | Have you eaten? I am going to the mess, want to come?
-@late
-%hello! Itni raat ko? %eat Canteen mein Maggi hai. | Hello! So late? Have you eaten? There is Maggi in the canteen.
+%hello! Bolo? | Hello! Yes?
+@8-23 Hi! %eat Main canteen jaa {raha|rahi} hoon. | Hi! Have you eaten? I am going to the canteen.
+Haan, ek second... %ok, bolo. | Yes, one second... okay, tell me.
 @rain
-%hello! Andar aa jao, bheeg jaoge. | Hello! Come inside, you will get wet.
+%hello! Andar aa jao. | Hello! Come inside.
 `),
   again: block(`
-Arre, phir tum! %eat | You again! Have you eaten?
-%ok %ok, bolo, ab kya hua? | Okay, okay, tell me, what is it now?
+Hi again! Bolo. | Hi again! Tell me.
+%ok, bolo. | Okay, tell me.
 `),
   bye: block(`
-%bye! Phir milte hain. | Bye! See you again.
-%ok, chal{ta|ti} hoon. Paani peete rehna. | Okay, I am off. Drink water.
+%bye! | Bye!
+%ok, chal{ta|ti} hoon. | Okay, I am off.
 `),
   other: block(`
-%no yaar, yeh toh mujhe bhi nahi pata. | No, I do not know that either.
-Iska jawab mere paas %lang mein bhi nahi hai. | I do not have the answer to that, not even in %lang.
+%no yaar, mujhe nahi pata. | No, I do not know.
+Yeh nahi pata, sorry. | I do not know that, sorry.
 `),
   a: {
     home: block(`
-%town se. Mummy phone pe pehle "%eat" poochhti hain, hello baad mein. | From %town. On the phone my mother first asks "have you eaten?" and says hello later.
-%town. Kabhi jao toh %dish zaroor khaana. Yeh salah nahi, order hai. | %town. If you ever go, eat the %mdish. That is not advice, it is an order.
+%town se. Tum? | From %town. And you?
+%town. Train se do din lagte hain. | %town. It is two days by train.
 `),
     mess: block(`
-Theek hai, par ghar ke %dish ki yaad aati hai. | It is all right, but I miss the %mdish from home.
-Jis din achha bana, us din %good! Baaki din achaar hai na. | When it turns out well it is really good! On the other days there is pickle.
+Theek hai, par %dish yaad aata hai. | It is all right, but I miss %mdish.
+Chal jaata hai. Ghar ka khana alag hai. | It will do. Food at home is different.
 `),
     lingo: block(`
-%lang mein "%ok" matlab theek hai, aur "%good" matlab bahut badhiya. Itna kaafi hai. | In %lang "%ok" means okay and "%good" means very good. That is enough.
-"%eat" seekh lo, matlab "khana khaya?". Dosti yahin se shuru hoti hai. | Learn "%eat", it means "have you eaten?". Friendship begins there.
+%lang mein "%ok" matlab theek hai, "%good" matlab bahut badhiya. | In %lang "%ok" means okay and "%good" means very good.
+"%eat" matlab "khana khaya?". | "%eat" means "have you eaten?".
 `),
     fun: block(`
-Common room mein %lang film, subtitles ke saath. Sab aa jaate hain. | A %lang film in the common room, with subtitles. Everybody comes.
+Common room mein %lang film dekhte hain kabhi kabhi. | Sometimes we watch a %lang film in the common room.
 `),
   },
 };
 // ---- students from a Telugu-speaking home answer you in English, and in Telugu among friends. Whatever is not here they answer with the English half of the lines above
 export const ENG = {
   greet: block(`
-%hello! English is fine? My Hindi stops at "bhaiya, ek chai". | %=hello
-@8-24 Hey! %eat If not, walk with me, I am going to the canteen. | %=eat
-Hi! You look lost. Same here, and I live here.
-Hello! If you speak %lang you are my new best friend. If not, also welcome.
-Hi. I understand Hindi. I just answer in English, it is faster for everybody.
-%hello! Sorry, one second, I am on the phone with home. ...Okay, tell me. | %=hello
-@8-18 Hey, are you also looking for LA 202? No? Lucky you.
+%hello! Yes, tell me. | %=hello
+Hi! Do you need something?
+Hey. Are you looking for somebody?
+Hi. Sorry, my Hindi is not great. English is okay?
+@8-24 Hey! %eat I am going to the canteen. | %=eat
 @h8
-Good morning. I have an 8:30 and no breakfast. Speak.
-Morning! If I stop walking I will fall asleep, so quickly.
-@8-9 %hello! It is 8 something. My eyes are open, that is all I can promise. | %=hello
+Good morning. I have an 8:30, but tell me.
 @noon
-Hi! There is sambar today. I have checked. %good. | %=good
+Hi! I am going for lunch. Did you eat?
 @late
-You are awake too? Good, let us discuss life for five minutes.
-Hi! Everybody at home is asleep, everybody here is having dinner. I love this place.
-@1.5-3 Two in the night and somebody wants to talk. %ok, sit. | %=ok
+Hi. You are also awake?
 @eve
-Hey! Badminton in ten minutes. Until then I am yours.
-Hi! Best hour of the day, no? No class, no hurry, only tea.
+Hey! I am free now, tell me.
 @fest
-Hello! Are you here for Mood Indigo? Come, everything is that way. Everything is every way.
+Hi! Are you here for Mood Indigo?
 @rain
-Come, stand here. At home we call this a light shower.
-%hello! My umbrella has a new owner, so we share this roof. | %=hello
+Come, stand here. You will get wet.
 @end
-Hi. Endsems. I am made of coffee now. What is it?
-Hey. Two more papers and I can go home. Talk to me about anything else.
+Hi. I have two exams left. What is it?
 @y0,fresh
-Hi! I am new. I can say "kitna hua" and "bas, bas". That is my whole Hindi so far.
+Hi! I am new here. First year.
 `),
   again: block(`
-Oh, you again! %eat | %=eat
-Back already? %ok, tell me. | %=ok
-Hello again! I learnt a new Hindi word since then. It was "extension".
-We meet every day now. Next time I am teaching you %lang.
+Hi again! | Hi again!
+Yes? Did you find it?
+%ok, tell me. | %=ok
 `),
   bye: block(`
 %bye! | %=bye
-Okay, see you! Drink water.
-Bye! And try the %dish once, you will thank me. | %=dish
+Okay, see you!
+Bye, take care.
 `),
   other: block(`
-That one I cannot answer in any language.
-Out of syllabus, sorry.
-Arbit question. I like it. No idea.
-Let me ask my group. We have a group for everything.
-Hmm. %no. I mean, I do not know. | %=no
+I do not know, sorry.
+%no, no idea. | %=no
+You can ask somebody in the office.
+Sorry, say that again?
 `),
   hurt: block(`
-Ayyo! What was that for? Say sorry first.
-Not again. I bruise in every language.
-Hands down, please. Then we talk.
+Hey! Why did you hit me?
+Please stay away.
+Say sorry first.
 `),
   a: {
     eat: block(`
-%food, %m. The arrows will take you. Tell them less oil, they will laugh.
-Closest is %food, %m. If they ever make %dish, call me at once. | %=dish
-@8-22 Yes, %food, %m. Go now, in ten minutes there will be a queue.
+%food, %m. Follow the arrows.
+The nearest is %food, %m.
 @late
-%food, %m. If it is closed we suffer together.
+%food, %m. It should be open.
 `),
     home: block(`
-%town! One long train ride and somebody at the station holding a tiffin.
-I am from %town. My mother asks "%eat" before she says hello. | %=eat
-%town. If you ever go, eat the %dish. That is not advice, that is an order. | %=dish
+I am from %town. You?
+%town. I go home twice a year.
 `),
     mess: block(`
-On sambar days it is %good. On other days I think of home. | %=good
-They try. I also try. We meet somewhere in the middle, near the pickle.
-There are four of us at one table and we rate the rice every day. Average so far: three.
+It is okay. I like it when there is sambar.
+Not bad. Too much rajma for me.
 `),
     lingo: block(`
-Learn "junta", "arbit" and "scope". Scope means no scope. It took me one semester.
-In %lang, "%ok" is okay and "%good" is very good. That is all you need. | %=ok %=good
-"Chamka?" they ask. I say yes. Sometimes it is even true. It means: did you get it?
+"Junta" is everybody, "arbit" is random. And "scope" means no chance.
+In %lang, "%ok" is okay and "%good" is very good. | %=ok %=good
+"Chamka?" means did you get it?
 `),
     fun: block(`
-Friday nights we watch %lang films in the common room. With subtitles, so everybody comes.
-Badminton at SAC, then tea. The tea is the serious part.
-The Indian languages club has open mics. I read one poem. My voice shook, but they clapped.
+Badminton at SAC, then tea.
+Some Fridays we watch %lang films in the common room.
+We walk to the lake in the evening.
 `),
     tip: block(`
-Find your people first, the ones you do not have to translate for. Then go and meet everybody else.
-Learn ten words of everyone's language. "Have you eaten?" is the best one to start with.
-Sit in front for the first two weeks. It is easier to understand, and the fan is better.
+Do the tutorials on time. It helps a lot.
+Do not worry about the first quiz.
+Talk to people in your wing. They will help you with everything.
 `),
     klass: block(`
-I think in %lang, take notes in English and panic in both.
-Maths is the same in every language. That is why I like it. Also why I fear it.
-There are help sessions in Telugu too, not only in Hindi. They save lives.
+Going okay. Two courses are heavy.
+There are help sessions in Telugu too, they are useful.
+I have a quiz this week, so I am studying.
 `),
   },
 };
@@ -2160,74 +1897,67 @@ There are help sessions in Telugu too, not only in Hindi. They save lives.
 // ---- small talk, whoever it is. en: typed in any language
 export const SM = {
   how: block(`
-Zinda hoon. Tum batao? | Alive. And you?
-Badhiya. Neend mein hoon, par badhiya. | Great. Sleepy, but great.
-@dry Chal raha hai. Mausam bhi theek hai aaj. | Getting along. Even the weather is behaving today.
-Mast! Aur tumhara? | Splendid! And you?
+Theek hoon. Tum batao? | I am fine. And you?
+Badhiya. Tum? | Good. You?
+Thoda thak {gaya|gayi} hoon, baaki theek. | A little tired, otherwise fine.
 `),
   name: block(`
 %name. Aur tum? | %name. And you?
-Main %name. Yaad rakhna, attendance nahi {lunga|lungi}. | I am %name. Remember it, I will not take attendance.
+Main %name. | I am %name.
 `),
   nameprof: block(`
-Professor bol dijiye. Sab yahi bolte hain. | Just say Professor. Everybody does.
+Professor bol dijiye. | Just say Professor.
 `),
   thanks: block(`
-Arre, koi nahi. | No problem at all.
-Mention not. | Do not mention it.
-Bas, ek cutting pila dena kabhi. | Just buy me a tea some day.
-Dosti mein no thanks. | No thanks between friends.
+Arre, koi nahi. | No problem.
+No problem.
+Theek hai yaar. | It is fine.
 `),
   sorry1: block(`
-Chalo, maaf kiya. Haath jeb mein rakhna. | Fine, forgiven. Keep your hands in your pockets.
-Theek hai. Chai tumhari taraf se. | All right. The tea is on you.
+Theek hai. Phir se mat karna. | All right. Do not do it again.
+Chalo, koi baat nahi. | Okay, never mind.
 `),
   sorry0: block(`
-Kis baat ka sorry? | Sorry for what?
-Kuch kiya bhi nahi aur sorry? Achhe insaan ho. | You did nothing and say sorry? You are a good person.
+Kis baat ka? | For what?
+Arre, kuch nahi hua. | Oh, nothing happened.
 `),
   wet: block(`
-@9-24 Subah se baras raha hai. Shayad June se. | It has been raining since morning. Maybe since June.
-Baarish hai. Pakode ka time hai, class ka nahi. | It is raining. Time for pakoras, not for class.
+@9-24 Subah se ho rahi hai baarish. | It has been raining since morning.
+Baarish hai, thodi der ruk jao. | It is raining, wait a little.
 `),
   dry: block(`
-@!winter Humid hai. Mumbai mein yeh mausam nahi, address hai. | Humid. In Mumbai that is not weather, it is an address.
-Khidki se dekh lo na. Mumbai ka mausam aadhe ghante mein badal jaata hai. | Just look outside. In Mumbai the weather changes in half an hour.
-@winter Theek hai. Na zyada garmi, na baarish. Aise din kam milte hain. | It is all right. Not too hot, no rain. You do not get many such days.
-@winter Mumbai ki thand hai. Hoodie sirf style ke liye hai. | It is winter, the Mumbai kind. The hoodie is only for style.
-@19-6 Abhi thandi hawa hai. Din mein poochhte toh jawab alag hota. | There is a cool breeze now. By day the answer would be different.
-@9-19,!winter Garmi hai. Library chalo, AC free hai. | It is hot. Come to the library, the AC is free.
+@!winter Humid hai aaj. | It is humid today.
+Theek hai aaj. | It is all right today.
+@winter Achha hai, zyada garmi nahi hai. | It is nice, not too hot.
+@19-6 Abhi thandi hawa hai. | There is a cool breeze now.
+@9-19,!winter Garmi hai bahut. | It is very hot.
 `),
   joke: block(`
-Student ne road kyun cross ki? Attendance sheet doosri taraf thi. | Why did the student cross the road? The attendance sheet was on the other side.
-Guide se deadline poochhi. Bole, "life is one." | I asked my guide for the deadline. The answer was "life is one".
-Do cheezein mushkil hain: linear algebra, aur chalta hua cycle pump. | Two things are hard: linear algebra, and finding a cycle pump that works.
-{Mera|Meri} roommate itn{a|i} shaant hai ki teen din baad pata chala, ghar {gaya hua|gayi hui} hai. | The person I share a room with is so quiet, it took me three days to notice the trip home.
-Group project mein sabse zyada kaam kisne kiya? WhatsApp ne. | Who did the most work in the group project? WhatsApp.
+Mujhe jokes nahi aate yaar. | I am bad at jokes.
+Haha, nahi. Tum sunao. | Haha, no. You tell one.
 `),
   love: block(`
-Haha, nahi. Par himmat ke marks milenge. | Haha, no. But you get marks for courage.
-Yeh line PAF ke liye bacha ke rakho. | Save that line for PAF.
-@8-17 Thank you. Ab chalo, class hai. | Thank you. Now go on, there is class.
+Haha, nahi. | Haha, no.
+Umm, thank you. Par nahi. | Umm, thank you. But no.
 `),
   rude: block(`
-Din kharab tha? Chai pi lo, phir se try karo. | Bad day? Have some tea and try that again.
-Itna gussa? Raasta phir bhi {bataunga|bataungi}, yahi farak hai hum dono mein. | So angry? I will still show you the way. That is the difference between us.
-Thoda pyaar se bolo yaar. | Say it a little more kindly.
+Aise mat bolo yaar. | Do not talk like that.
+Kya problem hai? | What is the problem?
+Theek se baat karo. | Talk properly.
 `),
   nick: block(`
 Yeh word rehne do, bahut logon ko bura lagta hai. Bhasha ka naam bol do, simple. | Leave that word, it hurts many people. Just say the name of the language, simple.
 Kisi ko aise nahi bulate yaar. Naam poochh lo, sab bata dete hain. | We do not call people that. Ask their name, everybody will tell you.
 `),
   ai: block(`
-Main is map mein {rehta|rehti} hoon, toh nahi, asli nahi hoon. Assignments asli lagte hain bas. | I live in this map, so no, I am not real. Only the assignments feel real.
+Main is map mein {rehta|rehti} hoon, toh nahi, asli nahi hoon. | I live in this map, so no, I am not real.
 `),
   gloss: block(`
 Haan, no problem. Neeche English mein bhi aa jayega. | Sure, no problem. From now on the English is written below.
 `),
   marathi: block(`
 Ho, thoda thoda yeta. Tumhi Marathi aahat ka? | Yes, a little. Are you Marathi?
-Are wa! Chala, chaha gheuya. | Oh, lovely! Come, let us have tea.
+Ho, yeta. Bola na. | Yes, I do. Go on.
 `),
   low: block(`
 Arre. Akele mat raho, kisi dost ke paas baitho. Campus mein Student Wellness Centre bhi hai, wahan baat kar sakte ho. | Hey. Do not stay alone with it, go and sit with a friend. There is a Student Wellness Centre on campus where you can talk.
@@ -2243,20 +1973,20 @@ Ragging bilkul allowed nahi hai. Koi pareshan kare toh mentor, warden ya securit
 Map pe mark nahi hai. Paas ki kisi bhi building mein poochh lo. | It is not marked on the map. Ask in any building near here.
 `),
   wifi: block(`
-Wifi LDAP se chalta hai, sabka apna apna. Mera password mera hi hai. | The wifi works with your own campus login. My password stays mine.
+Wifi LDAP se chalta hai, sabka apna apna. Guest ke liye office mein poochhna padega. | The wifi works with your own campus login. For guests you have to ask at the office.
 `),
   yes: block(`
-Bas, yahi sunna tha. | That is all I wanted to hear.
-Sahi hai. Aur kuch? | Good. Anything else?
+Achha. | Okay.
+Theek hai. Aur kuch? | All right. Anything else?
 `),
   no: block(`
-Theek hai, koi zabardasti nahi. | Fine, nobody is forcing you.
+Theek hai. | All right.
 Achha, koi baat nahi. | Okay, no problem.
 `),
   busy: block(`
-Lukkha maar {raha|rahi} hoon, par busy dikh {raha|rahi} hoon. | I am doing nothing, but I look busy.
-@8.5-17 Class ke beech ka gap hai. Isi mein poori life nikal jaati hai. | I have a gap between classes. A whole life goes by in it.
-Assignment se door bhaag {raha|rahi} hoon. | I am running away from an assignment.
+Kuch khaas nahi. | Nothing much.
+@8.5-17 Class ke beech ka gap hai. | I have a gap between classes.
+Bas, break le {raha|rahi} hoon. | Just taking a break.
 `),
 };
 // ---- the way to a place. $n name, $d distance, $m minutes, $s where it starts
@@ -2281,7 +2011,7 @@ Door hai, cycle le lo. | It is far, take a cycle.
 @7-22 Ya phir buggy ka wait karo. | Or wait for the buggy.
 Paani saath le lena. | Take some water along.`),
   here: rows(`
-$n? Uske saamne hi toh khade ho. | $n? You are standing right in front of it.
+$n? Yahi hai, saamne. | $n? This is it, in front of you.
 Yahi toh hai $n! | This is it, $n!`),
   none: rows(`
 Yeh naam pehli baar suna. Koi aur naam batao? | I have never heard that name. Try another one?
@@ -2296,14 +2026,14 @@ Boliye, kahan? Hostel, dept, gate? | Tell me, where? A hostel, a department, a g
 Yeh naam maine nahi suna. Koi aur naam bataiye? | I have not heard that name. Could you try another?
 Yeh kahan hai, pata nahi. H12, SAC, library, aisa kuch boliye. | I do not know where that is. Say something like H12, SAC, library.`),
   lost: rows(`
-Tum %place ke paas ho. Yahan sab das minute door hai, bas chalte raho. | You are near %place. Everything here is ten minutes away, just keep walking.`),
+Tum %place ke paas ho. Kahan jaana hai? | You are near %place. Where do you want to go?`),
   mid: rows(`
-Insti ke beech mein. Idhar udhar sab das minute door hai. | In the middle of insti. Everything is ten minutes away from here.`),
+Insti ke beech mein. Kahan jaana hai? | In the middle of insti. Where do you want to go?`),
   mess: rows(`
-Sach bolun? Mess. | Honestly? The mess.`),
+Mess mein dekh lo. | Try the mess.`),
   near: rows(`
-%food yahin hai, saamne. Khushboo nahi aa rahi? | %food is right here. Can you not smell it?
-Yahin! %food. Do kadam aur. | Right here! %food. Two more steps.`),
+%food yahin hai, saamne. | %food is right here, in front of you.
+%food, bas yahin. | %food, just here.`),
 };
 // cleaners and gardeners (who:'staff', or a.job in folk.js)
 export const STAFF = role('Campus staff', {
@@ -2313,37 +2043,33 @@ export const STAFF = role('Campus staff', {
     home: Q('home', 'Aap kahan se hain? | Where are you from?', /kahan? se|\bhome\b|ghar|gaon|from/i),
   },
   greet: block(`
-Namaskar! Kay havay? | Hello! What do you need?
-Haan bolo beta. | Yes, tell me.
-Namaste. Zara side se, geela hai. | Hello. Keep to the side, it is wet.
-@5-8
-Good morning. Itni subah? Achhi baat hai. | Good morning. So early? That is good.
-@rain
-Paus aala ki kaam double. | When it rains the work doubles.
+Namaskar. Kay havay? | Hello. What do you need?
+Haan, bolo beta. | Yes, tell me.
+Namaste. Side se, geela hai. | Hello. Keep to the side, it is wet.
 `),
   other: block(`
 Mala nahi mahit. | I do not know.
-Yeh office mein poochho. | Ask that in the office.
+Office mein poochho. | Ask in the office.
 `),
   bye: block(`
-Chala, kaam baaki hai. | Okay, there is work left.
-Theek hai, sambhal ke. | All right, take care.
+Theek hai. | All right.
+Chala, kaam aahe. | Okay, there is work.
 `),
   hurt: block(`
-Aisa nahi karte. Supervisor ko {bolunga|bolungi}. | One does not do that. I will tell the supervisor.
+Aisa mat karo. Supervisor ko {bolunga|bolungi}. | Do not do that. I will tell the supervisor.
 `),
   again: block(`
-Phir aa gaye? Bolo. | Back again? Tell me.
+Haan, bolo. | Yes, tell me.
 `),
   a: {
     work: block(`
-Subah saat baje se. Patte girte hain, main uthat{a|i} hoon, phir girte hain. | Since seven in the morning. The leaves fall, I pick them up, they fall again.
-Aadha ho gaya. Baaki aadhe pe abhi koi chal ke gaya. | Half is done. Somebody just walked over the other half.
-Achha hai. Yahan subah chidiyon ki awaaz aati hai, traffic ki nahi. | It is good. Here you hear birds in the morning, not traffic.
+Subah saat baje se hai. Aadha ho gaya. | Since seven in the morning. Half is done.
+Patte bahut girte hain aaj kal. | A lot of leaves are falling these days.
+Theek chal raha hai. | It is going fine.
 `),
     home: block(`
-Paas mein hi, Powai. Paidal aat{a|i} hoon. | Close by, in Powai. I come on foot.
-Gaon Satara ke paas hai. Diwali mein {jaata|jaati} hoon. | My village is near Satara. I go there at Diwali.
+Powai mein hi {rehta|rehti} hoon. | I live here in Powai.
+Gaon Satara ke paas hai. | My village is near Satara.
 `),
   },
 });

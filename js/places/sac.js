@@ -516,14 +516,14 @@ function pool(F) {
   F.unsure('Depth of the pool: no source, built 1.1 m at the south end to 2 m at the north end', 0, HV + 1.8, 1.4);
   F.person(-15.2, -8, 0, 'E', 'b', {
     say: [
-      '@6-21 Subah ka paani itna thanda hota hai ki neend khud bhaag jaati hai. || In the morning the water is so cold that sleep runs away by itself.',
-      'Lane mein seedha tairna hai. Main har baar rope se mil ke {aata|aati} hoon. || You have to swim straight in your lane. I visit the rope every time.',
+      '@6-21 Subah paani kaafi thanda hota hai. || The water is quite cold in the morning.',
+      'Lane mein seedha tairna abhi seekh {raha|rahi} hoon. || I am still learning to swim straight in a lane.',
     ],
   });
   F.person(-15.6, 13, 0, 'E', 'g', {
     say: [
-      'Main bas float {karta|karti} hoon. Usme main champion hoon. || I only float. At that I am a champion.',
-      'Water polo dekhne mein easy lagta hai. Bas dekhne mein. || Water polo looks easy. It only looks it.',
+      'Abhi sirf float karna aata hai. || So far I can only float.',
+      'Water polo kaafi thaka deta hai. || Water polo is really tiring.',
     ],
   });
   F.arrive('Swimming Pool', -18.5, 24, 0, 170);
@@ -807,13 +807,11 @@ function hall(F) {
     '#a59c8d',
   );
   F.person(-4.6, 3.4, 0, 'S', 'b', {
-    say: [
-      '@8-23 Court slot ke liye subah se bhaag {raha|rahi} hoon. Warm-up toh wahin ho gaya. || I have been running after a court slot since morning. That was my warm-up.',
-    ],
+    say: ['@8-23 Subah se court ka slot nahi mil raha. || I have not been able to get a court since morning.'],
   });
   F.person(-7.4, 4.2, 0, 'E', 'g', {
     say: [
-      'Smash accha hai mera. Bas shuttle wahan nahi hoti. || My smash is good. Only the shuttle is never there.',
+      'Smash theek hai, drop shot nahi aata. || My smash is fine, I cannot do a drop shot.',
       'Doubles khelna hai? Partner abhi raaste mein hai. || Want to play doubles? My partner is still on the way.',
     ],
   });
@@ -1090,13 +1088,13 @@ function theatre(F) {
   F.person(-47, 6.4, g, -120, 'b', {
     hub: [-47.6, 6.8],
     say: [
-      'PAF ki practice hai, raat teen baje tak. Kal ki class bhagwan bharose. || PAF practice, till three at night. Only luck can save my class tomorrow.',
-      'Script ready hai. Bas ending, beech ka hissa aur shuruaat baaki hai. || The script is ready. Only the ending, the middle and the beginning are missing.',
+      'PAF ki practice hai, raat der tak chalegi. || We have PAF practice, it will go on late.',
+      'Script ready hai, ending pe abhi baat chal rahi hai. || The script is ready, we are still discussing the ending.',
     ],
   });
   F.person(-48.2, 7.2, g, 60, 'g', {
     hub: [-47.6, 6.8],
-    say: ['Set hum khud banate hain. Cardboard aur jugaad se. || We build the sets ourselves. With cardboard and clever fixes.'],
+    say: ['Set hum khud banate hain, cardboard se. || We build the sets ourselves, from cardboard.'],
   });
   F.arrive('Open Air Theatre (OAT)', -52, 12, g, 40);
 }
@@ -1392,14 +1390,14 @@ function sac(F) {
   F.bench(-24.2, -24, 0.18, 2.4, 'W');
   F.person(-8, 2, 0.2, 'E', 'b', {
     say: [
-      'Service daal, net ke upar se. Haan, upar se. || Serve, over the net. Yes, over it.',
-      'Mitti laal hai, joote laal hain, mera chehra bhi. || The clay is red, the shoes are red, and so is my face.',
+      'Service tumhari hai. || It is your serve.',
+      'Mitti ka court hai, joote laal ho jaate hain. || It is a clay court, your shoes turn red.',
     ],
   });
   F.person(-1, 4, 0.2, 'W', 'b');
   F.person(-26.6, -14, 0.18, 140, 'g', {
     say: [
-      'Old SAC, New SAC... main hamesha galat wale mein pahunch {jaata|jaati} hoon. || Old SAC, New SAC... I always end up in the wrong one.',
+      'Yeh Old SAC hai ya New SAC? Main hamesha confuse {hota|hoti} hoon. || Is this the Old SAC or the New SAC? I always mix them up.',
     ],
   });
   F.entrance(-29, -56, 180, 9);

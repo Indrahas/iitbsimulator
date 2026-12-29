@@ -533,7 +533,7 @@ const wb = {
     wing(F, { ...H5 });
     bikes(F, 20, -5.6, 38, -5.6, 0.02, 28);
     F.person(12, -2.6, 0.35, 'N', 'b', {
-      say: ['Endsem ke baad ghar. Tab tak library aur Maggi. || Home after the endsems. Until then, the library and Maggi.'],
+      say: ['Endsem ke baad ghar jaana hai. Ticket ho gayi. || I am going home after the endsems. I have the ticket.'],
     });
   },
 };
@@ -596,7 +596,7 @@ const wc = {
     F.box(53.6, -14.6, H0(F, 53.6, -14.6), 0.6, 1.05, 0.65, '#2f6b3a', { k: 5, solid: true });
     F.person(49.4, -11.9, H0(F, 49.4, -11.9) + 0.06, 50, 'b', {
       hub: [49.9, -11.4],
-      say: ['Teen lambi wing, sab orange. Kho gaye toh khambe gino. || Three long wings, all orange. If you are lost, count the pillars.'],
+      say: ['Teen lambi wing hain. Room number pehle dekh lena. || There are three long wings. Check the room number first.'],
     });
     F.person(50.5, -10.9, H0(F, 50.5, -10.9) + 0.06, 230, 'b', {
       hub: [49.9, -11.4],

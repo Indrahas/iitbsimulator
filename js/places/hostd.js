@@ -2408,7 +2408,7 @@ function h17(F) {
   guard(F, -12.8, 16.5, L0, 0, 'Kisse milna hai? Register idhar hai. || Whom do you want to meet? The register is here.');
   F.person(1, 4, L0, -90, 'b', {
     hub: [1, 5.2],
-    say: ['Final year mein room mil gaya, ab padhai bhi ho jaye. || Got a room for final year, now let some studying happen too.'],
+    say: ['Final year mein yahan room mila. || I got a room here for my final year.'],
   });
   F.person(1, 5.4, L0, 180, 'b', { hub: [1, 4] });
   pave(F, -70, V + 0.05, 50, 28.6, '#a8a196', 'paver', 0.24, 2);
@@ -2837,18 +2837,11 @@ function h19(F) {
   F.table(-7.2, 19.2, L0, 1.5, 0.7, { c: '#8a6a48' });
   F.chair(-7.2, 20, L0, 180, { c: '#ef9a1f' });
   F.chair(-6, 19.4, L0, -90, { c: '#ef9a1f' });
-  guard(
-    F,
-    -7.9,
-    20.1,
-    L0,
-    180,
-    'Naya hostel hai, rasta poochh lijiye. Sab poochhte hain. || It is a new hostel, do ask the way. Everybody asks.',
-  );
+  guard(F, -7.9, 20.1, L0, 180, 'Naya hostel hai, raasta sab poochhte hain. || It is a new hostel, everybody asks the way.');
   F.person(-1, 1, L0, -90, 'b', { hub: [-1, 2.4] });
   F.person(-1, 2.6, L0, 180, 'b', {
     hub: [-1, 1],
-    say: ['Naye room ki khushboo abhi tak hai yaar. || The new-room smell is still there, man.'],
+    say: ['Kamre naye hain, paint ki smell abhi tak hai. || The rooms are new, they still smell of paint.'],
   });
   F.person(24, 2, T + 0.02, 0, 'b', {});
   // the court over the dining hall: light pavers with scattered dark ones, shut doorways with black steps

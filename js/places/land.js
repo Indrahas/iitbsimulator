@@ -1162,51 +1162,51 @@ function libraryUpper(F) {
 function libraryPeople(F) {
   F.person(35.1, 34.2, G, 'E', 'q', {
     say: [
-      'Return ya renew? Fine chhota hai, mera dukh bada hai. || Return or renew? The fine is small. My disappointment is large.',
-      'Yeh kitaab aapse umar mein badi hai. Pyaar se pakadiye. || This book is older than you. Please be gentle with it.',
-      'Aap dheere bol rahe hain, phir bhi mujhe sunai deta hai. Yahi meri superpower hai. || If you are whispering, I can still hear you. That is my superpower.',
+      'Return ya renew? || Return or renew?',
+      'Yeh kitaab purani hai, sambhal ke padhiye. || This book is old, please handle it with care.',
+      'Thoda dheere, andar log padh rahe hain. || Softly please, people are reading inside.',
     ],
   });
   F.person(31.0, 46.2, G, 250, 'p', {
     say: [
-      '1994 se yeh journal dhoondh raha hoon. Shayad meri hi desk pe pada hai. || I have been looking for this journal since 1994. It is probably on my own desk.',
-      'Sabse achhi kitaab hamesha uske bagal mein hoti hai jo aap dhoondh rahe the. || The best book is always the one shelved next to the one you wanted.',
+      'Purane journals neeche hain. Number likh ke dijiye, dhoondh dete hain. || The old journals are downstairs. Write down the number and we will find it.',
+      'Shelf number computer pe mil jayega. || You will find the shelf number on the computer.',
     ],
   });
   F.person(5.7 + 0.98, 25.3 + 0.55, G, 270, 'b', {
     seat: 0.45,
     say: [
-      'Chaubees ghante khula hall hai bhai. Quiz 2 ke baad se suraj nahi dekha. || A hall that is open day and night. I have not seen the sun since quiz two.',
-      '@end Endsem khatam ho jaye toh utha dena. || Wake me up when the endsems end.',
+      'Yeh hall raat ko bhi khula rehta hai. Main do baje tak {rukta|rukti} hoon. || This hall is open at night too. I stay till two.',
+      '@end Ek ghante mein utha dena, please. || Please wake me in an hour.',
     ],
   });
   F.person(31.6, 13.8, 0.2, 90, 'b', {
     hub: [32.3, 13.8],
     say: [
-      'Shh. Arre nahi, hum court mein hain. Yahan bol sakte hain! || Shh. Actually, no, we are in the court. We can talk here!',
-      'Pehle chai, phir thermo. Yahi second law hai. || Tea first, thermodynamics after. That is the second law.',
+      'Yahan court mein baat kar sakte hain, andar nahi. || We can talk here in the court, not inside.',
+      'Pehle chai pi lete hain, phir thermo. || Let us have tea first, then thermo.',
     ],
   });
   F.person(33, 13.8, 0.2, 270, 'g', {
     hub: [32.3, 13.8],
     say: [
-      'Yeh bolta hai assignment shuru karte hain. Ek hafte se bol raha hai. || He says we should start the assignment. He has said that for a week.',
-      'Reading hall ka best raasta upar wala garden gate hai. Sabko mat batana. || The upper garden gate is the best way to the reading hall. Do not tell everyone.',
+      'Assignment aaj shuru karna hai, ek hafta ho gaya. || We have to start the assignment today, it has been a week.',
+      'Reading hall ke liye upar garden wale gate se jao. || For the reading hall take the upper gate, from the garden.',
     ],
   });
   F.person(23.4, 26.9, F1, 150, 'b', {
     say: [
-      'Excuse me, yeh seat khaali hai? Aur woh? Aur woh bhi nahi? || Excuse me, is that seat free? And that one? Not that one either?',
-      'Endsem se pehle saat baje seat dhoondhte hain. Aath baje sirf zameen bachti hai. || Before endsems you hunt for a seat at seven. By eight only the floor is left.',
-      'Kisi ne Monday ko us chair pe bottle rakhi thi. Bottle abhi bhi wahin padh rahi hai. || Somebody put a bottle on that chair on Monday. The bottle is still there, studying.',
+      'Excuse me, yeh seat khaali hai? || Excuse me, is this seat free?',
+      'Endsem ke time saat baje tak seat bhar jaati hai. || In endsem time the seats are gone by seven.',
+      'Us seat pe bottle rakhi hai, koi aayega shayad. || There is a bottle on that seat, somebody is probably coming.',
     ],
   });
   F.person(4.1 + 0.65, 16.2 + 1.03, F1, 180, 'g', {
     seat: 0.45,
     say: [
       'Shhh.',
-      'Saans leni hai toh dheere lo, please. || If you must breathe, please breathe quietly.',
-      'Ek hi line gyarah baar padh li. Abhi bhi converge nahi ho rahi. || I have read the same line eleven times. It still does not converge.',
+      'Thoda dheere, please. || A little quieter, please.',
+      'Yeh chapter doosri baar padh {raha|rahi} hoon. || I am reading this chapter for the second time.',
     ],
   });
 }
@@ -1920,13 +1920,13 @@ export const hall = {
 function hallPeople(F) {
   F.person(65.4, -5, FY, 60, 'b', {
     say: [
-      'Convocation ke din: safed kurta, uttariya, mummy-papa, aath sau photo. Paani saath laana. || Convocation day: white kurta, stole, parents, eight hundred photographs. Bring water.',
-      'Teen bade darwaze saamne hain. Seats laal hain, poori chaudah sau. Ek guest lecture mein gini thi. || The three big doors are at the front. The seats are red, all fourteen hundred. I counted during a guest lecture.',
+      'Convocation yahin hota hai. Us din bahut bheed hoti hai, paani saath rakhna. || Convocation is held here. It is very crowded that day, keep water with you.',
+      'Teen bade darwaze saamne hain. Andar chaudah sau seats hain. || The three big doors are at the front. There are fourteen hundred seats inside.',
     ],
   });
   F.person(64.5, 12.8, FY, 80, 'g', {
     say: [
-      'Orientation bhi yahin hota hai. Pehla batchmate yahin milega, aur pehli neend bhi. || Institute orientation happens here too. You will meet your first batchmate and your first nap.',
+      'Orientation bhi yahin hoti hai. Main apne roommate se yahin {mila tha|mili thi}. || Orientation is held here too. I met my roommate here.',
     ],
   });
 }

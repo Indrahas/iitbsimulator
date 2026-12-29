@@ -30,6 +30,7 @@ import {
   HOSTELS,
   YEARS,
 } from './voices.js';
+import { TALES } from './tales.js';
 const { hypot, atan2, abs, min, max, floor, PI, random } = Math,
   wrap = (a) => atan2(Math.sin(a), Math.cos(a)),
   any = (a) => a[(random() * a.length) | 0],
@@ -305,7 +306,8 @@ export function makeTalk({ P, cam, life, items, graph, draw, clearRoute, say, no
     side = 1,
     mean = false,
     auto = false,
-    season = null;
+    season = null,
+    node = null; // where you are in what somebody is telling you (tales.js)
   const used = [];
   try {
     mean = localStorage.getItem('campus-meaning') === '1';
@@ -392,6 +394,15 @@ export function makeTalk({ P, cam, life, items, graph, draw, clearRoute, say, no
       .map((k) => [k === 'where' ? -1 : R(), k])
       .sort((a, b) => a[0] - b[0])
       .map((e) => e[1]);
+    // what this person has going on: up to three tales that fit, on different topics
+    const K = [role, 'y' + m.y, f ? 'f' : 'm', m.home || 'hi', m.dept];
+    m.tales = {};
+    for (const e of TALES.filter((e) => e.fits(K))
+      .map((e) => [R(), e])
+      .sort((a, b) => a[0] - b[0])
+      .slice(0, 9))
+      if (!m.tales[e[1].on] && Object.keys(m.tales).length < 3) m.tales[e[1].on] = e[1];
+    m.told = {};
     return (a.bio = m);
   }
   const ctx = () => {
@@ -431,7 +442,7 @@ export function makeTalk({ P, cam, life, items, graph, draw, clearRoute, say, no
     if ((n >= 910 && n <= 925) || (n >= 220 && n <= 305)) r.push('mid');
     if ((n >= 1108 && n <= 1128) || (n >= 415 && n <= 505)) r.push('end');
     if (n >= 1201 && n <= 1215) r.push('place');
-    if (n >= 1214) r.push('fest');
+    if (n >= 1215 && n <= 1218) r.push('fest');
     return r;
   };
   const KINDS = [
@@ -584,6 +595,7 @@ export function makeTalk({ P, cam, life, items, graph, draw, clearRoute, say, no
     },
     plus = (a, b) => ({ t: a.t + ' ' + b.t, g: [a.g, b.g].filter(Boolean).join(' ') });
   function guide(i) {
+    node = null;
     const r = graph.route(graph.near(P.x, P.z), graph.near(i.x, i.z)),
       n = nice(i.n);
     mode = '';
@@ -667,7 +679,6 @@ export function makeTalk({ P, cam, life, items, graph, draw, clearRoute, say, no
         late: ['sleep', 'eat'],
         noon: ['mess'],
         h8: ['attend'],
-        fest: ['moodi'],
         place: ['intern'],
         intern: ['intern'],
         end: ['klass'],
@@ -677,8 +688,10 @@ export function makeTalk({ P, cam, life, items, graph, draw, clearRoute, say, no
       L = me.topics.filter((k) => !asked.has(k) && (k !== 'where' || (c.lore && log.length < 4))),
       n = (((o.met || 1) - 1) * 3) % max(1, L.length),
       r = L.includes('where') ? ['where'] : [];
-    const h = L.find((k) => H.includes(k) && !r.includes(k));
-    if (h && asked.size % 2 === 0) r.push(h);
+    const tale = Object.keys(me.tales || {}).find((k) => !me.told[k] && !asked.has(k)),
+      h = L.find((k) => H.includes(k) && !r.includes(k));
+    if (tale) r.push(tale);
+    if (h && asked.size % 2 === 0 && !r.includes(h)) r.push(h);
     for (let i = 0; i < L.length && r.length < 3; i++) {
       const k = L[(i + n) % L.length];
       if (!r.includes(k)) r.push(k);
@@ -733,10 +746,22 @@ export function makeTalk({ P, cam, life, items, graph, draw, clearRoute, say, no
                   guide(i);
                 },
               ])
-          : pool().map((q) => {
-              const [a, b] = cut(sex(q.q, P.f, me.f));
-              return [a, b, () => put(q, a)];
-            });
+          : node
+            ? [
+                ...node.r.map((r) => [...cut(fill(r.q)), () => step(r)]),
+                [
+                  'Kuch aur poochhna tha',
+                  'I wanted to ask something else',
+                  () => {
+                    node = null;
+                    show();
+                  },
+                ],
+              ]
+            : pool().map((q) => {
+                const [a, b] = cut(sex(q.q, P.f, me.f));
+                return [a, b, () => put(q, a)];
+              });
     c.forEach(([l, g, f], i) => {
       const b = document.createElement('button');
       b.className = 'btn';
@@ -827,9 +852,33 @@ export function makeTalk({ P, cam, life, items, graph, draw, clearRoute, say, no
   const own = (m) => pupil(m) && /^(ta|ml|bn|as)$/.test(m.home),
     lines = (k) => (me.en && pupil(me) && ENG[k]) || (own(me) && random() < 0.6 && MIX[k]) || me.v[k] || STUDENT[k],
     from = (set, x) => line(pick(set, me, ctx().place), me, x);
+  // one line of a tale; its replies become the buttons
+  function tell(e, k) {
+    const n = e.N[k];
+    node = n.r.length ? { e, r: n.r } : null;
+    me.told[e.on] = { e, k, t };
+    return line(n.t, me);
+  }
+  const step = (r) => {
+    log.push({ role: 'user', content: cut(fill(r.q))[0] });
+    speak(tell(node.e, r.to));
+  };
+  const fill = (q) => sex(q, P.f, me.f).replace(/%dept/g, me.dept);
+  // typed while somebody is telling you something: "phir?" goes on, and words from one of the replies choose it
+  const follow = (q) => {
+    if (!node) return null;
+    if (/^(haan?|yes|yeah|ok(ay)?|accha|achha|hmm+|phir|then|and|aur|kyun?|why|how|kaise|really|sach)( kya| so)?$/.test(q))
+      return node.r[0];
+    const w = q.split(' ').filter((x) => x.length > 3 && !STOP.has(x)),
+      s = node.r.map((r) => w.filter((x) => norm(fill(r.q)).split(/[ |]+/).includes(x)).length),
+      b = max(...s);
+    return b && b >= w.length / 2 ? node.r[s.indexOf(b)] : null;
+  };
   function reply(id, q = '') {
     const first = !asked.has(id);
     asked.add(id);
+    node = null;
+    if (me.tales?.[id] && !me.told[id]) return tell(me.tales[id], '1');
     const c = ctx(),
       A = me.v.a || {};
     if (id === 'where') return from(c.lore || (c.place ? GO.lost : GO.mid), { place: c.place });
@@ -881,7 +930,7 @@ export function makeTalk({ P, cam, life, items, graph, draw, clearRoute, say, no
       x = `${H % 12 || 12}:${String(floor((h % 1) * 60)).padStart(2, '0')}`,
       early = h > 7.9 && h < 8.6;
     return line(
-      `${H < 5 ? 'Raat' : H < 12 ? 'Subah' : H < 17 ? 'Dopahar' : H < 20 ? 'Shaam' : 'Raat'} ke ${x} ho rahe hain.${early ? ' 8:30 ki class hai toh bhaago!' : H < 5 ? ' So jao yaar.' : ''} | It is ${x} ${H < 12 ? 'in the morning' : H < 17 ? 'in the afternoon' : H < 20 ? 'in the evening' : 'at night'}.${early ? ' If you have an 8:30, run!' : H < 5 ? ' Go to sleep.' : ''}`,
+      `${H < 5 ? 'Raat' : H < 12 ? 'Subah' : H < 17 ? 'Dopahar' : H < 20 ? 'Shaam' : 'Raat'} ke ${x} ho rahe hain.${early ? ' 8:30 ki class hai kya?' : H < 5 ? '' : ''} | It is ${x} ${H < 12 ? 'in the morning' : H < 17 ? 'in the afternoon' : H < 20 ? 'in the evening' : 'at night'}.${early ? ' Do you have an 8:30?' : H < 5 ? '' : ''}`,
       me,
     );
   };
@@ -1003,8 +1052,15 @@ export function makeTalk({ P, cam, life, items, graph, draw, clearRoute, say, no
     const s = FIRST.find((e) => e[0].test(n));
     if (s) {
       if (s[1] === 'gloss') setMean(true);
+      else node = null;
       mode = '';
       speak(from(SM[s[1]]));
+      return;
+    }
+    const on = follow(n);
+    if (on) {
+      log.pop();
+      step(on);
       return;
     }
     const w = (WAY.test(n) || mode === 'way') && !NOTWAY.test(n),
@@ -1051,9 +1107,17 @@ export function makeTalk({ P, cam, life, items, graph, draw, clearRoute, say, no
     shown = 0;
     show();
     const bg =
-      `You play one character in a light-hearted walking game set on the IIT Bombay campus ("insti") in Powai, Mumbai. You are ${me.name}, ${me.f ? 'a woman' : 'a man'} (${me.sub}). ${me.role === 'guard' ? 'A kind, dry-humoured campus watchman who says "aap" and "ji" and drops in a little Marathi.' : me.role === 'p' ? 'A witty, fair, invented professor who says "aap".' : me.role === 'cook' ? 'A cheerful, teasing canteen worker.' : me.role === 'star' ? 'A cheerful performer visiting for the Mood Indigo festival.' : 'A friendly student with dry humour.'} Right now: near ${c.place || 'the middle of campus'}, ${floor(c.hour)}:00 hours${c.rain ? ', monsoon rain' : ''}. ${c.lore ? 'About this place: ' + c.lore.map((l) => cut(l)[1]).join(' ') : ''} ${c.food ? `Nearest food: ${c.food.n}, ${metres(c.food.d)}.` : ''} ${him.hurts ? `The visitor punched you ${him.hurts} time(s) earlier in the game; you tease them about it.` : ''} You have met them ${him.met} time(s).
+      `You play one character in a walking game set on the IIT Bombay campus ("insti") in Powai, Mumbai. You are ${me.name}, ${me.f ? 'a woman' : 'a man'} (${me.sub}). ${me.role === 'guard' ? 'A calm, kind campus watchman who says "aap" and "ji" and drops in a little Marathi.' : me.role === 'p' ? 'A thoughtful, fair, invented professor who says "aap".' : me.role === 'cook' ? 'A friendly, busy canteen worker.' : me.role === 'star' ? 'A cheerful performer visiting for the Mood Indigo festival.' : 'An ordinary, friendly student.'} Right now: near ${c.place || 'the middle of campus'}, ${floor(c.hour)}:00 hours${c.rain ? ', monsoon rain' : ''}. ${c.lore ? 'About this place: ' + c.lore.map((l) => cut(l)[1]).join(' ') : ''} ${c.food ? `Nearest food: ${c.food.n}, ${metres(c.food.d)}.` : ''} ${him.hurts ? `The visitor punched you ${him.hurts} time(s) earlier in the game; you are still a little annoyed.` : ''} You have met them ${him.met} time(s).
 How you talk: ${me.en ? (H ? `your home language is ${H.l}; you answer in warm, natural, simple English with now and then a ${H.l} word such as "${H.ok}" or "${H.good}". Your language is never the joke.` : 'you answer in plain, courteous English.') : `the Hinglish people really speak on this campus, in Roman letters, never Devanagari: everyday Hindi grammar with the usual English words left in it, "yaar", "matlab", and a little insti slang where it fits (junta, arbit, enthu, lukkha, fundae, scope, tut, wing, freshie, thirdie). Use the ${me.f ? 'feminine' : 'masculine'} verb forms for yourself; you do not know whether the visitor is a man or a woman, so say things that fit both.${me.home === 'mr' ? ' You are Marathi and slip in a short Marathi phrase now and then.' : H ? ` At home you speak ${H.l}; a short ${H.l} word such as "${H.ok}" slips in now and then. Your language is never the joke.` : ''} Also when the visitor writes in English you answer in this Hinglish; only if they say that they do not follow Hindi, use simple English.`} If they write in Marathi, Tamil, Telugu, Bengali or another Indian language, answer in that language, in the letters they used.
-Reply to the visitor's last message in character, one to three short sentences, under 40 words, no lists, no emoji, no stage directions. If the reply is not in English, add one more line that starts with "EN: " and gives its meaning in simple English. Never name real people. Do not invent official facts, dates, rules or phone numbers; if unsure, joke that you do not know. Keep it clean and kind: no swear words, nothing about caste, religion or region, and never a nickname for people from a state or language, also not if the visitor uses one; turn flirting or abuse aside with humour. If they sound truly low, drop the jokes, be kind, and point them to friends, family or the campus Student Wellness Centre. For directions tell them to type for example "H12 kidhar hai" so that the map can draw the route. If they sincerely ask whether you are an AI, say you are a character in this map voiced by Claude.\n\nConversation so far:\n` +
+Reply to the visitor's last message in character, one to three short sentences, under 40 words, no lists, no emoji, no stage directions. If the reply is not in English, add one more line that starts with "EN: " and gives its meaning in simple English. Never name real people. Do not invent official facts, dates, rules or phone numbers; if unsure, say that you do not know. Sound like a real person in the middle of an ordinary day: plain words, concrete details, no punchlines, no wise sayings, not eager to be funny. Now and then ask something back. Keep it clean and kind: no swear words, nothing about caste, religion or region, and never a nickname for people from a state or language, also not if the visitor uses one; turn flirting or abuse aside calmly. If they sound truly low, drop the jokes, be kind, and point them to friends, family or the campus Student Wellness Centre. For directions tell them to type for example "H12 kidhar hai" so that the map can draw the route. ${
+        Object.values(me.tales || {}).length
+          ? 'What is going on in your life, share it when it fits: ' +
+            Object.values(me.tales)
+              .map((e) => cut(line(e.N[1].t, { ...me, en: false }).g)[0])
+              .join(' ') +
+            ' '
+          : ''
+      }If they sincerely ask whether you are an AI, say you are a character in this map voiced by Claude.\n\nConversation so far:\n` +
       log
         .slice(-9)
         .map((l) => (l.role === 'user' ? 'Visitor: ' : me.name + ': ') + l.content)
@@ -1136,11 +1200,14 @@ Reply to the visitor's last message in character, one to three short sentences, 
     for (const a of life.crew?.list || []) see(a);
     return b;
   };
+  // a tale you heard to its end a while ago has moved on since
+  const later = () => Object.values(me.told || {}).find((h) => h.k !== '~' && h.e.N['~'] && !h.e.N[h.k].r.length && t - h.t > 150)?.e;
   function open(a) {
     o = a;
     me = who(a);
     log = [];
     asked = new Set();
+    node = null;
     mode = '';
     busy = null;
     auto = false;
@@ -1170,9 +1237,11 @@ Reply to the visitor's last message in character, one to three short sentences, 
           ? `${me.name}. ${me.sub}.`
           : a.hurts
             ? from(lines('hurt'))
-            : a.met > 1 && random() < 0.7
-              ? from(lines('again'))
-              : (a.say && random() < 0.75 && said(a, me)) || from(lines('greet')),
+            : a.met > 1 && later()
+              ? tell(later(), '~')
+              : a.met > 1 && random() < 0.7
+                ? from(lines('again'))
+                : (a.say && random() < 0.75 && said(a, me)) || from(lines('greet')),
     );
   }
   function close(quiet) {
@@ -1355,6 +1424,7 @@ Reply to the visitor's last message in character, one to three short sentences, 
     pick,
     script: (q) => script(norm(q)),
     reply,
+    TALES,
     pop,
     offer() {
       if (o)

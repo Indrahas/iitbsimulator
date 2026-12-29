@@ -429,11 +429,11 @@ function lounge(F, P) {
   F.unsure('Washrooms and rooms behind the lounge doors: shut, not seen', ...P(538, 184), LF + 1.6);
   F.person(...P(474, 135), LF, 0, 'b', {
     hub: P(464, 146),
-    say: ['Haarne wala chai pilayega. Main haar {raha|rahi} hoon. || The loser buys the tea. I am losing.'],
+    say: ['Haarne wala chai pilayega. || The loser buys the tea.'],
   });
   F.person(...P(457, 156), LF, 170, 'b', { hub: P(464, 146) });
   F.person(...P(436, 152), LF, 90, 'g', {
-    say: ['Foosball mein GC hota toh medal pakka tha. || If there were a foosball GC, the medal would be ours.'],
+    say: ['Foosball khelna hai? Ek jagah khaali hai. || Want to play foosball? There is one place free.'],
   });
 }
 
@@ -653,14 +653,14 @@ const h8 = part('h8n', 'Hostel 8', 263, 760, 190, 43, 62, (F, P) => {
   }
   F.person(...P(840, 215), FL, 60, 'b', {
     hub: P(850, 208),
-    say: ['Neeche se hawa mast aati hai. AC ka kya kaam. || A great breeze comes through down here. Who needs an AC?'],
+    say: ['Neeche hawa achhi aati hai, isliye yahan baithte hain. || There is a good breeze down here, that is why we sit here.'],
   });
   F.person(...P(862, 204), FL, 250, 'g', {
     hub: P(850, 208),
     say: ['Lift aa rahi hai kya, ya seedhi se chalein? || Is the lift coming, or shall we take the stairs?'],
   });
   F.person(...P(1000, 225), FL, 200, 'b', {
-    say: ['Purane pedh sab bacha liye. Building unke beech mein bani. || They kept all the old trees. The building went up between them.'],
+    say: ['Purane pedh bacha liye the. Building unke beech mein bani. || They kept the old trees. The building went up between them.'],
   });
 });
 
@@ -1029,7 +1029,7 @@ const cafe = part('h8cafe', 'Hostel 8', -1, 1190, 200, 43, 30, (F, P, Q) => {
   F.person(...e(1000, 318), FL, 0, 'b', {
     seat: 0.45,
     hub: e(1000, 337),
-    say: ['Ek chai, aur submission ho jayega. Pakka. || One tea, and the submission gets done. Promise.'],
+    say: ['Chai pi ke submission karna hai. || I will have tea and then finish the submission.'],
   });
   F.person(...e(1000, 356), FL, 180, 'g', { seat: 0.45, hub: e(1000, 337) });
   F.person(...e(775, 345), FL, 90, 'b', {
@@ -1551,12 +1551,10 @@ const h7 = part('h7n', 'Hostel 7', 262, 470, 490, 43, 62, (F, P, Q) => {
     F.box(...P(a, b), 29.1, x, 3.4, y, WH);
   F.arrive('Hostel 7', ...P(715, 480), 0.1, 270);
   F.person(...w(806, 420), FL, 270, 'b', {
-    say: [
-      'Lift ke liye line lagi hai, chaar floor toh chal hi lete hain. || There is a queue for the lift. Four floors, we can walk that.',
-    ],
+    say: ['Lift ke liye line hai. Chaar floor chal lete hain. || There is a queue for the lift. Let us walk the four floors.'],
   });
   F.person(...w(660, 905), FL, 0, 'b', {
-    say: ['@meal Aaj paneer hai kya? Line dekh ke lag raha hai. || Is it paneer today? From the queue it looks like it.'],
+    say: ['@meal Aaj paneer hai kya? Line lambi hai. || Is it paneer today? The queue is long.'],
   });
   F.person(...w(470, 870), FL, 270, 'g', { say: ['@meal Bhaiya, thoda aur chawal. || A little more rice, please.'] });
   F.person(...w(950, 900), FL, 180, 'g', { say: ['Yeh raasta seedha Hostel 21 jaata hai. || This path goes straight to Hostel 21.'] });
@@ -1905,7 +1903,7 @@ const h21 = part('h21n', 'Hostel 21', 252, 1200, 780, 41.6, 62, (F, P, Q) => {
     say: ['Seat rakh lena, main paani leke {aata|aati} hoon. || Keep my seat, I will bring some water.'],
   });
   F.person(...P(1250, 770), fl, 270, 'g', {
-    say: ['Naya hostel hai. Lift abhi tak sharma rahi hai. || It is a new hostel. The lift is still shy.'],
+    say: ['Naya hostel hai. Lift abhi set ho rahi hai. || It is a new hostel. They are still setting up the lift.'],
   });
 });
 
@@ -2227,7 +2225,7 @@ const h6a = long('h6a', 'Hostel 6', 258, [-626.2, -256.5], [-591.2, -347.1], 3.3
     F.unsure('On which wall of Hostel 6 the Viking badge really is', -h - 1.2, 2, 1.7);
     F.unsure('If all three wings have green mesh on the ground floor: seen on one court', -h / 2 + 6, -half - 1.4, 1.7);
     F.person(-h / 2 - 3, -half + 0.9, 0.35, 270, 'b', {
-      say: ['Chalo ek photo. Phir pata nahi kab milega yeh corridor. || Come, one photo. Who knows when we will see this corridor again.'],
+      say: ['Ek photo le lete hain sab saath mein. || Let us take one photo, all of us.'],
     });
   },
 });
@@ -2452,7 +2450,7 @@ const h9a = long('h9a', 'Hostel 9', 264, [-533.65, -232.8], [-503, -323.6], 3.32
       bikes(F, -h + 6, -half - 1.6, -h + 30, -half - 1.6, 0.02, 26);
       F.unsure('Rooms of Hostel 9: some seen in videos, not where they are, doors shut', -h + 20, -half - 2.4, 1.7);
       F.person(-h / 2, -half + 0.9, 0.35, 270, 'b', {
-        say: ['Pluto planet nahi raha, hostel toh hai. || Pluto is no longer a planet, but it is still a hostel.'],
+        say: ['Isko Pluto bhi bolte hain. || They also call it Pluto.'],
       });
     },
   });
@@ -2646,11 +2644,11 @@ const mess9 = {
     F.person(-3.06, 2.0, G, 90, 'b', {
       seat: 0.45,
       hub: [-2.4, 1.8],
-      say: ['@meal Aaj ki sabzi pehchaan lo toh inaam. || There is a prize if you can tell what the vegetable is today.'],
+      say: ['@meal Aaj kaunsi sabzi hai? || Which vegetable is it today?'],
     });
     F.person(-1.74, 1.2, G, 270, 'b', { seat: 0.45 });
     F.person(9.75, 1.5, G, 270, 'b', {
-      say: ['Foosball ka GC hota toh hum champion hote. || If foosball had a GC, we would be the champions.'],
+      say: ['Foosball table pe baari lagti hai. || You have to wait your turn at the foosball table.'],
     });
   },
 };

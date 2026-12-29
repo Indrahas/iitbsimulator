@@ -24,6 +24,7 @@ export function makeMissions({
   talk,
   setMode,
   setHour,
+  goLive,
   hud,
   changed,
   dist,
@@ -273,11 +274,11 @@ export function makeMissions({
     return !!b;
   };
   const GOSSIP = [
-    ['Yeh bhi credit le rahi hai kya?', 'Is she taking this course for credit too?'],
-    ['Meri attendance se zyada iski hogi.', 'She must have better attendance than I do.'],
-    ['Side do yaar, class ke liye late ho rahi hai!', 'Make way, she is late for class!'],
-    ['Notes mil jaayenge kya isse?', 'Do you think she would share her notes?'],
-    ['LHC mein pehle bhi aa chuki hai. Senior hai.', 'She has been in the lecture hall before. She is a senior.'],
+    ['Yeh class mein kaise aa gayi?', 'How did she get into the class?'],
+    ['Side ho jao, nikalne do usko.', 'Move aside, let her through.'],
+    ['Arre, gaay leke kahan jaa rahe ho?', 'Hey, where are you taking the cow?'],
+    ['Dheere, darr jayegi woh.', 'Slowly, she will get scared.'],
+    ['Pichhle hafte bhi LHC ke bahar thi.', 'She was outside LHC last week too.'],
   ];
   let q = null,
     chat = 0,
@@ -331,6 +332,7 @@ export function makeMissions({
     },
     end(msg) {
       if (!q) return;
+      if (q.k === 'dash') goLive(); // a little later: it was 8:30 only for the dash
       q = null;
       hud.hidden = true;
       hud.classList.remove('late');
@@ -351,19 +353,15 @@ export function makeMissions({
         const m = max(1, round(((q.t / q.T) * 600) / 6) / 10);
         signed.push(['You', 'pen']);
         write();
-        M.end(
-          `<strong>Present! ${m} campus minute${m === 1 ? '' : 's'} to spare</strong>Attendance marked in LA 002. You may now fall asleep in the back row.`,
-        );
+        M.end(`<strong>Present! ${m} campus minute${m === 1 ? '' : 's'} to spare</strong>Attendance marked in LA 002.`);
         voice('Aa gaye? Baith jaiye. Aage ki row khaali hai.', 'You made it? Sit down. The front row is free.', 'p', 22);
       } else {
         signed.push(['Gau Mata', 'hoof']);
         write();
-        M.end(
-          '<strong>Gau Mata: present</strong>Signed with her own hoof, so it is not even a proxy. She now has better attendance than the back row.',
-        );
+        M.end('<strong>Gau Mata: present</strong>She is on the sheet in LA 002.');
         voice(
-          'Roll number? ... Theek hai, present. Lekin assignment khud karna.',
-          'Roll number? ... Fine, present. But do the assignment yourself.',
+          'Yeh gaay andar kaise aayi? ... Theek hai, bahar le jaiye araam se.',
+          'How did this cow get in? ... All right, take her out gently.',
           'p',
           22,
         );

@@ -11,6 +11,14 @@ const JUDGE = {
   missions: (r) => r.ok,
   buttons: (r) => r.ok,
   talk: (r) => (r = JSON.parse(r)) && r.prof?.length && r.folk?.length && r.walk?.length && !!r.after,
+  tales: (r) =>
+    (r = JSON.parse(r)) &&
+    !r.bad.length &&
+    r.paths.length === 3 &&
+    r.live &&
+    !r.liveAfterSlider &&
+    r.liveAgain &&
+    (r.clockOff < 0.1 || r.clockOff > 23.9),
   vehicles: (r) => (r = JSON.parse(r)) && r.tried > 150 && r.in === r.tried && r.out === r.tried,
   pool: (r) => (r = JSON.parse(r)) && r.wet && r.stillWet && r.swam > 5,
   'walk-som-well': (r) => !r.includes('STUCK'),

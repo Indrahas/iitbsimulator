@@ -1020,17 +1020,15 @@ const h1w = H1.part(0, -O1, {
     F.unsure('What the west courts look like on the ground: not seen', -28, -48 + O1, 1.6);
     F.person(17, bv + 3.4, 0, 160, 'b', {
       hub: [17.6, bv + 4.4],
-      say: ['Bhai, Wing 4 tak chalne mein hi warm-up ho jata hai. || Just walking to Wing 4 is a warm-up.'],
+      say: ['Wing 4 tak kaafi chalna padta hai. || It is quite a walk to Wing 4.'],
     });
     F.person(18.4, bv + 3.2, 0, 220, 'b', {
       hub: [17.6, bv + 4.4],
-      say: [
-        'Football ke baad mess, mess ke baad neend. Bas yahi scene hai. || Football, then the mess, then sleep. That is the whole plan.',
-      ],
+      say: ['Football khel ke aa {raha|rahi} hoon. Ab mess, phir sona hai. || I am back from football. Now the mess, then sleep.'],
     });
     F.person(1.6, -36 + O1, FL, 0, 'b', {
       say: [
-        'Verandah mein hawa mast aati hai, par kapde bhi uda le jaati hai. || The breeze in the verandah is great, but it takes the clothes along too.',
+        'Verandah mein hawa achhi aati hai. Kapde clip laga ke sukhana. || There is a good breeze in the verandah. Use clips when you dry clothes.',
       ],
     });
   },
@@ -1445,15 +1443,15 @@ const h1f = H1.part(-16, 5, {
     });
     F.person(-5.4, 8.2, y, 'W', 'b', {
       hub: [-7.2, 8.2],
-      say: ['Bas ek game, phir pakka padhai. Kal bhi yahi bola tha. || One more game, then I really study. I said that yesterday too.'],
+      say: ['Ek game aur, phir padhna hai. || One more game, then I have to study.'],
     });
     F.person(-9, 8.2, y, 'E', 'b', {
       hub: [-7.2, 8.2],
-      say: ['Isko chhod, yeh sirf goalie ghumata rehta hai. || Forget him, he only spins the goalkeeper.'],
+      say: ['Ruk, yeh point khatam hone de. || Wait, let us finish this point.'],
     });
     F.person(-29, 1.62, y, 'N', 'b', {
       seat: 0.45,
-      say: ['@meal Aaj khana sahi hai. Matlab pet bharega. || The food is all right today. I mean, it will fill you.'],
+      say: ['@meal Aaj khana theek hai. || The food is all right today.'],
     });
     F.person(-15.1, 2.9, y, 'W', 'cook', {
       say: ['@11-23 Bolo, kya du? Roti garam hai. || Tell me, what will you have? The roti is hot.'],
@@ -1504,9 +1502,7 @@ const h1c = (() => {
       F.unsure('Inside of the canteen block: not seen, only the counters outside', 2, 4, 1.6);
       const q = L([139, -324.6]);
       F.person(q[0], q[1], 0.03, 'N', 'b', {
-        say: [
-          'Raat ko maggi yahin milti hai, aur assignment ka solution bhi. || At night you get Maggi here, and the solution to the assignment too.',
-        ],
+        say: ['Raat ko maggi yahin milti hai. || You get Maggi here at night.'],
       });
     },
   });
@@ -1617,14 +1613,14 @@ const h2w = H2.part(0, -O2, {
     F.unsure('Lounge, gym and reading room of Hostel 2: no picture found', 4, -6 + O2, 1.6);
     F.person(18, -20 + O2, 0, 40, 'b', {
       hub: [18.8, -19 + O2],
-      say: ['Is lawn pe cricket mana hai, isliye sab yahin khelte hain. || Cricket is not allowed on this lawn, so everybody plays here.'],
+      say: ['Is lawn pe cricket mana hai, phir bhi sab khelte hain. || Cricket is not allowed on this lawn, but everybody plays.'],
     });
     F.person(19.6, -20 + O2, 0, 320, 'b', {
       hub: [18.8, -19 + O2],
-      say: ['Bhai ball teesre floor pe gayi. Ab tu ja. || The ball went up to the third floor. Now you go.'],
+      say: ['Ball teesre floor pe chali gayi. Koi le aao. || The ball went up to the third floor. Somebody get it.'],
     });
     F.person(-0.9, -31 + O2, FL, 180, 'b', {
-      say: ['Red carpet daily milta hai, bas award koi nahi deta. || We get a red carpet every day, only nobody gives us an award.'],
+      say: ['Red carpet kisi event ke liye laga tha, phir hataya nahi. || The red carpet was put down for some event and then stayed.'],
     });
     F.arrive('Hostel 2 courtyard', 24, -20 + O2, G(F, 24, -20 + O2), 'N');
   },
@@ -2091,9 +2087,7 @@ const h3w = H3.part(0, -O3, {
       say: ['Goalie wahi banega jo sabse last aaya. || Whoever came last is the goalkeeper.'],
     });
     F.person(S + 2.4, -15 + O3, FL, 0, 'b', {
-      say: [
-        'Baarish mein bhi sookhe pahunchte hain, yeh chhat isi liye hai. || We arrive dry even in the rain, that is what this roof is for.',
-      ],
+      say: ['Baarish mein yahan se jao, chhat hai. || Go this way in the rain, it is covered.'],
     });
     F.arrive('Hostel 3 football field', 26, -38 + O3, G(F, 26, -38 + O3), 'N');
   },
@@ -2413,9 +2407,7 @@ const h3f = H3.part(-22, 8, {
     F.person(-23.6, -7.7, y, 'N', 'b', {
       seat: 0.45,
       hub: [-23, -9],
-      say: [
-        '@23-24 Yahan baithne ka plan paanch minute ka hota hai. Ab gyarah baj gaye. || The plan is always to sit here for five minutes. Now it is past eleven.',
-      ],
+      say: ['@23-24 Paanch minute ke liye baithe the, gyarah baj gaye. || We sat down for five minutes and now it is eleven.'],
     });
     F.person(-22.2, -10, y, 'S', 'b', {
       hub: [-23, -9],
@@ -2423,7 +2415,7 @@ const h3f = H3.part(-22, 8, {
     });
     F.person(-37, 12.75, y, 'N', 'b', {
       seat: 0.45,
-      say: ['Mess ki line chhoti ho toh samajh jao menu mein kya hai. || When the mess queue is short you know what is on the menu.'],
+      say: ['Mess ki line aaj chhoti hai. || The mess queue is short today.'],
     });
     F.arrive('Hostel 3', -3.3, 12, G(F, -3.3, 12), 'N');
     F.arrive('Hostel 3 mess', -21, 5, y, 'W');
@@ -3071,11 +3063,11 @@ const h4i = H4.part(-6, 2, {
     });
     F.person(3.4, -8.6, y, 60, 'b', {
       hub: [4.2, -8.2],
-      say: ['Lift hai yahan bhai. Baaki hostel waale jalte hain. || We have a lift here. The other hostels are jealous.'],
+      say: ['Lift hai yahan, achha hai. || There is a lift here, which is nice.'],
     });
     F.person(5, -7.8, y, 240, 'b', {
       hub: [4.2, -8.2],
-      say: ['Nau manzil upar, view ekdum sahi hai. || Nine floors up, and the view is just right.'],
+      say: ['Nau manzil hai. Upar se view achha hai. || It has nine floors. The view from the top is good.'],
     });
     F.person(-7.2, -24.6, y, 'N', 'b', {
       hub: [-6.6, -25.2],

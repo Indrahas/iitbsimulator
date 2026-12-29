@@ -887,16 +887,7 @@ function signs(F, ln, i0, i1) {
 }
 // people who walk here
 const FOLK = [
-  [
-    LONG,
-    24,
-    0.9,
-    'W',
-    'b',
-    [
-      '@14-14.5 Bhai, lab do baje thi. Abhi do baj gaye. Chalte chalte baat karo. || The lab was at two. It is past two now. Talk while we walk.',
-    ],
-  ],
+  [LONG, 24, 0.9, 'W', 'b', ['@14-14.5 Do baje lab thi, late ho {gaya|gayi}. || I had a lab at two, I am late.']],
   [LONG, 69, -1.1, 'E', 'guard'],
   [
     LONG,
@@ -904,7 +895,9 @@ const FOLK = [
     0.5,
     120,
     'g',
-    ['Naam infinite hai, par meri attendance toh finite hi rahi. || The name is infinite, but my attendance stayed finite.'],
+    [
+      'Infinite Corridor bolte hain. Poora chalne mein kaafi time lagta hai. || They call it the Infinite Corridor. It takes a while to walk all of it.',
+    ],
   ],
   [
     LONG,
@@ -920,9 +913,7 @@ const FOLK = [
     0.8,
     'E',
     'b',
-    [
-      'Thesis ke teen chapter isi corridor mein soche. Likha ek bhi nahi. || I thought up three chapters of my thesis in this corridor. I have not written one.',
-    ],
+    ['Thesis likhni hai, par pehle thoda chal {leta|leti} hoon. || I have a thesis to write, but I walk a bit first.'],
   ],
   [
     MAIN,
@@ -2247,7 +2238,7 @@ RP.push({
     for (const a of [45, 135, 225, 315]) F.glow(3.6 * cos(a / DEG), 3.6 * sin(a / DEG), 2.7, 7, 0.5);
     F.person(-3.2, -4.9, 0, 'S', 'q', {});
     F.person(2.6, -4.6, 0, 40, 'b', {
-      say: ['Yahan baith kar assignment banate hain. Matlab baith jaate hain. || We sit here and do assignments. I mean, we sit here.'],
+      say: ['Yahan group assignment karte hain. || We do group assignments here.'],
     });
     F.unsure('The octagon: its look is from videos, its exact place along the corridor is good to about 8 m', 0, -3.2, 1.8);
   },
@@ -2466,15 +2457,9 @@ RP.push({
       17.2,
       70,
       'b',
-      'Yahan hawa achhi aati hai. Lab mein toh sirf solder ki smell. || There is a good breeze here. In the lab there is only the smell of solder.',
+      'Yahan hawa achhi hai. Lab mein solder ki smell aa rahi thi. || The air is good here. The lab smelt of solder.',
     );
-    say(
-      -6.8,
-      18.1,
-      250,
-      'g',
-      'Main do minute ke liye {aaya tha|aayi thi}. Ek ghanta ho gaya. || I came for two minutes. That was an hour ago.',
-    );
+    say(-6.8, 18.1, 250, 'g', 'Do minute break ke liye {aaya|aayi} hoon. || I came out for a two-minute break.');
     F.person(L + 8, -0.6, ground(...F.uv(L + 8, -0.6)) + 0.5 - EEY, 'W', 'p');
     F.entrance(L, 0, 'E', 3);
     const [u, v] = F.local(419, 142);
@@ -2925,9 +2910,7 @@ RP.push({
     F.tube(L + 0.7, D + 0.6, 2.76, 'S', { r: 7 });
     F.unsure('Inside of the Seminar Hall: no picture was found. The blue door was seen, its exact place not', L + 1.1, D, 2);
     F.person(L + 0.75, 0.6, y, 'E', 'b', {
-      say: [
-        'Talk ke baad samosa milta hai, aisa suna hai. Main toh talk ke liye {aaya|aayi} hoon. || I hear there are samosas after the talk. I came for the talk, of course.',
-      ],
+      say: ['Talk abhi shuru hogi. Baad mein chai aur samosa hai. || The talk starts soon. There is tea and samosa after it.'],
     });
   },
 });
@@ -3123,14 +3106,10 @@ RP.push({
     F.unsure('Doors and rooms along this passage: only the view through the west door was seen', -8, -0.1, 1.7);
     F.unsure('The stair is seen through the screen; how its flights turn is a best guess. Upper floors not seen', E + 1.6, 2.5, fh + 1.7);
     F.person(E + 0.7, 2.5, 2 * fh + 0.1, 'E', 'g', {
-      say: [
-        'Jaali se poora corridor dikhta hai, aur neeche se koi mujhe nahi dekh sakta. || Through the screen I see the whole corridor, and from below nobody can see me.',
-      ],
+      say: ['Yahan se poora corridor dikhta hai. || You can see the whole corridor from here.'],
     });
     F.person(-L + 7, -0.6, fl, 'W', 'p', {
-      say: [
-        'Dekhiye, corridor seedha hai. Phase diagram utna seedha nahi hota. || Look, the corridor is straight. A phase diagram is not that straight.',
-      ],
+      say: ['Aage jaiye, lab corridor ke end mein hai. || Go on ahead, the lab is at the end of the corridor.'],
     });
     F.entrance(L, -0.1, 'E', 3);
     F.arrive('Metallurgical Engineering & Materials Science', L + 9, -0.1, MEW.hAt(MEW.T - 9) - MEY, 'W');
@@ -3691,15 +3670,11 @@ RP.push({
     F.unsure('Painted floor, green wall, bowls, mast: seen in the film; on which side each stands is a guess', 21, 5.8, Y + 1.6);
     F.person(9.6, 9.9, Y, 'N', 'cook');
     F.person(9.2, 7.6, Y, 'S', 'g', {
-      say: [
-        'Chai ke saath view free hai. Isliye main roof tak {aaya|aayi}. || The view is free with the tea. That is why I came up to the roof.',
-      ],
+      say: ['Chai leke upar aa {gaya|gayi}, view achha hai. || I brought my tea up here, the view is good.'],
     });
     F.person(2.4, -6.92, Y, 'N', 'b', {
       seat: 0.45,
-      say: [
-        'Group project ki meeting hai. Matlab sab coffee pi rahe hain. || It is a group project meeting. I mean, everybody is drinking coffee.',
-      ],
+      say: ['Group project ki meeting hai, do log aane baaki hain. || We have a group project meeting, two people are still to come.'],
     });
     F.person(1.6, -8.28, Y, 'S', 'q', { seat: 0.45 });
     F.person(U0 + 4.6, 2.6, fl, 'W', 'p');
@@ -3837,9 +3812,7 @@ RP.push({
     steps(F, -11.6, -W, 'S', 2.2, fl);
     F.unsure('North door: seen on the map only', -11.6, -W - 1, 2);
     F.person(U0 + 4.6, 2.9, fl, 'W', 'b', {
-      say: [
-        '@8-18 Workshop ka job phir se chhota kat gaya. Naya piece lene ja {raha|rahi} hoon. || I cut my workshop piece too short again. I am going to get a new one.',
-      ],
+      say: ['@8-18 Workshop ka job chhota kat gaya. Naya piece lena padega. || I cut my workshop piece too short. I need a new one.'],
     });
     F.person(-9, 0.6, fl, 'E', 'g');
     F.entrance(L, vc, 'E', 3);

@@ -924,21 +924,15 @@ const som = {
     });
     F.person(270.2, 178.8, G, 60, 'g', {
       hub: [270.7, 179],
-      say: [
-        'Seedha jao toh atrium, peeche Well hai. Hawa yahan free hai. || Straight on is the atrium, and the Well is behind it. The breeze is free here.',
-      ],
+      say: ['Seedha jao toh atrium hai, peeche Well. || Straight on is the atrium, and the Well is behind it.'],
     });
     F.person(271.2, 179.3, G, 240, 'b', {
       hub: [270.7, 179],
-      say: [
-        '@place Placement season hai. Tie ek hi hai, woh bhi udhaar ki. || It is placement season. I have one tie, and that is borrowed.',
-      ],
+      say: ['@place Placement chal rahe hain. Tie dost se li hai. || Placements are on. I borrowed the tie from a friend.'],
     });
     F.person(284.4, 158.6, G, 20, 'b', {
       hub: [284.7, 159.2],
-      say: [
-        'Avenues ka flash mob yahin hota hai. Main sirf taali {bajata|bajati} hoon. || The Avenues flash mob happens here. I only clap.',
-      ],
+      say: ['Avenues ka flash mob yahin hota hai. || The Avenues flash mob happens here.'],
     });
     F.person(285.2, 159.9, G, 210, 'g', { hub: [284.7, 159.2] });
     F.entrance(266.3, 177.6, 'W', 7);
@@ -1506,18 +1500,16 @@ const well = {
       F.person(x, B - (i - 1) * run + 0.08, G + (i - 2) * rise, o.dir || 'S', who, { seat: rise * 2, ...o });
     sit(285.2, 6, 'g', {
       hub: [285.6, 152.9],
-      say: ['Sab isko Well bolte hain. Paani aaj tak nahi dikha. || Everybody calls it the Well. Nobody has seen water in it yet.'],
+      say: [
+        'Isko Well bolte hain. Paani nahi hai, bas shape ki wajah se. || They call it the Well. There is no water, it is only the shape.',
+      ],
     });
     sit(286, 6, 'b', { hub: [285.6, 152.9] });
     sit(292.2, 9, 'b', {
-      say: [
-        'Main yahan padhne {aata|aati} hoon. Abhi tak sirf pedh padhe hain. || I come here to study. So far I have only studied the trees.',
-      ],
+      say: ['Room mein padha nahi jaata, isliye yahan aat{a|i} hoon. || I cannot study in my room, so I come here.'],
     });
     sit(290.6, 4, 'g', {
-      say: [
-        'Batch photo inhi steps pe hoti hai. Sab aa jaate hain, bas aankhein band. || The batch photo is taken on these steps. Everybody gets in, only with closed eyes.',
-      ],
+      say: ['Batch photo inhi steps pe hoti hai. || The batch photo is taken on these steps.'],
     });
     F.person(278.6, 140.5, LINK, 200, 'b', {
       hub: [278.9, 139.9],
@@ -2238,20 +2230,18 @@ const cafe = {
     // ---------------- people
     F.person(305.2 - 0.72, 130.4, LINK, 'E', 'g', {
       seat: 0.45,
-      say: [
-        'Upar baitho, hawa hai. Neeche baitho, AC hai. Life mein yahi choice hai. || Upstairs you get the breeze, downstairs the AC. That is the choice you have in life.',
-      ],
+      say: ['Upar hawa hai, neeche AC. Kahan baithein? || There is a breeze upstairs and AC downstairs. Where shall we sit?'],
     });
     F.person(305.2 + 0.72, 130.4, LINK, 'W', 'b', {
       seat: 0.45,
-      say: ['@17-21 Das minute ke liye aaye the. Shaam ho gayi. || We came for ten minutes. Now it is evening.'],
+      say: ['@17-21 Das minute ke liye aaye the, shaam ho gayi. || We came for ten minutes and now it is evening.'],
     });
     F.person(311.5, 134.72, LINK, 'N', 'p', {
       seat: 0.45,
-      say: ['Haan, boliye. Doubt hai ya coffee? || Yes, tell me. Is it a question, or coffee?'],
+      say: ['Haan, boliye. Coffee le lein pehle? || Yes, tell me. Shall we get coffee first?'],
     });
     F.person(307.1, 132.4, C, 'W', 'b', {
-      say: ['Bhaiya, ek cold coffee. Aur ek aur cold coffee. || One cold coffee, please. And one more cold coffee.'],
+      say: ['Bhaiya, do cold coffee. || Two cold coffees, please.'],
     });
     F.person(304.9, 132, C, 'E', 'cook', {
       say: ['Bolo, kya du? Do minute mein {deta|deti} hoon. || Tell me, what will you have? You get it in two minutes.'],
@@ -2382,10 +2372,10 @@ const shack = {
     F.unsure('The Shack from outside: no picture found. Place and seats are from the map, rest plain', 262.5, 133.4, 59.2);
     F.person(258.9, 133, C - 0.02, 'E', 'b', {
       seat: 0.45,
-      say: ['Naam badal gaya, chai ki aadat nahi badli. || The name has changed, the tea habit has not.'],
+      say: ['Naam badal gaya hai, par sab purana naam hi bolte hain. || The name has changed, but everybody still uses the old one.'],
     });
     F.person(260.3, 133, C - 0.02, 'W', 'g', { seat: 0.45 });
-    F.person(260.2, 126.2, C, 'S', 'cook', { say: ['Adrak chai? Do minute. Accha, paanch. || Ginger tea? Two minutes. Well, five.'] });
+    F.person(260.2, 126.2, C, 'S', 'cook', { say: ['Adrak chai? Do minute. || Ginger tea? Two minutes.'] });
     F.arrive('Chaayos @ Shack', 268.4, 137.2, 57.3, 236);
   },
 };

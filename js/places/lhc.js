@@ -1179,7 +1179,7 @@ const lhc1 = (F) => {
   });
   F.person(-89.8, -1.7, GL, 220, 'b', {
     hub: [-90.3, -2.3],
-    say: ['@8-18 Hostel se bhaag ke {aaya|aayi}, aur class cancel. || I ran all the way from the hostel, and the class is cancelled.'],
+    say: ['@8-18 Class cancel ho gayi. Mail abhi dekha. || The class is cancelled. I only just saw the mail.'],
   });
   F.person(-94.9, 8.7, F1 + 0.3, 0, 'p', {
     say: [
@@ -1403,20 +1403,16 @@ const atrium = (F) => {
   F.person(-53.4, -20.5, G1, 180, 'g', {
     seat: 0.45,
     hub: [-53.4, -21.3],
-    say: ['Main toh bas coffee ke liye {aaya tha|aayi thi}. Teen ghante pehle. || I only came for a coffee. Three hours ago.'],
+    say: ['Coffee ke liye {aaya tha|aayi thi}, phir yahin baith {gaya|gayi}. || I came for a coffee and then stayed.'],
   });
   F.person(-54.2, -21.3, G1, 90, 'b', {
     seat: 0.45,
     hub: [-53.4, -21.3],
-    say: [
-      '@8.5-12 8:30 ki class, 9 baje breakfast. Isko optimisation kehte hain. || An 8:30 class and breakfast at nine. That is called optimisation.',
-    ],
+    say: ['@8.5-12 8:30 ki class thi, ab breakfast kar {raha|rahi} hoon. || I had an 8:30, now I am having breakfast.'],
   });
   F.person(-62.4, -15.3, G1, 180, 'b', {
     seat: 0.45,
-    say: [
-      'Lunch Desi Tadka, shaam ko Chaat Stop. Iska bhi timetable hai. || Lunch at Desi Tadka, Chaat Stop in the evening. I have a timetable for this too.',
-    ],
+    say: ['Lunch Desi Tadka mein, shaam ko Chaat Stop. || Lunch at Desi Tadka, Chaat Stop in the evening.'],
   });
   // low timber planters with seats round them
   for (const v of [-27, -21]) {
@@ -1456,7 +1452,7 @@ const atrium = (F) => {
   }
   F.person(-70.1, 8.95, 0.05, 'N', 'b', {
     seat: 0.45,
-    say: ['Is ped ne TA se zyada tutorial sune hain. || This tree has heard more tutorials than the TA.'],
+    say: ['Class ke beech mein yahin baithte hain, chhaon hai. || We sit here between classes, there is shade.'],
   });
   // the lower strip beside it
   F.mass(
@@ -1666,7 +1662,7 @@ const lhHall = (m) => (F) => {
   if (m < 0) {
     F.on(...M(-28.8, 10.18), 0, dn);
     F.person(1.8, 1.25, F1 + 0.35, 0, 'q', {
-      say: ['@8-18 Aaj derive karenge. Yaad quiz mein karna. || Today we derive it. You can remember it in the quiz.'],
+      say: ['@8-18 Aaj iska derivation karenge. || Today we will derive this.'],
     });
     F.off();
   }
@@ -2236,7 +2232,7 @@ const lhc2 = (F) => {
   // --- people
   F.person(-34.9, -3.4, F1, 300, 'g', {
     hub: [-35.5, -3.0],
-    say: ['LH 101 yeh raha. Saamne se ghusoge toh sab dekhenge. || Here is LH 101. If you go in at the front, everybody will look.'],
+    say: ['LH 101 yahi hai. Late ho toh peeche se jao. || This is LH 101. If you are late, go in at the back.'],
   });
   F.person(-36.2, -2.7, F1, 120, 'b', {
     hub: [-35.5, -3.0],
@@ -2449,12 +2445,12 @@ const shiru = (F) => {
   F.person(-4.3, -4.2, F1, 270, 'g', {
     seat: 0.45,
     hub: [-3.5, -4.2],
-    say: ['Start-up hai apna. Abhi tak naam hai aur yeh table hai. || We have a start-up. So far there is a name and this table.'],
+    say: ['Hamara startup hai. Abhi teen log hain. || It is our start-up. We are three people so far.'],
   });
   F.person(-0.4 - 2.3, -4.2, F1, 270, 'b', {
     seat: 0.45,
     hub: [-3.5, -4.2],
-    say: ['Paanch minute baitho, aadha batch neeche se nikal jaata hai. || Sit here for five minutes and half the batch goes past below.'],
+    say: ['Yahan baitho toh saare dost nikalte dikh jaate hain. || If you sit here you see all your friends go past.'],
   });
   F.arrive(CAFE, -7.3, -1.4, F1, 'E');
 };

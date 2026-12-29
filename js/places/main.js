@@ -1261,22 +1261,16 @@ function inside(F) {
   });
   F.person(-5.7, 29.3, 0.2 + RISE, 20, 'b', {
     hub: [-6, 28.7],
-    say: [
-      'Teen signature, do office, ek form. Bas graduate hone hi {wala|wali} hoon. || Three signatures, two offices, one form. I am just about to graduate.',
-    ],
+    say: ['Ek form pe teen signature chahiye. Do ho gaye. || I need three signatures on one form. I have two.'],
   });
   F.person(12.9, 30.2, MID, 'E', 'p', { say: ['Haan, boliye. Office dhoondh rahe hain? || Yes, tell me. Are you looking for an office?'] });
   F.person(12.8, 65.6, MID, 140, 'b', {
     hub: [13.2, 66.1],
-    say: [
-      'May mein bhi yeh corridor thanda rehta hai. AC se better hai yaar. || This corridor stays cool even in May. It is better than an AC.',
-    ],
+    say: ['May mein bhi yeh corridor thanda rehta hai. || This corridor stays cool even in May.'],
   });
   F.person(13.5, 66.8, MID, 320, 'g', {
     hub: [13.2, 66.1],
-    say: [
-      'Jaldi aa jaun toh khambe {ginta|ginti} hoon. Aaj phir gin liye. || When I am early I count the pillars. I have counted them again today.',
-    ],
+    say: ['Office das baje khulega, tab tak yahin {baitha|baithi} hoon. || The office opens at ten, I am sitting here till then.'],
   });
   F.person(ROOM + 0.42, 90, L1, 'E', 'g', {
     seat: 0.45,
@@ -1569,15 +1563,11 @@ function corridor(F) {
   F.entrance(23.28, 3.2, 'N', 1.4);
   F.person(16.4, 1.6, Y, 200, 'g', {
     hub: [16.1, 1],
-    say: [
-      'Do ghante rehearsal, chaar minute stage pe. Phir bhi macha denge. || Two hours of rehearsal, four minutes on stage. We will bring the house down anyway.',
-    ],
+    say: ['Do ghante se rehearsal chal rahi hai. Kal show hai. || We have been rehearsing for two hours. The show is tomorrow.'],
   });
   F.person(15.6, 0.4, Y, 30, 'b', {
     hub: [16.1, 1],
-    say: [
-      'Yeh deewar pe kya bana hai? Chaar saal se soch {raha|rahi} hoon. || What is that on the wall? I have been wondering for four years.',
-    ],
+    say: ['Deewar pe jo bana hai, woh kabhi dhyan se dekha hai? || Have you ever looked closely at what is on the wall?'],
   });
 }
 
@@ -1960,13 +1950,11 @@ function hall(F) {
     for (const u of [-4.5, -2.2, 0, 2.2, 4.5]) F.box(u, -7.4, STG + 4.7, 0.22, 0.05, 0.22, '#fff6df', { k: 'lamp' });
   });
   F.person(-4.4, -6.55, STG, 'S', 'p', {
-    say: [
-      'Peeche awaaz aa rahi hai? Nahi? Aage aa jaiye, aage hamesha jagah hoti hai. || Can you hear me at the back? No? Come to the front, there is always room.',
-    ],
+    say: ['Peeche awaaz aa rahi hai? Aage jagah hai, aa jaiye. || Can you hear me at the back? There is room in front, please come.'],
   });
   F.person(...[1.6, F0 + 2 * RP + 0.5], S + 3 * LIFT, 'N', 'b', {
     seat: 0.42,
-    say: ['AC ke liye {aaya tha|aayi thi}. Talk bhi theek hi nikli. || I came for the AC. The talk turned out all right too.'],
+    say: ['AC ke liye {aaya tha|aayi thi}, talk bhi achhi nikli. || I came for the AC, but the talk was good too.'],
   });
 }
 // the auditorium's west side: white wall with tall narrow windows, blue band, ramp along the wall, ten pale steps up to the foyer [film of October 2026, 431 to 438 s]
@@ -2230,11 +2218,11 @@ function foyer(F) {
 
   F.person(1.2, 16.4, FOY, 250, 'q', {
     hub: [0.6, 16.6],
-    say: ['Pehle chai, phir questions. Seminar ka yahi niyam hai. || Tea first, then questions. That is the rule of every seminar.'],
+    say: ['Chai le lijiye, questions uske baad. || Please have tea, questions after that.'],
   });
   F.person(0, 16.9, FOY, 70, 'b', {
     hub: [0.6, 16.6],
-    say: ['Ek doubt tha. Samosa khate hi clear ho gaya. || I had a question. One samosa, and it was clear.'],
+    say: ['Mera ek sawaal tha, unse chai pe poochh {lunga|lungi}. || I had a question, I will ask over tea.'],
   });
   F.person(-8, 18.6, FOY, 'S', 'g', {
     say: [

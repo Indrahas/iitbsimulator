@@ -387,18 +387,18 @@ const say = {
   guard: [
     'ID dikhaiye. Visitor hain toh counter pe entry kijiye. || Valid ID, please. Visitors make an entry at the counter.',
     'Scooter wale bhaiya, helmet! || You on the scooter, helmet!',
-    '@7-22 Tum-tum paanch minute mein aayegi. Hamesha paanch minute. || Tum-tum comes in five minutes. It is always five minutes.',
-    'Raat gyarah ke baad sab card dikhate hain. Sab matlab sab. || After eleven at night everybody shows a card. Everybody.',
+    '@7-22 Tum-tum paanch das minute mein aayegi. || The tum-tum comes in five or ten minutes.',
+    'Raat gyarah ke baad sabko card dikhana hota hai. || After eleven at night everybody has to show a card.',
   ],
   rick: [
-    'Bol raha hai Hiranandani meter se. Meter se! Powai mein! Gale lagane ka mann kiya. || He says Hiranandani by meter only. By meter! In Powai! I nearly hugged him.',
-    'Kanjurmarg station, teen log, ek rickshaw. Physics allow karti hai. || Kanjurmarg station, three of us, one rickshaw. Physics allows it.',
-    'Baarish mein metro tak paidal koi nahi jaata. Jaldi aa jana. || In the rains nobody wants to walk to the metro. Get here early.',
+    'Hiranandani jaana hai, meter se chal raha hai. || I am going to Hiranandani, he is going by meter.',
+    'Kanjurmarg station jaana hai, teen log hain. || We are going to Kanjurmarg station, three of us.',
+    'Baarish mein auto jaldi nahi milta. || You do not find an auto quickly when it rains.',
   ],
   stu: [
     '@8.2-9 Nau baje quiz hai aur main abhi gate pe hoon. || I have a quiz at nine and I am still at the gate.',
-    'Maine bola gate pe milte hain. Woh boli, kaunsa gate? || Meet you at the gate, I said. Which gate, she said.',
-    'Rangeen pairon wale palm dikhe, matlab ghar aa gaye. || The palms with the painted feet, that is when you know you are back.',
+    'Dost ko gate pe bulaya tha. Pata nahi kaunse gate pe hai. || I told a friend to meet me at the gate. I do not know which one they are at.',
+    'Yeh palm dikhte hain toh lagta hai campus aa gaya. || When I see these palms I know I am back on campus.',
   ],
 };
 // ---- frames
@@ -758,7 +758,7 @@ export default {
         F.person(-5.6, -1.6, G(F, -5.6, -1.6), -30, 'guard', {
           say: [
             '@6-22 Market us taraf hai. Gaadiyon ka gate band hone se pehle aa jaiye. || Market is that side. Come back before the gate closes for cars.',
-            'Gate ek, naam do. YP Gate, Market Gate. Confuse mat hoiye. || Same gate, two names. YP Gate, Market Gate. No confusion.',
+            'YP Gate aur Market Gate ek hi hai. || YP Gate and Market Gate are the same gate.',
           ],
         });
         outer(F, [658.4, 535.4], [661.6, 528], 1);
@@ -821,8 +821,8 @@ export default {
           strip(F, [-5.4 + a, g + 1.5, 2.02], [-5.4 + b, g + (w > 0.1 ? 1.87 : 1.72), 2.02], w, [0, 0, 1], '#b8232f', 0);
         F.person(-3.9, 2.6, G(F, -3.9, 2.6), 20, 'b', {
           say: [
-            'Board pe VIKINGS likha hai, aur haan, hum chillate bhi hain. || VIKINGS on the board, and yes, we do shout it.',
-            'Yeh raasta tabhi lamba lagta hai jab mess ke liye late ho. || The drive looks long only when you are late for the mess.',
+            'Board pe VIKINGS likha hai, H6 ka naam hai. || It says VIKINGS on the board, that is the name of H6.',
+            'Yahan se mess tak paanch minute lagte hain. || It is five minutes to the mess from here.',
           ],
         });
       },
@@ -968,15 +968,11 @@ export default {
         cycles(F, 10.6, 5, 14, 8, 6);
         F.person(-8.6, 5.2, G(F, -8.6, 5.2), 20, 'g', {
           hub: [-8, 6],
-          say: [
-            'Gyanam paramam dhyeyam: gyaan sabse bada lakshya hai. Attendance doosra. || Gyanam paramam dhyeyam: knowledge is the highest goal. Attendance is second.',
-          ],
+          say: ['Gyanam paramam dhyeyam: gyaan sabse bada lakshya hai. || Gyanam paramam dhyeyam: knowledge is the highest goal.'],
         });
         F.person(-7.3, 6.9, G(F, -7.3, 6.9), 215, 'b', {
           hub: [-8, 6],
-          say: [
-            'Convocation ki har photo mein yeh arch hota hai. Har ek mein. || Every convocation photo on this campus has this arch in it. Every single one.',
-          ],
+          say: ['Convocation ke din sab yahin photo lete hain. || On convocation day everybody takes photos here.'],
         });
         F.arrive('Pencil', -3, 16, G(F, -3, 16), 'N');
       },
@@ -1071,7 +1067,7 @@ export default {
         F.person(0, 0.2, 0.24, 'S', 'guard', {
           say: [
             'Lake aur hostel seedha, Main Building right. || Straight for the lake and the hostels, right for the Main Building.',
-            'Mod pe parking nahi. Do minute ke liye bhi nahi. || No parking on the bend. Not even for two minutes.',
+            'Mod pe parking nahi hai. || No parking on the bend.',
           ],
         });
       },

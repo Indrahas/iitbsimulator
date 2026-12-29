@@ -935,15 +935,15 @@ function kresit(F) {
   F.unsure('KReSIT: the glass wall in the south-west was filmed; width and exact place are inferred', ...Q(3.6, 21.6), g + 1.6);
   F.person(9.4, -0.7, g, 'W', 'b', {
     say: [
-      'Aaj Thursday hai? Main Tuesday ko CS lab mein ek bug theek karne gaya tha. || Is it Thursday? I went into the CS lab on Tuesday to fix one bug.',
-      'Pichhle commit ke baad se suraj nahi dekha. Abhi bhi peela hai? || I have not seen the sun since the last commit. Is it still yellow?',
-      'Meri machine pe chalta hai. Machine teesri manzil pe hai, neeche nahi la sakta. || It works on my machine. My machine is on the third floor and I may not carry it down.',
+      'CS lab se aa {raha|rahi} hoon. Ek bug mein poora din gaya. || I am coming from the CS lab. One bug took the whole day.',
+      'Subah se andar {tha|thi}. Shaam ho gayi kya? || I have been inside since morning. Is it evening already?',
+      'Meri machine pe chal raha tha, server pe nahi. || It worked on my machine, not on the server.',
     ],
   });
   F.person(2.3, 0.4, g, 20, 'g', {
     say: [
-      'Sab globes pe milte hain. Matlab kya hai, kisi ko nahi pata. || Everybody meets at the globes. Nobody knows what they stand for.',
-      'Meri theory: bada wala project hai, chhota wala bacha hua time. || My theory: the big one is the project, the small one is the time left.',
+      'Globes ke paas mil, wahin sab aate hain. || Meet me at the globes, everybody comes there.',
+      'Teen baje project meeting hai. || We have a project meeting at three.',
     ],
   });
   F.entrance(21.2, EV, 'E', 3.2);
@@ -1956,22 +1956,20 @@ function vmcc(F) {
   F.person(8.5, -27.5, g, 'S', 'g', {
     seat: 0.45,
     say: [
-      '@8-11 Good morning! Badge, tote bag, aur ek pen jo lagbhag chalta hai. || Good morning! Badge, tote bag, and one pen that almost works.',
-      'List mein naam nahi hai, par chehra registered lagta hai. || Your name is not on the list, but your face looks registered.',
+      '@8-11 Good morning! Badge aur bag yahan se le lijiye. || Good morning! Please take your badge and bag from here.',
+      'List mein naam nahi hai. Ek minute, dekhti hoon. || Your name is not on the list. One minute, let me check.',
     ],
   });
   F.person(-7.2, -2.4, g, 60, 'b', {
     hub: [-6.6, -2],
     say: [
-      'Badge pe SPEAKER likha hai. Meri slides kuch aur bolti hain. || The badge says SPEAKER. My slides say otherwise.',
-      'Talk achhi thi. Samose usse bhi achhe the. || The talk was good. The samosas were better.',
+      'Meri talk lunch ke baad hai. Slides ek baar aur dekhni hain. || My talk is after lunch. I want to go over the slides once more.',
+      'Talk achhi thi. Samosa liya aapne? || That was a good talk. Did you get a samosa?',
     ],
   });
   F.person(-6, -1.6, g, 240, 'q', {
     hub: [-6.6, -2],
-    say: [
-      'Sawaal ek line mein poochhiye. Do, agar pehli "thank you" hai. || Ask your question in one sentence. Two if the first is "thank you".',
-    ],
+    say: ['Sawaal ke liye mic yahan hai. || The microphone for questions is here.'],
   });
   F.person(18.0, 9.3, 1.05, 'W', 'p');
   F.entrance(23.5, VN, 'N', 3.6);

@@ -40,7 +40,7 @@ Solid things are circles and boxes in one grid (`js/solid.js`). Everything that 
 
 - `index.html`: page and styles
 - `js/core.js`: data loading, terrain height, collisions, haze and lamp light
-- `js/world.js`: ground, water, roads, sky, time of day, rain
+- `js/world.js`: ground, water, roads, sky, time of day (the real time in Mumbai unless you move the slider), rain
 - `js/buildings.js`: campus buildings, facade shader, the city around
 - `js/trees.js`, `js/species.js`, `js/leaves.js`: 33,000 mapped trees in 12 kinds, 57,000 more scattered on the hills, shrubs and grass. Near ones are models, far ones are pre-rendered pictures
 - `js/streets.js`: road edges as measured: fences, railings, hedges, the outer wall, and keeping tree trunks off roads and footpaths
@@ -62,7 +62,7 @@ Solid things are circles and boxes in one grid (`js/solid.js`). Everything that 
 - `js/scenes.js`: what people are busy with: the graduation, photographs, dance, football, cricket, the guitar
 - `js/tour.js`: the first-visit tour
 - `js/missions.js`: the 8:30 dash and Proxy for Gau Mata, the attendance sheet in LA 002 and the line that leads to it
-- `js/talk.js`, `js/voices.js`: talking to people, and what they say
+- `js/talk.js`, `js/voices.js`, `js/tales.js`: talking to people, and what they say
 - `js/props.js`: benches, bus shelters, cycles, cars, power lines, metro, pipelines
 - `js/solid.js`: what is solid, and how far away its edge is
 - `js/player.js`: you: walking, bumping into things, riding, climbing, swimming, hopping walls
@@ -71,6 +71,7 @@ Solid things are circles and boxes in one grid (`js/solid.js`). Everything that 
 - `js/beasts.js`: cow, dogs, leopard, crocodile, butterflies, and how they carry you
 - `js/profs.js`, `data/profs.json`: faculty boards and real professors: facts from official IIT Bombay pages, with the link, nothing invented
 - `js/voices.js`, `js/talk.js`: what people say (insti Hindi with an English meaning) and how a conversation runs
+- `js/tales.js`: longer conversations with follow-up questions; how to write one is at the top of the file
 - `js/kinds.js`: watchmen, professors, students, joggers and children: clothes, caps, cards, books, and how they stand
 - `js/folk.js`: who stands where: posts at hostels, halls and gates, friends talking, children playing tag
 - `js/fight.js`: who gets hit, how they take it, and who runs, stares or hits back. Children are left out of it

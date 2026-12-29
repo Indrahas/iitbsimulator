@@ -54,17 +54,15 @@ export function makeScenes({ scene, add, find, items, onRoad, P }) {
         who: 'p',
         make: (g) => prof(g, false),
         say: [
-          'Paanch sau haath mila chuka hoon. Do sau aur. Badhai ho! || I have shaken five hundred hands. Two hundred to go. Congratulations!',
-          'Seedhe chalo, muskurao, neeche dekh ke seedhi utro. Bas itna hi. || Walk straight, smile, mind the steps on the way down. That is all.',
+          'Congratulations. Aage kya kar rahe ho? || Congratulations. What are you doing next?',
+          'Seedhe chalo, haath milao, phir seedhi se neeche. || Walk straight, shake hands, then down the steps.',
         ],
         act: (p, t, o) => over(p, o.arm || 0, () => put(p, 'R', 0.05, 1.12, 0.42, 0.7, -1, -0.3, 0, 0.05, 1, -0.6, -0.6, 0)),
       });
     stand(12.95, hall.mid - 5.2, 30, hall.mid - 5.2, {
       who: 'q',
       make: (g) => prof(g, true),
-      say: [
-        'Naam galat bol diya toh poori zindagi yaad rakhenge. Isliye do baar padhti hoon. || Get one name wrong and they remember it for life. So I read each of them twice.',
-      ],
+      say: ['Naam theek se bol rahi hoon na? Galat ho toh bata dena. || Am I saying the names right? Tell me if one is wrong.'],
     });
     // those who get their degree: wait in line, cross the stage, walk round behind the curtain and queue again
     const WAY = [
@@ -84,9 +82,9 @@ export function makeScenes({ scene, add, find, items, onRoad, P }) {
           part: 'q',
           slot: k,
           say: [
-            'Chaar saal, ek kaagaz. Haath mat kaanpna, haath mat kaanpna. || Four years, one piece of paper. Hands, do not shake. Hands, do not shake.',
-            'Mummy third row mein hain. Phone ulta pakda hai. || My mother is in the third row. She is holding the phone the wrong way round.',
-            'Kal raat tak dues clear kar raha tha. || I was still clearing my dues last night.',
+            'Mera number aane wala hai. Haath thande ho gaye. || My turn is coming. My hands are cold.',
+            'Mummy third row mein hain, unhe dikh raha hoga na? || My mother is in the third row, she can see from there, right?',
+            'Kal raat tak dues clear kar raha tha. Ho gaya. || I was clearing my dues till last night. It is done.',
           ].slice(k % 3, (k % 3) + 1),
           act: (p, t, o) => {
             if (o.arm > 0.02) over(p, o.arm, () => put(p, 'R', 0.05, 1.12, 0.42, 0.7, -1, -0.3, 0, 0.05, 1, -0.6, -0.6, 0));
@@ -211,10 +209,8 @@ export function makeScenes({ scene, add, find, items, onRoad, P }) {
           who: id,
           make,
           say: /[bg]/.test(id)
-            ? ['Ek aur, ek aur! Is baar aankhein khuli rakhna. || One more, one more! Eyes open this time.']
-            : [
-                'Humara baccha IIT se pass ho gaya. Ab shaadi ki baat kar sakte hain? || Our child has graduated from IIT. Now may we discuss marriage?',
-              ],
+            ? ['Ek aur lete hain. Is baar sab aage dekho. || Let us take one more. Everybody look here this time.']
+            : ['Chaar saal pehle yahin chhodne aaye the isko. || We came to drop our child here four years ago.'],
           act: (p, t) => {
             const u = (t + k * 3) % 9;
             if (/[bg]/.test(id) && u > 5.5) over(p, ss(5.5, 5.9, u) * (1 - ss(8.4, 9, u)), () => hail(p, i % 2 ? 'R' : 'L', t, 0.35, 1));
@@ -230,9 +226,7 @@ export function makeScenes({ scene, add, find, items, onRoad, P }) {
         n: 'Convocation Hall',
         who: 'b',
         make: (g) => student(g, false),
-        say: [
-          'Teen, do, ek... uncle, aapka angutha lens pe hai. Achha, mera hai. || Three, two, one... uncle, your thumb is on the lens. Oh. It is mine.',
-        ],
+        say: ['Teen, do, ek... uncle, thoda left. || Three, two, one... uncle, a little to the left.'],
         act: (p, t, o) => {
           prop(o, () => [tint(blk(0.15, 0.072, 0.009), '#101114')]).position.set(0, 1.47, 0.36);
           over(p, 1, () => {
@@ -264,7 +258,7 @@ export function makeScenes({ scene, add, find, items, onRoad, P }) {
           lv: floorAt(x, z, a.y + 0.5),
           who: i % 2 ? 'g' : 'b',
           make: who(i % 2),
-          say: ['Paanch, chhe, saat, aath! Nahi, tumhara doosra left. || Five, six, seven, eight! No, your other left.'],
+          say: ['Paanch, chhe, saat, aath. Wahi step phir se. || Five, six, seven, eight. That step again.'],
           act: (p, t) => {
             const T = t % 26;
             if (T < 21) over(p, ss(0, 0.6, T) * (1 - ss(20.2, 21, T)), () => groove(p, floor(T / 5.3) % 4, t));
@@ -282,8 +276,8 @@ export function makeScenes({ scene, add, find, items, onRoad, P }) {
         who: 'g',
         make: who(1),
         say: [
-          'Phir se, top se! Hero abhi bhi workshop mein hai. || From the top! The hero is still in the workshop.',
-          'PAF ke liye neend nahi, sirf chai. || For PAF there is no sleep, only chai.',
+          'Phir se, shuru se. Hero abhi workshop mein hai, main bol deta hoon. || Again, from the start. The hero is still at the workshop, I will say his lines.',
+          'PAF teen hafte mein hai. || PAF is in three weeks.',
         ],
         act: (p, t) => (t % 26 < 21 ? over(p, 1, () => clap(p, t)) : 0),
       });
@@ -313,8 +307,8 @@ export function makeScenes({ scene, add, find, items, onRoad, P }) {
             make: who(i % 4 === 3),
             pace: 4.4,
             say: [
-              'Pass de na! Nahi, usko nahi, mujhe! || Pass! No, not to them, to me!',
-              'GC hai agle hafte. Isliye aaj pehli baar practice. || The GC is next week. Hence our first practice today.',
+              'Pass kar, main khaali hoon! || Pass, I am free!',
+              'GC agle hafte hai. Aaj poori team aayi hai. || The GC is next week. The whole team is here today.',
             ].slice(i % 2, (i % 2) + 1),
             act: (p, t, o) => {
               const k = o.kick > 0 ? o.kick : 0;
@@ -409,7 +403,7 @@ export function makeScenes({ scene, add, find, items, onRoad, P }) {
           yaw: PI / 2,
           who: 'b',
           make: who(0),
-          say: ['Ek over aur, phir main field karunga. Pakka. || One more over, then I will field. Promise.'],
+          say: ['Ek over aur, phir main field karunga. || One more over, then I will field.'],
           act: (p, t, o) => {
             const m = prop(o, () => [
                 tint(blk(0.105, 0.56, 0.04), '#d9bd86', 0, -0.52, 0),
@@ -435,7 +429,7 @@ export function makeScenes({ scene, add, find, items, onRoad, P }) {
           who: 'b',
           make: who(0),
           pace: 4.6,
-          say: ['Tennis ball hai par swing hoti hai. Kabhi kabhi. || It is a tennis ball but it swings. Now and then.'],
+          say: ['Tennis ball hai par swing ho rahi hai. || It is a tennis ball but it is swinging.'],
         }),
         keep = add({ ...o0, x: F.x, z: batEnd - 5, yaw: 0, who: 'b', make: who(0), act: (p) => over(p, 1, () => crossed(p)) }),
         men = (
@@ -459,7 +453,7 @@ export function makeScenes({ scene, add, find, items, onRoad, P }) {
             who: i === 2 ? 'g' : 'b',
             make: who(i === 2),
             pace: 4.2,
-            say: ['Mere paas ball aati hi nahi. Isliye yahan khada hoon. || The ball never comes to me. That is why I stand here.'],
+            say: ['Yahan ball kam aati hai. || The ball does not come here much.'],
           }),
         ),
         b = mesh([tint(sphere(0.045), '#c9d83a')]),
@@ -542,8 +536,8 @@ export function makeScenes({ scene, add, find, items, onRoad, P }) {
           who: i % 2 ? 'g' : 'b',
           make: (g) => student(g, i % 2 === 1, { bag: false }),
           say: i
-            ? ['Isko sirf teen chords aate hain. Humein sirf teen gaane. || This one knows only three chords. We know only three songs.']
-            : ['Farmaish? Theek hai, wahi gaana phir se. || Requests? Very well, the same song again.'],
+            ? ['Yeh gaana abhi seekha hai, isliye dheere baja rahe hain. || We just learnt this song, so we are playing it slowly.']
+            : ['Koi gaana sunna hai? Aata hoga toh baja denge. || Do you want to hear something? If we know it we will play it.'],
           act: i
             ? (p, t) => {
                 p.b.head.rotation.z += 0.07 * sin(t * 2.6 + i);

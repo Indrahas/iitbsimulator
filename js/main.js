@@ -874,12 +874,37 @@ const clock = (h) => {
     H = Math.floor(m / 60);
   return `${H % 12 || 12}:${String(m % 60).padStart(2, '0')} ${H < 12 ? 'am' : 'pm'}`;
 };
-function setHour(h) {
+// The time is the real one in Mumbai until you move the slider (or a mission needs its own); "Live" goes back to it
+const mumbai = () => {
+  const n = new Date(Date.now() + 5.5 * 36e5);
+  return n.getUTCHours() + n.getUTCMinutes() / 60;
+};
+let live = false,
+  liveT = 0;
+function showHour(h) {
   st.hour = D.hour = h;
   $('hour').value = h;
   $('clock').textContent = clock(h);
+}
+function setHour(h) {
+  live = false;
+  clearTimeout(liveT);
+  $('now').setAttribute('aria-pressed', false);
+  showHour(h);
   W.setHour(h);
 }
+function goLive() {
+  setHour(mumbai());
+  live = true;
+  $('now').setAttribute('aria-pressed', true);
+}
+// the clock moves every minute, the sun and its shadows every other minute (they cost a frame)
+setInterval(() => {
+  if (!live) return;
+  const h = mumbai();
+  showHour(h);
+  if (Math.abs(h - W.hour) > 0.03) W.setHour(h);
+}, 5000);
 function setRain(v) {
   st.rain = W.rainOn = v;
   $('rain').setAttribute('aria-checked', v);
@@ -1342,6 +1367,7 @@ function inputs() {
     grab();
   };
   $('hour').oninput = (e) => setHour(+e.target.value);
+  $('now').onclick = goLive;
   const search = () => {
     if (mode !== 'map') setMode('map');
     menu(false);
@@ -1893,9 +1919,9 @@ async function start(prev) {
         leopard: [
           'Leopard! Bhaago! | Leopard! Run!',
           'Arre baap re, tendua! | Good lord, a leopard!',
-          'Yeh billi nahi hai! | That is not a cat!',
+          'Andar chalo, jaldi! | Get inside, quick!',
         ],
-        croc: ['Magarmachh! | Crocodile!', 'Paani se door! | Away from the water!', 'Selfie baad mein, bhaag! | Selfie later, run!'],
+        croc: ['Magarmachh! | Crocodile!', 'Paani se door! | Away from the water!', 'Peeche hato! | Get back!'],
       };
       life.folk.onScare = (a, k) => {
         if (t - at < 1.6 || a.g.position.distanceTo(cam.position) > 26) return;
@@ -1930,6 +1956,10 @@ async function start(prev) {
       talk: () => talk,
       setMode: (...a) => (tour?.end(), select(null), setMode(...a)),
       setHour,
+      goLive: () => {
+        clearTimeout(liveT);
+        liveT = setTimeout(goLive, 15000);
+      },
       hud: $('hud'),
       changed: () => {
         $('dash').textContent = quest.on?.k === 'dash' ? 'Give up the dash' : '8:30 dash';
@@ -1953,7 +1983,7 @@ async function start(prev) {
     st.rain = !!prev?.rain;
     W.rainOn = st.rain;
     $('rain').setAttribute('aria-checked', st.rain);
-    setHour(prev?.hour ?? 8.5);
+    prev?.hour == null ? goLive() : setHour(prev.hour);
     (prev?.seen || []).forEach((k) => {
       const w = WILD.find((w) => w.k === k);
       if (w) w.seen = 1;
@@ -1974,7 +2004,7 @@ async function start(prev) {
     $('boot').style.pointerEvents = 'none'; // a tap in the first second must reach the map
     setTimeout(() => $('boot').remove(), 750);
     window.claude?.hot?.snapshot?.(() => ({
-      hour: st.hour,
+      hour: live ? null : st.hour,
       rain: st.rain,
       cam: (mode === 'map' ? cam.position : savedCam?.[1] || cam.position).toArray(),
       tgt: (mode === 'map' ? ctl.target : savedCam?.[0] || ctl.target).toArray(),
@@ -2021,6 +2051,10 @@ async function start(prev) {
       setMode,
       setLens,
       setHour,
+      goLive,
+      get live() {
+        return live;
+      },
       setRain,
       step,
       render,

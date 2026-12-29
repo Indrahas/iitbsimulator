@@ -1712,8 +1712,8 @@ function ground13(F) {
     F.person(...m(-851.2, -189.4), P, 30, 'guard', {
       say: [
         'Namaskar. Register mein naam likh dijiye. || Hello. Please write your name in the register.',
-        'Aho, helmet andar tak pehen ke aa gaye? || Hey, you walked all the way in with your helmet on?',
-        'Raat ko kutte bhi mujhe salaam karte hain. || At night even the dogs salute me.',
+        'Aho, helmet utaar dijiye andar. || Hey, please take your helmet off inside.',
+        'Raat ko kutte yahin sote hain, kuch karte nahi. || The dogs sleep here at night, they do nothing.',
       ],
     });
     skirt(
@@ -1896,8 +1896,8 @@ function ground13(F) {
   });
   F.person(1.2, -8.4, Y, 160, 'b', {
     say: [
-      'Bhai, ek aur player chahiye. Shoes optional. || Bro, we need one more player. Shoes optional.',
-      "GC mein hostel ki izzat ka sawaal hai. Carrom hi sahi. || The hostel's honour is at stake in the GC. Even if it is only carrom.",
+      'Ek aur player chahiye. Aaoge? || We need one more player. Will you come?',
+      'GC mein carrom ka match hai kal. || There is a carrom match in the GC tomorrow.',
     ],
   });
   F.unsure('Courts: read from angles in videos, about 5 m either way', 0, -6, 1.7);
@@ -2356,13 +2356,13 @@ const women = [
       F.person(...m(283.5, 411.6), G(F, ...m(283.5, 411.6)), 100, 'g', {
         hub: m(284.3, 411.4),
         say: [
-          'Main bas tum-tum ka wait kar rahi hoon. || I am only waiting for the tum-tum.',
+          'Tum-tum ka wait kar rahi hoon. || I am waiting for the tum-tum.',
           '8:30 ki class hai, aur 8:25 baj rahe hain. || Class is at 8:30 and it is 8:25.',
         ],
       });
       F.person(...m(285.1, 411.3), G(F, ...m(285.1, 411.3)), 280, 'g', {
         hub: m(284.3, 411.4),
-        say: ['Didi ne notes diye hain, matlab course aadha ho gaya. || A senior gave me her notes, so the course is half done.'],
+        say: ['Senior ne apne notes de diye, kaafi kaam aa gaye. || A senior gave me her notes, they helped a lot.'],
       });
       F.unsure('East and south fence and back entrance of Hostel 10: not seen', ...m(337, 500), 1.6);
       F.unsure('Fence on the west side: red sheets of an old picture left out, probably a building site', ...m(258, 470), 1.6);
@@ -2733,8 +2733,8 @@ const women = [
         const [u, v] = m(-98, -42.6);
         F.person(u, v, G(F, u, v), 20, 'g', {
           say: [
-            'Tum-tum abhi nikli. Agli wali bhi abhi nikli hogi. || The tum-tum just left. The next one has probably just left too.',
-            'Yaar, umbrella room mein, baarish yahan. Classic. || Mate, umbrella in the room, rain out here. Classic.',
+            'Tum-tum abhi nikli. Agli das minute mein aayegi. || The tum-tum just left. The next one comes in ten minutes.',
+            'Umbrella room mein reh gayi. || I left my umbrella in the room.',
           ],
         });
       }
@@ -2881,13 +2881,15 @@ export default {
         F.person(3.4, -1.2, 0.1, 60, 'b', {
           hub: [4, 0],
           say: [
-            'Bhai, mess mein aaj kya hai? Pehle tu dekh ke aa. || Bro, what is in the mess today? You go and look first.',
-            "Lift ruk gayi thi. Cardio ho gaya aaj ka. || The lift had stopped. That was today's cardio.",
+            'Mess mein aaj kya hai? Koi dekh ke aaya? || What is in the mess today? Has anybody looked?',
+            'Lift band thi, seedhi se aana pada. || The lift was not working, I had to take the stairs.',
           ],
         });
         F.person(4.6, 1.0, 0.1, 240, 'b', {
           hub: [4, 0],
-          say: ['H12 se lecture hall: ek lecture jitna door. || From H12 to the lecture hall: as far as a lecture is long.'],
+          say: [
+            'H12 se lecture hall door padta hai, bees minute pehle nikalna. || The lecture halls are far from H12, leave twenty minutes early.',
+          ],
         });
       },
     },
@@ -3059,8 +3061,8 @@ export default {
           F.person(3.9, -3.1, y, 180, 'b', {
             hub: [3.95, -3.2],
             say: [
-              'Haarne wala mess ki line mein lagega. || The loser stands in the mess queue.',
-              'Queen meri thi, tune haath hilaya! || The queen was mine, you jogged my hand!',
+              'Next game mein main khel {raha|rahi} hoon. || I am playing the next game.',
+              'Ruk, meri baari hai abhi. || Wait, it is my turn now.',
             ],
           });
           F.unsure('Lobby as filmed; its place in the head of block B is concluded from the lounge view', 0, -7.6, y + 1.9);
@@ -3111,16 +3113,16 @@ export default {
           seat: 0.45,
           say: [
             'Match chal raha hai, thoda side ho ja yaar. || The match is on, move a little, mate.',
-            'Room mein net nahi aa raha. Isliye yahin baitha hoon. Pakka. || No internet in my room. That is why I sit here. Promise.',
+            'Room mein net nahi aa raha, isliye yahan {baitha|baithi} hoon. || There is no internet in my room, so I am sitting here.',
           ],
         });
         F.person(0.9, -7.25, y, 0, 'b', {
           seat: 0.45,
-          say: ['Kal quiz hai, aur main T20 dekh raha hoon. || There is a quiz tomorrow and I am watching T20.'],
+          say: ['Kal quiz hai, ek over dekh ke jaunga. || I have a quiz tomorrow, I will watch one over and go.'],
         });
         F.person(-4.3, 2.5, y, 0, 'b', {
           hub: [-4.3, 4.4],
-          say: ['Edge laga tha! Sabne dekha. || It touched the edge! Everybody saw it.'],
+          say: ['Edge laga tha na? || That was an edge, no?'],
         });
         F.person(-4.3, 6.3, y, 180, 'b', {
           hub: [-4.3, 4.4],
@@ -3590,13 +3592,13 @@ export default {
         F.person(13.8, 1.0, 0.1, 250, 'b', {
           hub: [13, 0.4],
           say: [
-            'Teen hostel, ek mess, ek cone. Yahan koi kho nahi sakta. || Three hostels, one mess, one cone. Nobody can get lost here.',
-            'Sunday lunch, phir terrace pe jhapki. Bas yahi plan hai. || Sunday lunch, then a nap on the terrace. That is the whole plan.',
+            'Teeno hostel ka mess ek hi hai, cone ke neeche. || All three hostels share one mess, under the cone.',
+            'Lunch ke baad thodi der sona hai. || I want to sleep a little after lunch.',
           ],
         });
         F.person(12.2, -0.3, 0.1, 70, 'b', {
           hub: [13, 0.4],
-          say: ['Freshie year mein mujhe laga tha cone chimney hai. || In my first year I thought the cone was a chimney.'],
+          say: ['Pehle mujhe laga tha cone chimney hai. || At first I thought the cone was a chimney.'],
         });
         F.person(6.6, -6.95, MF, 180, 'cook', {
           say: [
@@ -3607,14 +3609,12 @@ export default {
         F.person(14.4, 0.97, MF, 180, 'b', {
           seat: 0.45,
           hub: [14.4, 0.3],
-          say: [
-            'Mess mein aaj kya hai? ...Rehne de, canteen chalte hain. || What is in the mess today? ...Leave it, let us go to the canteen.',
-          ],
+          say: ['Mess mein aaj kya hai? Nahi toh canteen chalte hain. || What is in the mess today? Otherwise let us go to the canteen.'],
         });
         F.person(14.4, -0.4, MF, 0, 'g', {
           seat: 0.45,
           hub: [14.4, 0.3],
-          say: ['Dal theek hai yaar. Bas dhoondhni padti hai. || The dal is fine, mate. You just have to search for it.'],
+          say: ['Dal patli hai aaj, sabzi achhi hai. || The dal is thin today, the vegetable is good.'],
         });
       },
     },

@@ -633,6 +633,20 @@
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
+      #now {
+        height: 34px;
+        padding: 0 11px;
+        margin-left: 8px;
+        border-radius: 7px;
+        font-weight: 600;
+        font-size: 13.5px;
+        color: inherit;
+        background: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.1));
+      }
+      #now[aria-pressed='true'] {
+        color: #fff;
+        background: #1f7a4d;
+      }
       .sw {
         width: 50px;
         height: 30px;
@@ -1406,7 +1420,7 @@
         <span>Time</span><input id="hour" type="range" min="0" max="23.75" step="0.25" value="8.5" aria-label="Time of day" /><output
           id="clock"
           >8:30 am</output
-        >
+        ><button id="now" aria-pressed="true" title="Use the real time in Mumbai">Live</button>
       </div>
       <div class="line">
         <span>Monsoon</span><button id="rain" class="sw" role="switch" aria-checked="false" aria-label="Monsoon"><i></i></button>
