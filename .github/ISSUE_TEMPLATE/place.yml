@@ -1,0 +1,21 @@
+name: A place looks wrong
+description: A building, room, road, sign or name differs from the real campus
+labels: [place]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is different on the real campus?
+      description: A photo you took yourself helps most. Drop it here. Please leave out faces and number plates.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: How do you know?
+      placeholder: I live there, I took the photo in December 2026, link to a video
+  - type: textarea
+    id: details
+    attributes:
+      label: Where is it?
+      description: '"Report a problem" in the menu of the map fills this in for you.'

@@ -9,7 +9,7 @@ export const X0 = -1880,
   WZ = Z1 - Z0;
 export const mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 560;
 // The graphics chip, as the browser names it. Weak ones get the lighter campus that phones get. ?lite tries it on any computer
-const chip = (() => {
+export const chip = (() => {
   if (mobile) return '';
   try {
     const g = document.createElement('canvas').getContext('webgl2'),

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Open the map
+    url: https://iitbsimulator.vercel.app
+    about: Menu, then "Report a problem", fills in a report with a picture of what you see

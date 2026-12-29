@@ -12,6 +12,7 @@ const JUDGE = {
   fear: (r) => r.ok,
   missions: (r) => r.ok,
   buttons: (r) => r.ok,
+  report: (r) => r.ok,
   talk: (r) => (r = JSON.parse(r)) && r.prof?.length && r.folk?.length && r.walk?.length && !!r.after,
   tales: (r) =>
     (r = JSON.parse(r)) &&

@@ -1,0 +1,16 @@
+name: Something is broken or slow
+description: It crashed, got stuck, looks wrong or runs badly
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do just before, and what did you expect? Paste or drop screenshots and videos right into this box.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: '"Report a problem" in the menu of the map fills this in for you. Otherwise: where on campus, which phone or computer, which browser.'

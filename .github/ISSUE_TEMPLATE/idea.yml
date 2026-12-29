@@ -1,0 +1,21 @@
+name: An idea
+description: Something you would like to see or do on the map
+labels: [idea]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like?
+      description: Sketches and pictures are welcome.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to build it?
+      options:
+        - label: Yes, I can try
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else

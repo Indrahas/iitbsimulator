@@ -25,6 +25,7 @@ import { makeTalk } from './talk.js';
 import { makeTour, toured } from './tour.js';
 import { makeMissions } from './missions.js';
 import { makeSound } from './sound.js';
+import { makeReport } from './report.js';
 const $ = (i) => document.getElementById(i),
   esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const CAT = {
@@ -107,6 +108,7 @@ let sel = null,
   route = null,
   q = lite ? 0 : 2,
   sound = null,
+  report = null,
   quest = null, // the missions: js/missions.js
   drag = null;
 const lens = { map: 0, walk: 1, cycle: 1, ride: 0 },
@@ -1301,10 +1303,11 @@ function inputs() {
     },
     { passive: true },
   );
-  const typing = () => /INPUT/.test(document.activeElement?.tagName) && document.activeElement.type !== 'range';
+  const typing = () => /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && document.activeElement.type !== 'range';
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (talk?.on) talk.close();
+      if (report.on) report.close();
+      else if (talk?.on) talk.close();
       else if (!$('about').hidden) $('about').hidden = true;
       else if (locked()) (release(), menu(true));
       else if (menuOpen()) menu(false);
@@ -1312,7 +1315,7 @@ function inputs() {
       else if (performance.now() - shutAt > 300) menu(true);
       return;
     }
-    if (typing() || e.metaKey || e.ctrlKey) return;
+    if (typing() || report.on || e.metaKey || e.ctrlKey) return;
     if (e.key === '/') {
       e.preventDefault();
       search();
@@ -1359,6 +1362,11 @@ function inputs() {
     }
     if (e.code === 'KeyH' && !mobile && !e.repeat) {
       bar(!barOn);
+      return;
+    }
+    if (e.code === 'KeyB' && !e.repeat) {
+      e.preventDefault(); // or the letter lands in the form
+      report.open();
       return;
     }
     if (e.code === 'KeyM' && !e.repeat) {
@@ -1468,6 +1476,11 @@ function inputs() {
         .join(', ') || 'none'
     }.`;
     $('aboutx').focus();
+  };
+  $('bug').onclick = $('bug2').onclick = () => {
+    menu(false);
+    $('about').hidden = true;
+    report.open();
   };
   $('aboutx').onclick = () => ($('about').hidden = true);
   $('act').onclick = act;
@@ -2044,6 +2057,27 @@ async function start(prev) {
     });
     await nap(0.96);
     sound = makeSound({ P, cam, now: () => st, mode: () => mode });
+    report = makeReport({
+      view: () => (render(), [$('view'), $('view').width, $('view').height]),
+      facts: () => {
+        const p = foot() ? P : mode === 'map' ? ctl.target : cam.position;
+        let n = null,
+          d = 1e9;
+        for (const i of items) {
+          const k = Math.hypot(i.x - p.x, i.z - p.z);
+          if (k < d) [n, d] = [i, k];
+        }
+        return [
+          `Near: ${n?.n} (${Math.round(d)} m), x ${p.x.toFixed(1)}, z ${p.z.toFixed(1)}`,
+          `Doing: ${mode}${P.on ? ' on ' + P.on.k : ''}, ${$('clock').textContent.trim()}${st.rain ? ', rain' : ''}, detail level ${level}`,
+        ];
+      },
+      opened: () => {
+        keys.clear();
+        release();
+      },
+      toast,
+    });
     makeLabels();
     doubt.setup((q) => {
       $('about').hidden = true;
@@ -2154,6 +2188,9 @@ async function start(prev) {
         return sound;
       },
       setSound,
+      get report() {
+        return report;
+      },
       set q(v) {
         q = v;
       },

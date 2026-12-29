@@ -40,6 +40,8 @@ Each file in `js/places/` holds one group of buildings; `js/kit.js` has walls, s
 
 ## Pull requests
 
+Fork, make a branch, open a pull request against `main`. For something big, open an issue first so that nobody builds it twice. [@vineetgala](https://github.com/vineetgala) reviews and merges. A merge goes live within minutes, so it may take a few days.
+
 One place or one topic each. Add a before and after picture, and the source. The code is formatted with Prettier (settings in `.prettierrc`): `npx prettier --write js index.html tests tools`.
 
 By contributing you agree that your code is under the MIT licence, and changes to map data are under the ODbL.

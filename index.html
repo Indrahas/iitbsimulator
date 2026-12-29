@@ -14,8 +14,8 @@
       content="Walk, cycle or fly around a fan-made 3D model of the IIT Bombay campus. Not an official IIT Bombay product."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:url" content="https://iitb-virtual-campus.vercel.app/" />
-    <meta property="og:image" content="https://iitb-virtual-campus.vercel.app/tex/share.jpg" />
+    <meta property="og:url" content="https://iitbsimulator.vercel.app/" />
+    <meta property="og:image" content="https://iitbsimulator.vercel.app/tex/share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -1115,6 +1115,89 @@
         border-top-color: #fffdf4;
         border-bottom: 0;
       }
+      #report {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(460px, 100vw - 24px);
+        height: fit-content;
+        max-height: calc(100% - 24px);
+        overflow: auto;
+        padding: 20px 22px;
+        display: grid;
+        gap: 13px;
+        z-index: 5;
+      }
+      #report[hidden],
+      #report [hidden] {
+        display: none;
+      }
+      #report h2 {
+        margin: 0;
+      }
+      #report label {
+        display: grid;
+        gap: 5px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      #report :is(select, textarea, label input) {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--fill);
+        color: inherit;
+        font:
+          500 16px / 1.4 Mukta,
+          sans-serif;
+        resize: vertical;
+      }
+      #report figure {
+        margin: 0;
+      }
+      #report img {
+        display: block;
+        width: 100%;
+        max-height: 190px;
+        object-fit: cover;
+        border-radius: 9px;
+      }
+      #report .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      #report .row .btn {
+        flex: 1;
+      }
+      #report pre {
+        margin: 6px 0 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      #report summary {
+        cursor: pointer;
+        font-size: 15px;
+      }
+      #rweb {
+        position: absolute;
+        left: -9999px;
+      }
+      #rnote {
+        margin: 0;
+        font-size: 15px;
+      }
+      #rpub {
+        margin: 0;
+        font-size: 14px;
+        color: var(--dim);
+      }
+      #rnote:empty {
+        display: none;
+      }
       /* loading screen: the campus plan draws itself outwards from the main gate while the map is built */
       #boot {
         position: fixed;
@@ -1405,6 +1488,7 @@
     <link rel="modulepreload" href="js/tour.js" />
     <link rel="modulepreload" href="js/missions.js" />
     <link rel="modulepreload" href="js/sound.js" />
+    <link rel="modulepreload" href="js/report.js" />
     <link rel="modulepreload" href="js/split.js" />
     <link rel="modulepreload" href="js/leaves.js" />
     <link rel="modulepreload" href="js/species.js" />
@@ -1566,7 +1650,7 @@
       <div id="go">
         <button class="btn" id="dash">8:30 dash</button><button class="btn" id="gau">Proxy for Gau Mata</button
         ><button class="btn wide" id="search">Find a place</button><button class="btn" id="again">Show me around</button
-        ><button class="btn" id="info">About</button>
+        ><button class="btn" id="info">About</button><button class="btn wide" id="bug">Report a problem</button>
       </div>
       <details id="keys">
         <summary>Keys</summary>
@@ -1589,12 +1673,38 @@
           <dd>Hide or show the buttons at the bottom left</dd>
           <dt><kbd>/</kbd></dt>
           <dd>Find a place</dd>
+          <dt><kbd>B</kbd></dt>
+          <dd>Report a problem, with a picture of what you see</dd>
           <dt><kbd>Esc</kbd></dt>
           <dd>Let go of the mouse, open this menu</dd>
         </dl>
       </details>
     </aside>
     <div id="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>
+    <section id="report" class="panel" role="dialog" aria-labelledby="reporth" hidden>
+      <button class="x" id="reportx" aria-label="Close">×</button>
+      <h2 id="reporth">Report a problem</h2>
+      <label>About<select id="rkind"></select></label>
+      <label>What is it?<textarea id="rwhat" rows="4" maxlength="3000"></textarea></label>
+      <figure id="rpic"><img id="rimg" alt="The picture that goes with your report" /></figure>
+      <div class="row">
+        <button class="btn" id="rpick">Use another picture</button><button class="btn" id="rdrop">No picture</button>
+        <input id="rfile" type="file" accept="image/*" hidden />
+      </div>
+      <label id="rwhol" hidden
+        >Email or Instagram, if you want an answer<input id="rwho" type="text" maxlength="120" autocomplete="off"
+      /></label>
+      <input id="rweb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <details>
+        <summary>What is sent along</summary>
+        <pre id="rabout"></pre>
+      </details>
+      <div class="row end">
+        <button class="btn go" id="rsend" hidden>Send</button><button class="btn go" id="rgit">Share the report</button>
+      </div>
+      <p id="rpub"></p>
+      <p id="rnote" role="status"></p>
+    </section>
     <section id="about" class="panel" hidden>
       <button class="x" id="aboutx" aria-label="Close">×</button>
       <h2>About this map</h2>
@@ -1604,8 +1714,7 @@
       </p>
       <p>
         Should something here be corrected or taken out, a name for example?
-        <a href="https://github.com/vineetgala/iitb-virtual-campus/issues">Open an issue on GitHub</a>, or tell the person who sent you the
-        link.
+        <button class="lnk" id="bug2">Send a report</button>.
       </p>
       <h3>The five ways to look around</h3>
       <ul>

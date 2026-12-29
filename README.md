@@ -2,7 +2,13 @@
 
 A fan-made, just-for-fun 3D map of the IIT Bombay campus. **Not made or approved by IIT Bombay.** Plain HTML and JavaScript with three.js, no build step.
 
-Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md). Want something corrected or taken out, your name for example? Open an issue.
+**[Open the map](https://iitbsimulator.vercel.app)**, on a phone or a computer.
+
+![The campus from above](tex/share.jpg)
+
+Something wrong? Press B, or Menu, "Report a problem". It takes a picture for you. You can also [open an issue](https://github.com/vineetgala/iitb-virtual-campus/issues/new/choose), also when you want something taken out, your name for example.
+
+Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md). You do not need to code: a photo of a place we got wrong is worth a lot.
 
 Run it from this folder, then open http://localhost:8765
 
@@ -80,6 +86,7 @@ Solid things are circles and boxes in one grid (`js/solid.js`). Everything that 
 - `js/lake.js`: floating water hyacinth that parts around a swimmer, wake and spray
 - `js/life.js`: routes, traffic that gives way, wildlife
 - `js/sound.js`: all the sound, worked out in code: air, birds, crickets, water, rain, traffic, steps. No recordings
+- `js/report.js`: "Report a problem". `api/` and `functions/` pass a report on to a private Discord channel, when `REPORT_WEBHOOK` is set at the host
 - `js/split.js`: cuts big meshes into squares, so that only what is in view is drawn
 - `js/bodies.js`: puts people and animals together from sculpted parts, plus skin, cloth, hair, fur and scales
 - `js/motion.js`: walking and running with planted feet, arms and hands, cycling, sitting, four-legged gaits
