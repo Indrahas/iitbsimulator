@@ -121,7 +121,7 @@ const FILES = {
   'data/far.json': 90428,
   'data/props.json': 14863,
   'data/bodies.json': 4260421,
-  'data/light.json': 1201003,
+  'data/light.json': 1201019,
   'tex/sat.jpg': 221092,
   'tex/far.jpg': 209835,
   'tex/mask.jpg': 152219,

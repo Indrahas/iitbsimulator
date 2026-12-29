@@ -228,6 +228,30 @@ export function fall(p, t) {
   }
   face(p, 0, 0.1);
 }
+// a jump. v: 1 taking off, 0 at the top, -1 coming down. go: 0 on the spot, 1 at a run
+export function spring(p, v, go) {
+  const b = p.b,
+    rise = ss(0.2, 1, v),
+    drop = ss(0.1, 0.9, -v),
+    tuck = 1 - max(rise * 0.75, drop * 0.7);
+  b.hips.position.set(0, 0.93, 0);
+  b.hips.rotation.set(0.08 + 0.14 * go + 0.06 * drop, 0, 0);
+  b.spine.rotation.set(0.05 + 0.08 * tuck, 0, 0);
+  b.chest.rotation.set(-0.04 * rise + 0.05 * tuck, 0, 0);
+  for (const [i, s] of S.entries()) {
+    const e = i ? -1 : 1,
+      lead = i ? 1 : 1 - 1.35 * go; // on the run one knee drives up and the other leg trails
+    b['th' + s].rotation.set(-0.95 * tuck * lead - 0.18 * drop, 0, e * 0.05);
+    b['sh' + s].rotation.set(1.25 * tuck * (lead > 0 ? 1 : 0.55) + 0.3 * drop + 0.08, 0, 0);
+    b['fo' + s].rotation.set(0.5 * rise + 0.25 * tuck - 0.12 * drop, 0, 0);
+    b['to' + s].rotation.set(0, 0, 0);
+    const swing = go * (i ? -1 : 1);
+    a1.set(e * (0.3 + 0.12 * drop), 1.12 + 0.22 * rise + 0.14 * drop, 0.12 + 0.2 * swing * (1 - drop) + 0.1 * rise);
+    reach(p, s, a1, a2.set(e * 0.55, -0.35, -0.8), a3.set(-e * 0.1, 0.45, 0.9), a4.set(-e, -0.2, 0));
+    grip(p, s, 0.55, 0.7, 0.35);
+  }
+  face(p, 0, 0.1 * drop - 0.06 * rise);
+}
 // over a wall: hands on the top, knees up, push away. u: 0..1, W: height of the wall and D: distance to it in the person's own space
 export function vault(p, u, W, D) {
   const b = p.b,

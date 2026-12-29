@@ -404,13 +404,13 @@ export function makeLife(scene, graph, spots, P) {
     g.add(q);
     return g;
   };
-  for (let i = 0; i < (mobile ? 7 : 16); i++) {
+  for (let i = 0; i < (mobile ? 9 : 20); i++) {
     const color = ['#2d6f8f', '#a33a2f', '#2b2b2d', '#3f6b4a'][i % 4],
       p = someone(R, { cyc: 1, k: R() * 0.69 }),
       c = rideOf(color);
     agents.push(new Agent('cyc', mount(p, c), 4.2 + R() * 1.6, true, { p, c, color, cyc: 1, tilt: 1, ph: R() * 6 }));
   }
-  for (let i = 0; i < (mobile ? 12 : 34); i++) {
+  for (let i = 0; i < (mobile ? 18 : 50); i++) {
     const w = 'bgbbgjbggb'[i % 10],
       p = w === 'p' || w === 'q' ? prof(R, w === 'q') : w === 'j' ? jogger(R, i % 20 > 10) : student(R, w === 'g');
     if (i % 6 === 1 && !p.o.parts.includes('Fdupatta') && 'bg'.includes(w)) {
@@ -605,6 +605,27 @@ export function makeLife(scene, graph, spots, P) {
       }
       for (const a of beasts) if (!a.rid && a.g.visible) track(a.m, a.g, 0);
       cars.track(cam);
+      // who is afraid of what: leopards and crocodiles, whether they roam or carry you
+      const S = this.folk ? this.folk.scary : [];
+      S.length = 0;
+      for (const a of beasts)
+        if (a.kind === 'leopard' || a.kind === 'croc') {
+          const g = a.rid ? P : a.g.position;
+          S.push({ x: g.x, y: g.y, z: g.z, k: a.kind });
+        }
+      for (const a of agents) {
+        if (!a.p || a.f || a.D > 120 || a.rush > 0) continue;
+        const g = a.g.position,
+          s = S.find((s) => hypot(s.x - g.x, s.z - g.z) < (a.path && (a.cyc || a.sc) ? 9 : 13));
+        if (!s) continue;
+        if (a.cyc || a.sc) {
+          a.sp0 ??= a.sp;
+          a.sp = a.sp0 * 1.5;
+          a.rush = 4;
+        } else this.fight.run(a, s.x, s.z, 6);
+        this.folk?.onScare?.(a, s.k);
+      }
+      if (this.folk && P.g.visible) for (const g of this.folk.games) if (S.some((s) => hypot(s.x - g.x, s.z - g.z) < 24)) g.shy = 3;
       this.crew?.track(track, body);
       this.folk?.track(track, body, cam);
       agents.forEach((a, i) => {

@@ -352,6 +352,36 @@ export function student(R, f, o = {}) {
   }
   return p;
 }
+// graduation day: white kurta and pyjama (IIT Bombay gave up black robes in 2019) with the uttariya, a long stole, round the neck
+export function graduate(R, f) {
+  const p = someone(R, {
+      f: f ? 1 : 0,
+      k: R() * 0.69,
+      bag: false,
+      still: 1,
+      wear: { top: f ? 'kurti' : 'kurta', paint: ['#f1eee4', 0], white: '#ebe7da' },
+    }),
+    K = kit(p),
+    s = skin(p);
+  for (const e of [-1, 1]) {
+    const row = (y0, y1, c) => {
+      const A = [],
+        B = [];
+      for (let i = 0; i <= 10; i++) {
+        const y = mix(y0, y1, i / 10),
+          x = e * mix(0.062, 0.1, ss(1.45, 1.2, y)),
+          z = max(s.front(x - 0.03, y), s.front(x, y), s.front(x + 0.03, y)) + 0.009;
+        A.push([x - 0.042, y, z - 0.003]);
+        B.push([x + 0.042, y, z - 0.003]);
+      }
+      K.add('chest', strip(A, B), c);
+    };
+    row(1.44, 1.02, '#d99a2b');
+    row(1.02, 0.975, '#8a1f2a');
+  }
+  K.done();
+  return p;
+}
 export const jogger = (R, f) =>
   someone(
     R,
@@ -577,7 +607,7 @@ export function child(R, f) {
   return p;
 }
 // ---- how they hold themselves; each runs on top of a standing or walking body
-const put = (p, s, x, y, z, px, py, pz, fx, fy, fz, nx, ny, nz) => {
+export const put = (p, s, x, y, z, px, py, pz, fx, fy, fz, nx, ny, nz) => {
     const e = s === 'L' ? 1 : -1;
     reach(p, s, a1.set(e * x, y, z), a2.set(e * px, py, pz), a3.set(e * fx, fy, fz), a4.set(e * nx, ny, nz));
   },
@@ -628,6 +658,14 @@ export function chat(p, t) {
     put(p, s, 0.2 + w, 1.1 + w, 0.27, 0.75, -1, -0.3, -0.12, 0.28, 0.95, -0.55, 0.75, 0.2);
     grip(p, s, 0.22, 0.35, 0.2);
   });
+}
+// both hands in front of the chest, clapping
+export function clap(p, t) {
+  const h = p.b.hips.position.y - 0.93,
+    d = 0.03 + 0.09 * Math.abs(sin(t * 7.5 + p.seed));
+  for (const s of ['L', 'R']) put(p, s, d, 1.2 + h, 0.3, 1, -0.7, -0.2, -0.15, 0.75, 0.6, -1, 0, 0.1);
+  grip(p, 'L', 0.08, 0.12, 0.1);
+  grip(p, 'R', 0.08, 0.12, 0.1);
 }
 export const crossed = (p, h = p.b.hips.position.y - 0.93) => {
   put(p, 'L', -0.075, 1.185 + h, 0.205, 0.85, -0.75, 0.25, -1, 0.1, 0.05, 0, 0.1, -1);

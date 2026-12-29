@@ -6,6 +6,9 @@ import { ROOT, serve, open } from '../tools/browser.mjs';
 const JUDGE = {
   load: (r) => (r = JSON.parse(r)) && !r.lost && !r.failed.length && r.people > 300,
   phone: (r) => r.ok,
+  start: (r) => r.ok,
+  fear: (r) => r.ok,
+  missions: (r) => r.ok,
   talk: (r) => (r = JSON.parse(r)) && r.prof?.length && r.folk?.length && r.walk?.length && !!r.after,
   vehicles: (r) => (r = JSON.parse(r)) && r.tried > 150 && r.in === r.tried && r.out === r.tried,
   pool: (r) => (r = JSON.parse(r)) && r.wet && r.stillWet && r.swam > 5,

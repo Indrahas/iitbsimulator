@@ -384,14 +384,17 @@ function someone(R0, o = {}) {
             l === 'Fjeans'
               ? [pick(R, ['#34506f', '#2a3d5a', '#1c1d21']), 12]
               : [pick(R, ['#d9c9a8', '#26282c', '#7a2320', '#e3ddcf', '#1d2a44']), 2];
-          if (!bag && R() < 0.42) {
+          if (o.wear?.white) {
+            parts[parts.length - 1] = 'Fleggings';
+            p[3] = [o.wear.white, 2];
+          } else if (!bag && R() < 0.42) {
             parts.push('Fdupatta');
             p[9] = [pick(R, ['#d7a13a', '#e3ddcf', '#c9785a', '#2f6f73', '#c9a6a0']), 8];
           }
           if (feet === 'slide' || feet === 'clog') feet = 'float';
         } else if (top === 'kurta') {
-          parts.push('Mjeans');
-          p[3] = [pick(R, ['#34506f', '#2a3d5a']), 12];
+          parts.push(o.wear?.white ? 'Mpyjama' : 'Mjeans');
+          p[3] = o.wear?.white ? [o.wear.white, 1] : [pick(R, ['#34506f', '#2a3d5a']), 12];
         } else if (leg === 'form') {
           parts.push('Mpyjama');
           p[3] = [pick(R, ['#3a3b40', '#2b3350', '#6b5d4a', '#4a4d52', '#8a8069']), 1];

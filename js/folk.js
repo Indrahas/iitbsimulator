@@ -25,6 +25,7 @@ import { wardrobe, shelter } from './cast.js';
 import { onRoad } from './world.js';
 import { box, drop, each, gap, hit, near, movers } from './solid.js';
 import { SPOTS, floorAt, sightAt, blockAt } from './inside.js';
+import { makeScenes } from './scenes.js';
 const { sin, cos, min, max, abs, hypot, atan2, PI } = Math,
   wrap = (a) => atan2(sin(a), cos(a)),
   SEE = 240;
@@ -283,6 +284,49 @@ export function makeFolk(scene, P, items, graph) {
       kids.push(o);
     }
   }
+  const going = makeScenes({ scene, add, find, items, onRoad, P });
+  // ---- a leopard or a crocodile comes near: everybody but the watchmen and the real professors runs, and walks back when it is gone
+  const BRAVE = (o) => o.law || o.prof;
+  function dread(o, S, g) {
+    let b = null,
+      m = o.flee ? 17 : 11;
+    for (const s of S) {
+      const d = hypot(s.x - g.x, s.z - g.z);
+      if (d < m && abs(s.y - g.y) < 4) {
+        m = d;
+        b = s;
+      }
+    }
+    if (!b) {
+      if (o.flee && (o.flee.t -= 0.016) < 0) {
+        o.x = o.flee.x;
+        o.z = o.flee.z;
+        o.flee = null;
+      }
+      return;
+    }
+    if (BRAVE(o) || (o.lv != null && !(o.seat === 0))) {
+      o.stare = { x: b.x, z: b.z, t: 1.2 };
+      return;
+    }
+    if (o.flee && o.flee.t > 3.2) return; // already on the way
+    const a = atan2(g.x - b.x, g.z - b.z);
+    for (const q of [0, 0.5, -0.5, 1, -1, 1.5, -1.5])
+      for (const r of [12, 7, 4]) {
+        const x = g.x + sin(a + q) * r,
+          z = g.z + cos(a + q) * r;
+        let ok = clear(x, z, 0.4) && !near(x, z, 0.4);
+        for (let k = 1; ok && k < r; k++)
+          ok = clear(g.x + sin(a + q) * k, g.z + cos(a + q) * k, 0.3) && !near(g.x + sin(a + q) * k, g.z + cos(a + q) * k, 0.3);
+        if (!ok) continue;
+        if (!o.flee) F.onScare?.(o, b.k);
+        o.flee = { x: o.flee ? o.flee.x : o.x, z: o.flee ? o.flee.z : o.z, t: 5 };
+        o.x = x;
+        o.z = z;
+        return;
+      }
+    o.stare = { x: b.x, z: b.z, t: 1.2 };
+  }
   const wake = (o) => {
     if (o.lv == null) {
       const q = ground(o.x, o.z),
@@ -356,6 +400,9 @@ export function makeFolk(scene, P, items, graph) {
     posts,
     games,
     onSalute: null,
+    onScare: null,
+    scary: [], // set by life.js: {x, y, z, k} of every leopard and crocodile
+    scenes: going,
     all: list,
     alarm(who, x, z) {
       for (const o of F.list) {
@@ -392,6 +439,7 @@ export function makeFolk(scene, P, items, graph) {
       const cx = cam.position.x,
         cz = cam.position.z,
         up = cam.position.y - ground(cx, cz) > 260;
+      going.tick(dt, cam);
       for (const o of list) {
         const d0 = hypot(o.x - cx, o.z - cz);
         let far = up || d0 > (o.prof ? 90 : o.lv == null ? SEE : 115);
@@ -424,6 +472,7 @@ export function makeFolk(scene, P, items, graph) {
         }
         if (o.g.visible === far) show(o, !far);
         if (far) continue;
+        if (F.scary.length || o.flee) dread(o, F.scary, o.g.position);
         const p = o.p,
           g = p.g.position,
           D_ = hypot(g.x - cx, g.y + 1 - cam.position.y, g.z - cz);
@@ -438,7 +487,7 @@ export function makeFolk(scene, P, items, graph) {
         let yaw = o.yaw,
           v = 0;
         if (b > 0.12) {
-          v = min(1.3, b * 2 + 0.25);
+          v = min(o.flee ? 5 : o.pace || 1.3, b * 2 + 0.25);
           const k = min(1, (v * d_) / b);
           g.x += bx * k;
           g.z += bz * k;
@@ -500,12 +549,18 @@ export function makeFolk(scene, P, items, graph) {
           fl = o.lv != null ? (x, z) => floorAt(x, z, g.y, true) : (x, z) => ground(x, z) + L;
         watch(p, abs(lx) < 2 ? lx : 0, ln, d_);
         if (o.seat) {
-          const w = (o.law && seen && you < 3.4) || (o.stare && o.law) || b > 0.2 || o.sal > 0 ? 0 : 1;
+          const w = o.flee || (o.law && seen && you < 3.4) || (o.stare && o.law) || b > 0.2 || o.sal > 0 ? 0 : 1;
           o.k += (w - o.k) * min(1, d_ * (w ? 1.6 : 4));
         }
         if (D_ < 90 || b > 0.1) gait(p, g.x, g.y, g.z, p.g.rotation.y, d_, t, { lock: D_ < 34, floor: D_ < 34 ? fl : null });
         else continue;
         const still = b < 0.15;
+        if (o.act && !o.flee && !(o.tk > 0.3)) {
+          if (o.seat && o.k > 0.01 && still) rest(o, p);
+          o.act(p, t, o);
+          if (o.tk > 0.02 && still) over(p, min(1, o.tk), () => chat(p, t * 1.35));
+          continue;
+        }
         if (o.kind === 'guard') {
           o.sal = (o.sal || 0) - d_;
           const s = ss(0, 0.25, 2.1 - o.sal) * ss(0, 0.3, o.sal);
@@ -529,14 +584,8 @@ export function makeFolk(scene, P, items, graph) {
           }
         } else if (o.lv == null && !o.seat && o.kind === 'chat' && shelter(p, wet));
         else if (still) {
-          if (o.seat) {
-            if (o.k > 0.01)
-              over(p, ss(0, 1, o.k), () => {
-                const y = p.st;
-                sit(p, { seat: o.seat, foot: 0.41, lean: 0.04 + 0.05 * sin(o.seed), open: 0.1, look: y.y, nod: y.p });
-                p.b.hips.position.z -= 0.4 / p.g.scale.x;
-              });
-          } else if (p.way) carry(p);
+          if (o.seat) rest(o, p);
+          else if (p.way) carry(p);
           else if (o.turn === 1 && !p.o.f && !(o.me > 0.4)) over(p, 1 - min(1, o.me * 2.5), () => crossed(p));
           if (o.me > 0.05 && !o.stare) over(p, o.me, () => chat(p, t));
         }
@@ -545,6 +594,14 @@ export function makeFolk(scene, P, items, graph) {
       for (const g of games) play(g, dt, t, cam, up);
     },
   };
+  function rest(o, p) {
+    if (o.k > 0.01)
+      over(p, ss(0, 1, o.k), () => {
+        const y = p.st;
+        sit(p, { seat: o.seat, foot: 0.41, lean: 0.04 + 0.05 * sin(o.seed), open: 0.1, look: y.y, nod: y.p });
+        p.b.hips.position.z -= 0.4 / p.g.scale.x;
+      });
+  }
   // one is It and runs after the nearest; a touch swaps. They wave at you, and keep well away from trouble
   function play(g, dt, t, cam, up) {
     const D0 = hypot(g.x - cam.position.x, g.z - cam.position.z),

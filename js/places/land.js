@@ -1778,6 +1778,45 @@ function hallDetail(F) {
       F.box(14.66, T0 + t, ST + 1.48, 0.12, 0.07, 0.06, '#333');
     }
   });
+  F.unsure(
+    'Graduation: white kurta and stole are reported in the press since 2019. The colour of the stole, the table and the flowers are guesses',
+    9,
+    T0 + 6,
+    ST + 1.7,
+  );
+  // graduation day: a long table with a cloth, chairs behind it, flowers along the edge of the stage
+  F.box(6.75, T0, ST, 0.7, 0.76, 8.6, '#7a1f24', { k: 'cloth', solid: true, no: 'd' });
+  F.box(6.75, T0, ST + 0.76, 0.78, 0.025, 8.7, '#efe9da', { k: 'cloth' });
+  for (const t of [-3, -1.5, 0, 1.5, 3]) {
+    F.box(5.35, T0 + t, ST + 0.38, 0.46, 0.07, 0.48, '#3a2416', { k: 'wood' });
+    F.box(5.1, T0 + t, ST + 0.45, 0.06, 0.62, 0.48, RED, { k: 'cloth', no: 'd' });
+    F.detail(() => {
+      for (const [a, b] of [
+        [-0.2, -0.2],
+        [-0.2, 0.2],
+        [0.2, -0.2],
+        [0.2, 0.2],
+      ])
+        F.box(5.35 + a, T0 + t + b, ST, 0.04, 0.38, 0.04, '#3a2416', { no: 'ud' });
+    });
+  }
+  F.detail(() => {
+    // marigolds and roses in strings, low enough to see over
+    for (let i = 0; i < 96; i++)
+      F.box(
+        16.72 + (i % 2) * 0.1,
+        T0 - 9.5 + i * 0.2,
+        ST,
+        0.13,
+        0.1 + (i % 3) * 0.02,
+        0.13,
+        ['#e8962a', '#f2b430', '#e07a1f', '#b3262a'][(i >> 2) % 4],
+        {
+          no: 'd',
+          rot: i * 37,
+        },
+      );
+  });
   F.sign('IIT\nBOMBAY', 13.89, T0 - 5.2, ST + 0.5, 0.42, 0.38, 'E', { bg: '#9a5a2c', fg: '#fbfaf3', board: false });
   for (const g of [-1, 1]) F.sign('IIT BOMBAY', 17.17, T0 + g * 13.2, 3.1, 2.4, 0.5, 'E', { bg: BLK, fg: '#eeeeea', board: false });
   // hall lights, ducts, wall fans
@@ -1804,7 +1843,8 @@ function hallDetail(F) {
         }
   });
   for (const t of [-9, 10]) F.box(36, T0 + t, 7.05, 29, 0.36, 0.36, '#a8977a', { k: 5, no: 'u' });
-  for (const s of [5, 9, 13]) for (const t of [-8, 0, 8]) F.glow(s, T0 + t, ST + 4, 7, 0.5);
+  for (const s of [5, 9, 13]) for (const t of [-8, 0, 8]) F.glow(s, T0 + t, ST + 4, 8, 1);
+  for (const t of [-5, 0, 5]) F.glow(12, T0 + t, ST + 3, 7, 0.9);
   for (const t of [-6, 0, 6]) F.box(15.6, T0 + t, 7.3, 0.3, 0.3, 1.6, '#222', { k: 5, cb: '#ffe2b0' });
 }
 // 1,518 red seats: 25 rows in four blocks, each block turned so that it looks at the stage
@@ -1860,31 +1900,27 @@ function chairs(F, side) {
     }
   });
 }
+// for js/scenes.js: places in the hall. s runs from the back of the stage to the audience, t across
+export const hall = {
+  mid: T0,
+  stage: ST,
+  y: (h) => CY + h,
+  at: (s, t) => at(CO, s, t),
+  // row r, block b (-6 or 6 degrees off the middle), c seats from the middle of the block: s, t and the height of its floor
+  seat(r, b, c) {
+    const flat = r < FLAT,
+      am = (flat ? A0 + r * RUN : A1 + (r - FLAT) * RUN) + 0.52,
+      f = b * RAD,
+      n = Math.floor((2 * (am * tan(AC) - 0.62)) / 0.57),
+      w = (2 * (am * tan(AC) - 0.62)) / n,
+      o = (Math.round(c + (n - 1) / 2) - (n - 1) / 2) * w;
+    return [Q + am * cos(f) - sin(f) * o, T0 + am * sin(f) + cos(f) * o, flat ? H0 : rowY(r - FLAT + 1)];
+  },
+};
 function hallPeople(F) {
-  const hub = [12.6, T0 + 1];
-  F.person(12.6, T0 - 0.2, ST, 90, 'g', {
-    hub,
-    say: [
-      'Phir se, top se! Aur is baar villain left se aayega. Doosra wala left. || From the top! And this time the villain enters from the left. Your other left.',
-      '@paf PAF teen din mein hai aur hero abhi bhi workshop mein hai. || PAF is in three days and the hero is still in the workshop.',
-    ],
-  });
-  F.person(13.2, T0 + 1.9, ST, 200, 'b', {
-    hub,
-    say: [
-      'Mera ek hi dialogue hai. Ek mahine se practice kar raha hoon. "Chai?" || I have one line in this play. I have practised it for a month. It is "Chai?"',
-      'Yeh stage meri wing se bada hai. Act two mein main pedh bhi hoon. || The stage is bigger than my hostel wing. In act two I am also a tree.',
-    ],
-  });
-  F.person(20.35, T0 - 3.3, H0, 270, 'q', {
-    say: [
-      'Zor se! Aakhri row ne ticket nahi li, par sunna unhe bhi hai. || Louder! The last row paid nothing, but they still want to hear you.',
-      'Bahut achha. Ab phir se, jaise kal raat aap soye the. || Lovely. Now again, but as if you had slept last night.',
-    ],
-  });
   F.person(65.4, -5, FY, 60, 'b', {
     say: [
-      'Convocation ke din: gown, mummy-papa, aath sau photo. Paani saath laana. || Convocation day: robes, parents, eight hundred photographs. Bring water.',
+      'Convocation ke din: safed kurta, uttariya, mummy-papa, aath sau photo. Paani saath laana. || Convocation day: white kurta, stole, parents, eight hundred photographs. Bring water.',
       'Teen bade darwaze saamne hain. Seats laal hain, poori chaudah sau. Ek guest lecture mein gini thi. || The three big doors are at the front. The seats are red, all fourteen hundred. I counted during a guest lecture.',
     ],
   });

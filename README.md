@@ -28,6 +28,9 @@ The camera behind you is a boom tested against walls and ground every frame (`js
 | E next to a person | Talk. Tap a question (or press 1 to 3), or type one. Ask the way to any place on the map and the route is drawn on the road |
 | W, S, Shift | On a mount: go, brake, speed. In a tree: up, down. In the lake: swim, front crawl |
 | F, or the fist button | Punch, on foot. Keep pressing for a combination, or hit while running. People reel, fall, flee or hit back |
+| Space, or the arrow button | Jump, also on a cycle, a scooter and most animals |
+| 1 to 5 | Walk, cycle, tum-tum, drone, map |
+| Mouse | Looks around, no button held. Click once to keep it in the game, Esc lets go and opens the menu |
 | `moodi` | Cheat code: the Mood Indigo guest list turns up. Type it again to send them off. On a phone, go to Map and type it in the search box |
 
 Solid things are circles and boxes in one grid (`js/solid.js`). Everything that moves is listed there again each frame, so people, animals and vehicles bump into you and each other. Shrubs, flower beds and small signs are left passable on purpose.
@@ -55,6 +58,9 @@ Solid things are circles and boxes in one grid (`js/solid.js`). Everything that 
   - `street.js`: the campus gates, the motto arch, sign boards
 - `js/cars.js`: cars, vans and trucks: how they are built and how they drive
 - `js/unsure.js`: the "Not verified" notes and the list of them under (i)
+- `js/scenes.js`: what people are busy with: the graduation, photographs, dance, football, cricket, the guitar
+- `js/tour.js`: the first-visit tour
+- `js/missions.js`: the 8:30 dash and Proxy for Gau Mata, the attendance sheet in LA 002 and the line that leads to it
 - `js/talk.js`, `js/voices.js`: talking to people, and what they say
 - `js/props.js`: benches, bus shelters, cycles, cars, power lines, metro, pipelines
 - `js/solid.js`: what is solid, and how far away its edge is
@@ -75,7 +81,7 @@ Solid things are circles and boxes in one grid (`js/solid.js`). Everything that 
 - `js/motion.js`: walking and running with planted feet, arms and hands, cycling, sitting, four-legged gaits
 - `js/views.js`: cameras
 - `js/post.js`: ambient shadow, bloom, sun shafts, film colour
-- `js/main.js`: search, labels, directions, modes, the 8:30 dash
+- `js/main.js`: search, labels, directions, modes
 - `data/`, `tex/`: the campus, already processed
 - `tests/`: `check.mjs` (quick, no browser) and `run.mjs` (tries the map in Chrome)
 - `tools/bake.mjs`: saves the daylight again. The Python scripts in `tools/` made the data and are kept for reference. They expect their inputs in sibling folders, so they will not run as they are. `tools/streets.py` holds the measured road widths, footpaths, kerbs, markings and fences and writes them into `data/roads.json`. The exception is `tools/sculpt/`, which makes the people and animals in `data/bodies.json` and needs numpy, scipy and numba. From that folder: `python3 build_h.py`, `python3 beast.py`, then `python3 packup.py ../../data/bodies.json`, and put the new file size in `FILES` in `js/core.js`

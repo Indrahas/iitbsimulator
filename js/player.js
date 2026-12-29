@@ -4,7 +4,7 @@ import { D, U, ground, buildingAt, lakeAt, X0, X1, Z0, Z1 } from './core.js';
 import { person as body, bodyMat } from './bodies.js';
 import { gait, ride, umbrella, watch, ss, mix, clamp } from './motion.js';
 import { shuffle, FALL, UP } from './fists.js';
-import { scoot, astride, swim, climb, perch, fall, vault } from './moves.js';
+import { scoot, astride, swim, climb, perch, fall, vault, spring, over as onto } from './moves.js';
 import { lit, rideOf, scooterOf, brolly } from './cast.js';
 import { canter } from './beasts.js';
 import { circle, each, gap, hit, near, movers } from './solid.js';
@@ -52,6 +52,7 @@ const KIND = {
     up: 2,
     down: 2.4,
     room: 0.95,
+    indoor: 0.42, // she fits through doors and climbs stairs
     ends: [0.85, 0.1, -0.62],
     r: 0.3,
     eye: 2.12,
@@ -114,11 +115,11 @@ const KIND = {
     tuck: [0.36, -0.12],
   },
   croc: {
-    top: 2.1,
-    run: 5.4,
-    turn: 1.5,
-    up: 1.2,
-    down: 1,
+    top: 3.2,
+    run: 7.5,
+    turn: 2.3,
+    up: 1.8,
+    down: 1.2,
     room: 0.9,
     ends: [0.95, 0, -0.95],
     r: 0.3,
@@ -217,7 +218,14 @@ export function makePlayer(scene, { trees, parked, lake }) {
       const q = poolShut(P, x, z);
       if (q != null) return q || edge(x, z);
       const K = P.on?.K;
-      if (edge(x, z) || (K ? buildingAt(x, z) || solidAt(x, z, P.y) : solidAt(x, z, P.wet || P.air || P.tree ? null : P.y))) return true;
+      // whatever floats has the lake bed far below it: that is no ledge
+      if (
+        edge(x, z) ||
+        (K
+          ? (buildingAt(x, z) && !(K.indoor && buildingAt(x, z).open)) || solidAt(x, z, K.wet ? null : P.y)
+          : solidAt(x, z, P.wet || P.air || P.tree ? null : P.y))
+      )
+        return true;
       if (!K) return false;
       const w = lakeAt(x, z),
         d = w ? w.lvl - ground(x, z) - 0.16 : -1;
@@ -225,6 +233,7 @@ export function makePlayer(scene, { trees, parked, lake }) {
     },
     open = (x, z, r) => count(shut, x, z, r); // walkers may go into the water, wheels and hooves may not
   const reset = () => {
+    P.up = P.vy = 0;
     P.tree = P.air = P.ko = null;
     P.wet = false;
     P.v = 0;
@@ -320,8 +329,31 @@ export function makePlayer(scene, { trees, parked, lake }) {
   const floorP = (x, z) => floorAt(x, z, P.y),
     tread = (x, z) => floorAt(x, z, P.y, true);
   P.tread = tread;
+  // ---- jumping. The feet leave the ground, but P.y stays on it, so walls, steps and people count as before
+  const HOP = { foot: 4.7, cycle: 2.9, scooter: 2.5, cow: 2.9, dog: 4, leopard: 5.8 };
+  P.up = P.vy = 0;
+  P.hop = () => {
+    if (P.up > 0 || P.air || P.tree || P.ko || P.wet || P.fight?.busy) return false;
+    const v = HOP[P.on ? P.on.k : 'foot'];
+    if (!v) return false;
+    P.vy = v;
+    P.up = 0.001;
+    P.hopT = 0;
+    return true;
+  };
+  const hopping = (dt) => {
+    P.land = max(0, (P.land || 0) - dt * 5);
+    if (!P.up) return;
+    P.hopT += dt;
+    P.vy -= 11.5 * dt;
+    P.up += P.vy * dt;
+    if (P.up <= 0) {
+      P.up = P.vy = 0;
+      P.land = 1;
+    }
+  };
   P.show = () => {
-    G.position.set(P.x, P.y, P.z);
+    G.position.set(P.x, P.y + P.up, P.z);
     G.rotation.set(P.on ? P.pitch || 0 : 0, P.yaw, 0);
   };
   P.hide = (v) => {
@@ -378,7 +410,7 @@ export function makePlayer(scene, { trees, parked, lake }) {
       E = M ? M.K.ends : FOOT,
       s = sin(P.yaw),
       c = cos(P.yaw),
-      R = M ? M.K.room : P.wet ? 0.5 : inPlace(P.x, P.z) ? 0.34 : 0.55;
+      R = M ? (M.K.indoor && inPlace(P.x, P.z) ? M.K.indoor : M.K.room) : P.wet ? 0.5 : inPlace(P.x, P.z) ? 0.34 : 0.55;
     let imp = 0;
     for (const e of E) {
       const go = (q) => {
@@ -398,7 +430,9 @@ export function makePlayer(scene, { trees, parked, lake }) {
         }
         imp = max(imp, -(hx * s + hz * c) * (q.v ? 1 - min(1, (max(0, q.s * s + q.c * c) * q.v) / max(0.5, P.v)) : 1));
       };
-      each(P.x, P.z, go, P.y);
+      // on a stair her front hooves are higher than her back ones
+      const up = M && M.K.indoor && inPlace(P.x, P.z);
+      each(P.x, P.z, go, up ? floorAt(P.x + s * e, P.z + c * e, floorAt(P.x + s * e * 0.5, P.z + c * e * 0.5, P.y)) : P.y);
       for (const q of movers) if (q.o !== P && abs(q.x - P.x) < 9 && abs(q.z - P.z) < 9 && !(abs(q.y - P.y) > 1.7)) go(q);
     }
     if (imp > 0.12) P.v *= 1 - min(1, imp * 1.15) * min(1, dt * (M ? 16 : 8));
@@ -550,7 +584,7 @@ export function makePlayer(scene, { trees, parked, lake }) {
     } else {
       M.a.rid = false;
       scene.add(M.a.g);
-      M.a.g.position.set(x, M.k === 'croc' ? P.y : ground(x, z), z);
+      M.a.g.position.set(x, M.k === 'croc' || (K.indoor && inPlace(x, z)) ? P.y : ground(x, z), z);
       M.a.g.rotation.set(0, yaw, 0);
       M.a.settle(x, z, yaw);
     }
@@ -929,7 +963,7 @@ export function makePlayer(scene, { trees, parked, lake }) {
       (top * (m > 0.08 ? m : 0) - P.v) *
       min(1, dt * (M ? (m > 0.08 ? K.up : brake ? 3.4 : K.down) : wet ? 1.5 : m <= 0.08 ? 7 : P.v > 1.6 ? 3.6 : 6.5));
     if (m <= 0.08 && !wet) P.v = max(0, P.v - dt * (M ? 0.8 : 1.6));
-    const r = M ? K.room : wet ? 0.5 : inPlace(P.x, P.z) ? 0.34 : 0.55,
+    const r = M ? (K.indoor && inPlace(P.x, P.z) ? K.indoor : K.room) : wet ? 0.5 : inPlace(P.x, P.z) ? 0.34 : 0.55,
       s = P.v * dt;
     if (P.v > 0.02) {
       const R0 = open(P.x, P.z, r);
@@ -954,6 +988,8 @@ export function makePlayer(scene, { trees, parked, lake }) {
       fl = floorP(P.x, P.z),
       gy = M && K.wet ? (lk ? lk.lvl - 0.02 : P.y) : wet && lk ? lk.lvl - 1.42 : fl;
     P.y += (gy - P.y) * min(1, dt * (wet ? 6 : 14));
+    if (wet || (M && K.wet)) P.up = P.vy = 0;
+    else hopping(dt);
     if (M) {
       const e = 0.6,
         pi = K.wet
@@ -1045,7 +1081,10 @@ export function makePlayer(scene, { trees, parked, lake }) {
       }
       P.fight && (P.fight.Y.legs = st);
       watch(pp, P.idle > 2.5 && !B ? 0.7 * sin(P.t * 0.43) * sin(P.t * 0.17 + 1) : (P.lean || 0) * -1.6, 0, dt);
-      if (st) shuffle(pp, P.x, P.y, P.z, P.yaw, dt, { floor: tread });
+      if (P.up > 0) {
+        P.ph = gait(pp, P.x, P.y + P.up, P.z, P.yaw, dt, P.t, { floor: (x, z) => tread(x, z) + P.up, straps: !um.visible }).u * TAU + 1.57;
+        onto(pp, ss(0, 0.1, P.hopT), () => spring(pp, P.vy / 4.7, min(1, P.v / 4)));
+      } else if (st) shuffle(pp, P.x, P.y, P.z, P.yaw, dt, { floor: tread });
       else P.ph = gait(pp, P.x, P.y, P.z, P.yaw, dt, P.t, { floor: tread, straps: !um.visible && !B }).u * TAU + 1.57;
       if (B) P.fight.pose(dt);
       if (um.visible) {
@@ -1053,8 +1092,14 @@ export function makePlayer(scene, { trees, parked, lake }) {
         um.position.y = pp.b.hips.position.y - 0.93;
       }
       P.eyeY = P.y + 1.6;
-      P.amp = min(1, P.v / 2.4);
+      P.amp = P.up ? 0 : min(1, P.v / 2.4);
+      if (P.land > 0 && !P.up && !B) {
+        const q = 0.09 * sin(PI * P.land); // knees give a little on landing
+        pp.g.position.y = -q * 0.35;
+        P.eyeY -= q;
+      }
     }
+    if (P.up) P.eyeY += P.up;
     blend(dt);
     if (!P.fp && m > 0.08 && performance.now() - P.free > 1300) {
       const d = wrap(P.yaw - P.cy);
@@ -1080,7 +1125,11 @@ export function makePlayer(scene, { trees, parked, lake }) {
   P.focus = (o) =>
     P.tree
       ? o.set(eye.x, eye.y - 0.25, eye.z)
-      : o.set(P.x, P.y + (P.on ? max(0.9, P.on.K.eye - 0.15) : P.wet ? 1.55 : P.ko ? 1.45 - 0.75 * (P.ko.low || 0) : 1.45), P.z);
+      : o.set(
+          P.x,
+          P.y + (P.on ? max(0.9, P.on.K.eye - 0.15) : P.wet ? 1.55 : P.ko ? 1.45 - 0.75 * (P.ko.low || 0) : 1.45) + P.up * 0.6,
+          P.z,
+        );
   // ---- what is within reach right now? {t: what to say, go: what happens}
   P.offer = (life) => {
     if (P.air || P.ko) return null;

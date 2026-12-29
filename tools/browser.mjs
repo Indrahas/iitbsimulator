@@ -114,7 +114,7 @@ export async function open(url, { width = 1280, height = 800, phone = false } = 
     if (!ready) throw new Error('The map did not load within 60 seconds. ' + errors.join('\n'));
     const shot = async (file) =>
       fs.writeFileSync(file, Buffer.from((await send('Page.captureScreenshot', { format: 'jpeg', quality: 85 })).result.data, 'base64'));
-    return { run, shot, errors, close };
+    return { run, shot, send, errors, close };
   } catch (e) {
     await close();
     throw e;

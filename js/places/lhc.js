@@ -3516,8 +3516,41 @@ const laHall = (m, up) => (F) => {
   });
   if (m > 0 && !up)
     F.unsure('LA 002 is built after LA 202, which is filmed; no film shows LA 002 by its plate', ...M(...AP(26, 0)), P1 + 1.5);
+  if (!up && m > 0) F.unsure('Attendance sheet: by row 3 as an IITB student told us, its look is made up', ...M(51.4, 17.1), G + 2.3);
   if (!up) F.unsure('Place of the hall in the building measured from film and roof picture, about 2 m', ...M(48, 18), G + 1.6);
 };
+
+// for js/missions.js: the attendance sheet on the side wall of LA 002 beside row 3, and the ways to it from the two west gates.
+// The sheet itself is made up. up: how far from the sheet the stair, the upper door and the aisle still are
+export const LA002 = (() => {
+  const M = (u, w) => map(...MX(1)(u, w)),
+    st = (p, q) => M(28.2 + 0.871 * p + 0.49 * q, 9.4 - 0.49 * p + 0.871 * q), // along the blue stair
+    A = (r, t) => M(...AP(r, t)),
+    foot = [],
+    // foyer, stair, along the back wall, door, down the aisle, round the end of the stand
+    tail = [st(-1, 1.25), st(8.4, 1.25), A(29, -15.5), A(26, -15.5), A(10.4, -15.5), A(10.1, -26), M(50.75, 19.4), M(50.6, 17.2)],
+    len = (P) => P.reduce((s, p, i) => (i ? s + hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0), 0),
+    s = M(51.58, 17.1);
+  foot.push(
+    [
+      [434.7, 247.8],
+      [437.1, 262.8],
+      [447.3, 271.5],
+      [450.3, 271.5],
+    ],
+    [
+      [438, 306.3],
+      [438, 281.1],
+      [448.2, 271.5],
+      [450.3, 271.5],
+    ],
+  );
+  return {
+    sheet: { x: s[0], z: s[1], y: Y + G2, yaw: ((TURN - 90) * PI) / 180 },
+    ways: foot.map((f) => [...f, ...tail]),
+    up: { stair: len(tail) - 0.5, door: len(tail.slice(1)), aisle: len(tail.slice(3)) },
+  };
+})();
 
 export default {
   pads: [

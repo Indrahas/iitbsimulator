@@ -10,7 +10,7 @@ import { makeViews, roofAt } from './views.js';
 import { makeGraph, makeLife, WILD } from './life.js';
 import { makePlayer } from './player.js';
 import { circle } from './solid.js';
-import { PLACES, ARRIVE, blockAt, inPlace, daylight } from './inside.js';
+import { PLACES, ARRIVE, blockAt, inPlace, daylight, floorAt } from './inside.js';
 let sky_ = null;
 import { tickPlaces } from './kit.js';
 import * as doubt from './unsure.js';
@@ -22,6 +22,8 @@ import { makeFight } from './fight.js';
 import { makeFolk } from './folk.js';
 import { makeProfs } from './profs.js';
 import { makeTalk } from './talk.js';
+import { makeTour, toured } from './tour.js';
+import { makeMissions } from './missions.js';
 const $ = (i) => document.getElementById(i),
   esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const CAT = {
@@ -73,7 +75,7 @@ const NOTE = {
   'Nandan Nilekani Main Building': 'The long white block at the head of the lawns. Named after alumnus Nandan Nilekani.',
   'Convocation Hall': 'दीक्षांत सभागृह. Look for the folded, zigzag canopy that runs around it.',
   'Central Library': 'Known by its patterned concrete screens, which keep the sun off the books.',
-  'Lecture Hall Complex 1 & 2': 'Finish line of the 8:30 dash.',
+  'Lecture Hall Complex 1 & 2': 'Five big halls round a food court.',
   'Victor Menezes Convention Centre': 'Auditorium, seminar room and lecture halls under one roof.',
   'Sameer Hill': 'The classic view: the whole campus, Powai Lake and the Hiranandani skyline.',
   'Powai Lake': 'The campus runs along its northern and eastern shore. Watch for mugger crocodiles.',
@@ -103,9 +105,9 @@ let sel = null,
   boards,
   route = null,
   q = mobile ? 0 : 2,
-  dash = null,
+  quest = null, // the missions: js/missions.js
   drag = null;
-const lens = { map: 0, walk: 0, cycle: 1, ride: 0 },
+const lens = { map: 0, walk: 1, cycle: 1, ride: 0 },
   D3 = { p: new THREE.Vector3(), yaw: 0, pitch: 0.3 }; // which of its two views each mode is in
 const low = () => mode === 'walk' || mode === 'cycle' || mode === 'ride',
   foot = () => mode === 'walk' || mode === 'cycle';
@@ -264,7 +266,7 @@ function focus(it) {
 }
 // ---- selection
 function select(it, b, quiet) {
-  if (route && !dash && mode === 'map') clearRoute();
+  if (route && !quest?.on && mode === 'map') clearRoute();
   sel = it || null;
   const gid = it?.gid ?? b?.gid ?? -1;
   U.uSel.value = gid;
@@ -568,65 +570,110 @@ const SAY = {
     ['Map', 'The whole campus as a model. Drag to move, right-drag to turn, scroll to zoom.', 'One finger to move, two to turn and zoom.'],
     ['Map, from above', 'A flat plan with north up. Drag to move, scroll to zoom.', 'Drag to move, pinch to zoom.'],
   ],
-  drone: [
-    [
-      'Drone',
-      'Free flight. W A S D to fly, E and Q for up and down, drag to look, Shift for speed. It will not go through roofs or walls.',
-      'Stick to fly, arrows for up and down, drag to look.',
-    ],
-  ],
+  drone: [['Drone', 'W A S D to fly, E and Q for up and down, Shift for speed.', 'Stick to fly, arrows for up and down.']],
   walk: [
-    [
-      'Walk, through your eyes',
-      'Eye level, 1.6 m up. W A S D to move, drag or arrow keys to look, Shift to run, F to punch.',
-      'Stick to walk, drag to look around.',
-    ],
-    [
-      'Walk, from behind',
-      'You can see yourself. The camera swings round walls, and steps into your eyes in tight spots.',
-      'Stick to walk, drag to look around.',
-    ],
+    ['Through your eyes', 'V takes you back behind yourself.', 'Slide to look around.'],
+    ['From behind', 'V looks through your own eyes.', 'Slide to look around.'],
   ],
   cycle: [
-    [
-      'Cycle, through your eyes',
-      'You go where you look. W to pedal, A and D or drag to steer, Shift to sprint.',
-      'Stick to pedal, drag to steer.',
-    ],
-    ['Cycle, from behind', 'W to pedal, A and D to steer, Shift to sprint. The camera swings round walls.', 'Stick to pedal and steer.'],
+    ['Cycle, through your eyes', 'W to pedal, the mouse or A and D to steer, Shift to sprint.', 'Stick to pedal, slide to steer.'],
+    ['Cycle', 'W to pedal, A and D to steer, Shift to sprint.', 'Stick to pedal and steer.'],
   ],
   ride: [
-    ['Tum-tum, from your seat', 'Sit back, it does its round by itself. Drag to look out.', 'Drag to look out.'],
-    ['Tum-tum, from outside', 'Follow the shuttle on its round. Drag to look, scroll to move closer.', 'Drag to look around.'],
+    ['Tum-tum', 'Sit back, it does its round by itself. E to get off.', 'Sit back, it does its round by itself.'],
+    ['Tum-tum, from outside', 'Scroll to move closer. E to get off.', 'Slide to look around.'],
   ],
 };
 const RIDE = {
   car: ['Car', 'W to go, S brakes and then reverses, A and D steer, Space is the hand brake, Shift for full throttle.'],
-  scooter: ['Scooter', 'W is the throttle, S brakes, A and D or drag to steer, Shift for full speed.'],
-  cow: ['Cow', 'W to amble, Shift to make it gallop, A and D or drag to steer.'],
-  dog: ['Dog', 'W to go, Shift to run, A and D or drag to steer. Mind your feet.'],
-  leopard: ['Leopard', 'W to go, Shift for the fastest legs on campus, A and D or drag to steer.'],
-  croc: ['Crocodile', 'W to swim, Shift to go faster, A and D or drag to steer. It stays in the lake.'],
+  scooter: ['Scooter', 'W is the throttle, S brakes, A and D or the mouse to steer, Shift for full speed.'],
+  cow: ['Cow', 'W to amble, Shift to make it gallop, A and D or the mouse to steer.'],
+  dog: ['Dog', 'W to go, Shift to run, A and D or the mouse to steer. Mind your feet.'],
+  leopard: ['Leopard', 'W to go, Shift for the fastest legs on campus, A and D or the mouse to steer.'],
+  croc: ['Crocodile', 'W to swim, Shift to go faster, A and D or the mouse to steer. It stays in the lake.'],
 };
 function dock() {
   for (const b of $('modes').children) {
     b.setAttribute('aria-pressed', b.dataset.m === mode);
-    if (b.dataset.m === 'cycle') b.textContent = RIDE[P?.on?.k]?.[0] || 'Cycle';
+    if (b.dataset.m === 'cycle') b.querySelector('span').textContent = RIDE[P?.on?.k]?.[0] || 'Cycle';
   }
   const L = LENS[mode];
-  $('lens').hidden = !L;
+  $('lens').parentNode.hidden = !L;
   if (L)
     [...$('lens').children].forEach((b, i) => {
       b.textContent = L[i];
       b.setAttribute('aria-pressed', i === lens[mode]);
     });
-  document.body.classList.toggle('moving', mode !== 'map');
+  const c = document.body.classList;
+  c.toggle('moving', mode !== 'map');
+  c.toggle('ride', mode === 'ride');
+  c.toggle('drone', mode === 'drone');
   $('mini').hidden = mode === 'map';
   $('stick').hidden = !(mobile && (foot() || mode === 'drone'));
   $('alt').hidden = !(mobile && mode === 'drone');
-  $('fist').hidden = !(mobile && mode === 'walk');
+  thumbs();
+}
+// the round buttons under the right thumb: only those that would do something right now
+function thumbs() {
+  const k = P?.on?.k;
+  $('fist').hidden = !(mobile && mode === 'walk' && !P.wet && !P.tree);
+  $('jump').hidden = !(mobile && foot() && !P.wet && !P.tree && k !== 'car' && k !== 'croc');
+}
+// ---- the menu, and who has the mouse. Click once and the mouse turns your head; Esc gives it back
+const menuOpen = () => !$('menu').hidden,
+  did = { turned: 0, walked: 0, jumped: 0, acted: 0, menu: 0 };
+let tour = null,
+  back = null, // where you stood before you opened the map
+  noLock = false,
+  letGo_ = false, // we released the mouse ourselves, so no menu
+  shutAt = -1e9,
+  edgeX = 0;
+const locked = () => document.pointerLockElement === $('view');
+function grab() {
+  if (mobile || mode === 'map' || menuOpen() || talk?.on || locked() || !$('view').requestPointerLock) return;
+  try {
+    $('view')
+      .requestPointerLock()
+      ?.catch?.((e) => (noLock = noLock || e.name === 'SecurityError' || e.name === 'NotSupportedError'));
+  } catch {
+    noLock = true;
+  }
+}
+function release() {
+  if (!locked()) return;
+  letGo_ = true;
+  document.exitPointerLock();
+}
+function menu(on) {
+  if (on === menuOpen()) return;
+  $('menu').hidden = !on;
+  $('menub').setAttribute('aria-expanded', on);
+  if (on) {
+    did.menu++;
+    keys.clear();
+    release();
+    $('menu').scrollTop = 0;
+  } else shutAt = performance.now();
+}
+function turn(dx, dy, k) {
+  if (mode === 'drone') {
+    D3.yaw -= dx * k;
+    D3.pitch = Math.max(-0.9, Math.min(1.5, D3.pitch + dy * k * 0.85));
+  } else {
+    const e = low() && !lens[mode];
+    P.cy -= dx * k;
+    P.cp = Math.max(e ? -1.25 : -0.25, Math.min(e ? 1.3 : 1.15, P.cp + dy * k * 0.85));
+  }
+  did.turned += Math.abs(dx * k) + Math.abs(dy * k);
+  P.free = performance.now();
+}
+function jump() {
+  if (!foot() || talk?.on) return;
+  if (P.tree) return act();
+  if (P.hop()) did.jumped++;
 }
 function say() {
+  if (tour?.on && foot()) return;
   const r = foot() && RIDE[P.on?.k];
   if (r) {
     toast(
@@ -693,19 +740,23 @@ function setMode(m, at, face) {
     return;
   }
   if (P.on && (at || m !== 'cycle')) P.leave();
+  if (m === 'map' && foot()) back = P.tree || P.wet || P.ko || P.air ? null : { x: P.x, z: P.z, y: P.y, yaw: P.cy };
   const was = mode,
     a = ctl.target;
   if (was === 'map' && m !== 'map') savedCam = [a.clone(), cam.position.clone()];
-  if (dash && m !== 'cycle' && m !== 'walk') endDash();
+  if (quest?.on && m !== 'cycle' && m !== 'walk' && !(m === 'map' && quest.on.k === 'cow')) quest.end(); // the cow can wait while you look at the map
   const from = was === 'ride' ? bus.g.position : was === 'drone' ? D3.p : was === 'map' ? a : P.g.position,
     yaw = was === 'map' ? Math.atan2(a.x - cam.position.x, a.z - cam.position.z) : was === 'drone' ? D3.yaw : P.cy;
   mode = m;
   fly = null;
   ctl.enabled = m === 'map';
-  if (m !== was) V.from(was === 'map' ? 1500 : 900);
+  if (m !== was) V.from(was === 'map' ? 1100 : 700);
+  if (m === 'map') release();
   const door = at && m === 'walk' && face !== null && ARRIVE.find((q) => q.name === at.n);
   if (door) {
     P.place(door.x, door.z, null, door);
+  } else if (was === 'map' && foot() && !at && back && Math.hypot(back.x - a.x, back.z - a.z) < 60) {
+    P.place(back.x, back.z, null, back); // the map was only a glance: carry on where you stood
   } else if (foot() && (at || !(was === 'walk' || was === 'cycle'))) {
     if (at) P.place(at.x, at.z, face === null ? null : face || at);
     else {
@@ -752,7 +803,7 @@ function setMode(m, at, face) {
         t,
         lens.map
           ? new THREE.Vector3(t.x, t.y + 420, t.z + 1)
-          : new THREE.Vector3(t.x - Math.sin(yaw) * 220, t.y + 190, t.z - Math.cos(yaw) * 220),
+          : new THREE.Vector3(t.x - Math.sin(yaw) * 330, t.y + 430, t.z - Math.cos(yaw) * 330),
         1200,
       );
     }
@@ -768,12 +819,13 @@ function setMode(m, at, face) {
   if (m !== 'map' || was !== 'map') say();
   if (route) draw(route);
   if (document.activeElement && document.activeElement !== document.body && m !== 'map') document.activeElement.blur();
+  if (m !== 'map') menu(false);
 }
 let tt;
 function toast(h, ms = 4200) {
   const t = $('toast');
   t.innerHTML = h;
-  t.hidden = false;
+  t.hidden = !h;
   clearTimeout(tt);
   tt = setTimeout(() => (t.hidden = true), ms);
 }
@@ -790,53 +842,8 @@ function setHour(h) {
 }
 function setRain(v) {
   st.rain = W.rainOn = v;
-  $('rain').setAttribute('aria-pressed', v);
+  $('rain').setAttribute('aria-checked', v);
   W.setHour(st.hour);
-}
-// ---- 8:30 dash
-function startDash() {
-  const hs = items.filter((i) => i.c === 'hostel' && /^Hostel \d+$/.test(i.n)),
-    h = hs[Math.floor(Math.random() * hs.length)],
-    l = find('Lecture Hall Complex 1 & 2');
-  select(null);
-  setHour(8.25);
-  setMode('cycle', h, l);
-  const a = graph.near(P.x, P.z),
-    r = graph.route(a, graph.near(l.x, l.z));
-  const s = graph.N[a];
-  P.place(s[0], s[1]);
-  const n = r.P.find((p) => Math.hypot(p[0] - P.x, p[1] - P.z) > 14) || r.P[r.P.length - 1];
-  P.cy = P.yaw = Math.atan2(n[0] - P.x, n[1] - P.z);
-  draw(r);
-  dash = { t: r.len / 9.4 + 9, T: r.len / 9.4 + 9, l, h };
-  $('hud').hidden = false;
-  $('dash').textContent = 'Give up';
-  toast(
-    `<strong>You overslept in ${esc(h.n)}</strong>Attendance closes at 8:30. The lecture hall is ${dist(r.len)} away. Hold Shift to pedal harder.`,
-    5200,
-  );
-}
-function endDash(msg) {
-  dash = null;
-  $('hud').hidden = true;
-  $('hud').classList.remove('late');
-  $('dash').textContent = '8:30 dash';
-  clearRoute();
-  msg && toast(msg, 7000);
-}
-function tickDash(dt) {
-  dash.t -= dt;
-  const k = Math.max(0, dash.t / dash.T),
-    s = Math.ceil(k * 600),
-    m = 8 * 3600 + 30 * 60 - s;
-  $('hud').innerHTML =
-    `<b>8:${String(Math.floor(m / 60) % 60).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}</b>${Math.max(0, Math.round(Math.hypot(P.x - dash.l.x, P.z - dash.l.z) / 10) * 10)} m to the lecture hall`;
-  $('hud').classList.toggle('late', dash.t < 12);
-  if (Math.hypot(P.x - dash.l.x, P.z - dash.l.z) < 62)
-    endDash(
-      `<strong>Made it, ${Math.max(1, Math.round((s / 60) * 10) / 10)} campus minutes to spare</strong>Attendance marked. You may now fall asleep in the back row.`,
-    );
-  else if (dash.t <= 0) endDash('<strong>8:30. The door is shut.</strong>Go get a chai. Press 8:30 dash to try again.');
 }
 // ---- labels
 const LB = [];
@@ -1084,33 +1091,76 @@ function inputs() {
     const a = h.object === B.walls ? h.object.geometry.attributes.aG.getW(h.face.a) : h.object.geometry.attributes.aId.getX(h.face.a);
     return a < 0 ? null : D.buildings[Math.round(a)];
   };
+  const s = $('stick'),
+    n = s.firstElementChild,
+    mv = (e) => {
+      const r = s.getBoundingClientRect();
+      let x = (e.clientX - r.left - r.width / 2) / 46,
+        y = (e.clientY - r.top - r.height / 2) / 46;
+      const l = Math.hypot(x, y);
+      if (l > 1) {
+        x /= l;
+        y /= l;
+      }
+      stick.x = x;
+      stick.y = -y;
+      stick.run = l > 1.35;
+      n.style.transform = `translate(${x * 36}px,${y * 36}px)`;
+    },
+    rest = () => {
+      stick.x = stick.y = 0;
+      stick.run = false;
+      stick.id = null;
+      n.style.transform = s.style.transform = '';
+    };
+  stick.rest = rest;
   cv.addEventListener('pointerdown', (e) => {
-    dn = [e.clientX, e.clientY];
     fly = null;
     if (document.activeElement !== document.body) document.activeElement.blur();
-    if (mode !== 'map') {
+    if (menuOpen()) {
+      menu(false);
+      if (e.pointerType !== 'mouse') return;
+    }
+    if (e.pointerType === 'mouse' && mode !== 'map') {
+      if (!locked()) grab();
+      else if (e.button === 0 && mode === 'walk') swing();
+      return;
+    }
+    // the stick comes to the thumb: it can start anywhere in the lower left
+    if (mobile && !s.hidden && stick.id == null && e.clientX < innerWidth * 0.45 && e.clientY > innerHeight * 0.45) {
+      const r = s.getBoundingClientRect(),
+        w = r.width / 2 + 6,
+        x = Math.max(w, e.clientX),
+        y = Math.min(innerHeight - w, e.clientY);
+      s.style.transform = `translate(${x - r.left - r.width / 2}px,${y - r.top - r.height / 2}px)`;
+      stick.id = e.pointerId;
+      try {
+        cv.setPointerCapture(e.pointerId);
+      } catch {}
+      mv(e);
+      return;
+    }
+    dn = [e.clientX, e.clientY];
+    if (mode !== 'map' && !drag) {
       drag = [e.clientX, e.clientY, e.pointerId];
       try {
         cv.setPointerCapture(e.pointerId);
       } catch {}
     }
   });
+  cv.addEventListener('contextmenu', (e) => e.preventDefault());
   cv.addEventListener('pointermove', (e) => {
+    if (e.pointerId === stick.id) return mv(e);
     if (drag && e.pointerId === drag[2]) {
-      const dx = e.clientX - drag[0],
-        dy = e.clientY - drag[1],
-        k = (cam.fov / 62) * (mobile ? 1.5 : 1);
-      if (mode === 'drone') {
-        D3.yaw -= dx * 0.0042 * k;
-        D3.pitch = Math.max(-0.9, Math.min(1.5, D3.pitch + dy * 0.0036 * k));
-      } else {
-        const e = low() && !lens[mode];
-        P.cy -= dx * (e ? 0.0042 * k : 0.0052);
-        P.cp = Math.max(e ? -1.25 : -0.25, Math.min(e ? 1.3 : 1.15, P.cp + dy * (e ? 0.0036 * k : 0.004)));
-      }
+      turn(e.clientX - drag[0], e.clientY - drag[1], 0.0052 * (cam.fov / 62));
       drag[0] = e.clientX;
       drag[1] = e.clientY;
-      P.free = performance.now();
+    } else if (e.pointerType === 'mouse' && mode !== 'map') {
+      edgeX = noLock ? (e.clientX < innerWidth * 0.07 ? -1 : e.clientX > innerWidth * 0.93 ? 1 : 0) : 0;
+      // some browsers report one wild jump when they take the mouse
+      if (!menuOpen() && !talk?.on && $('about').hidden && Math.abs(e.movementX) < 400 && Math.abs(e.movementY) < 400)
+        turn(e.movementX, e.movementY, 0.0027);
+      cv.style.cursor = '';
     } else if (mode === 'map' && !e.buttons && e.pointerType === 'mouse' && performance.now() - hv > 70) {
       hv = performance.now();
       const b = hit(e);
@@ -1118,14 +1168,21 @@ function inputs() {
       cv.style.cursor = b ? 'pointer' : 'grab';
     }
   });
+  cv.addEventListener('pointerleave', () => (edgeX = 0));
+  document.addEventListener('pointerlockchange', () => {
+    if (locked()) return;
+    if (!letGo_ && mode !== 'map' && !talk?.on) menu(true);
+    letGo_ = false;
+  });
   const up = (e) => {
-    if (dn && e.type === 'pointerup' && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 6 && e.button === 0) {
+    if (e.pointerId === stick.id) return rest();
+    if (mode === 'map' && dn && e.type === 'pointerup' && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) < 6 && e.button === 0) {
       const b = hit(e);
       if (b) select(b.it || null, b);
-      else if (mode === 'map') select(null);
+      else select(null);
     }
     dn = null;
-    drag = null;
+    if (!drag || e.pointerId === drag[2]) drag = null;
   };
   cv.addEventListener('pointerup', up);
   cv.addEventListener('pointercancel', up);
@@ -1144,14 +1201,16 @@ function inputs() {
     if (e.key === 'Escape') {
       if (talk?.on) talk.close();
       else if (!$('about').hidden) $('about').hidden = true;
-      else if (mode !== 'map') setMode('map');
-      else select(null);
+      else if (locked()) (release(), menu(true));
+      else if (menuOpen()) menu(false);
+      else if (mode === 'map' && sel) select(null);
+      else if (performance.now() - shutAt > 300) menu(true);
       return;
     }
     if (typing() || e.metaKey || e.ctrlKey) return;
     if (e.key === '/') {
       e.preventDefault();
-      $('q').focus();
+      search();
       return;
     }
     if (talk?.on && foot() && /^Digit[1-9]$/.test(e.code)) {
@@ -1166,9 +1225,26 @@ function inputs() {
         return;
       }
     }
-    if (foot() && !e.repeat && (e.code === 'KeyE' || (e.code === 'Space' && P.tree))) {
+    const free = !talk?.on && !e.repeat;
+    if (tour?.on && free && (e.code === 'Enter' || e.code === 'KeyX') && e.target.tagName !== 'BUTTON') {
+      e.preventDefault();
+      e.code === 'Enter' ? tour.next() : tour.end();
+      return;
+    }
+    const m = free && { Digit1: 'walk', Digit2: 'cycle', Digit3: 'ride', Digit4: 'drone', Digit5: 'map' }[e.code];
+    if (m) {
+      if (m !== mode) setMode(m);
+      grab();
+      return;
+    }
+    if ((foot() || mode === 'ride') && !e.repeat && e.code === 'KeyE') {
       e.preventDefault();
       act();
+      return;
+    }
+    if (foot() && e.code === 'Space' && P.on?.k !== 'car' && e.target.tagName !== 'BUTTON') {
+      e.preventDefault();
+      if (!e.repeat) jump();
       return;
     }
     if (foot() && e.code === 'KeyF') {
@@ -1188,23 +1264,12 @@ function inputs() {
     }
   });
   addEventListener('keyup', (e) => keys.delete(e.code));
-  addEventListener('blur', () => keys.clear());
-  const s = $('stick'),
-    n = s.firstElementChild,
-    mv = (e) => {
-      const r = s.getBoundingClientRect();
-      let x = (e.clientX - r.left - r.width / 2) / 46,
-        y = (e.clientY - r.top - r.height / 2) / 46;
-      const l = Math.hypot(x, y);
-      if (l > 1) {
-        x /= l;
-        y /= l;
-      }
-      stick.x = x;
-      stick.y = -y;
-      stick.run = l > 1.5;
-      n.style.transform = `translate(${x * 36}px,${y * 36}px)`;
-    };
+  addEventListener('blur', () => {
+    keys.clear();
+    rest();
+  });
+  // a button that was clicked must not keep the arrow keys and the space bar to itself
+  addEventListener('click', (e) => e.detail && e.target.closest?.('button') && document.activeElement?.blur());
   s.onpointerdown = (e) => {
     s.setPointerCapture(e.pointerId);
     mv(e);
@@ -1212,11 +1277,7 @@ function inputs() {
   s.onpointermove = (e) => {
     if (s.hasPointerCapture(e.pointerId)) mv(e);
   };
-  s.onpointerup = s.onpointercancel = () => {
-    stick.x = stick.y = 0;
-    stick.run = false;
-    n.style.transform = '';
-  };
+  s.onpointerup = s.onpointercancel = rest;
   $('lens').onclick = (e) => {
     const i = [...$('lens').children].indexOf(e.target);
     if (i >= 0) setLens(i);
@@ -1229,13 +1290,47 @@ function inputs() {
     b.onpointerup = b.onpointercancel = () => (altK = 0);
   }
   $('modes').onclick = (e) => {
-    const m = e.target.dataset.m;
+    const m = e.target.closest('button')?.dataset.m;
     if (m && m !== mode) setMode(m);
+    menu(false);
+    grab();
   };
   $('hour').oninput = (e) => setHour(+e.target.value);
+  const search = () => {
+    if (mode !== 'map') setMode('map');
+    menu(false);
+    $('q').focus();
+  };
+  $('menub').onclick = () => menu(true);
+  $('menux').onclick = () => {
+    menu(false);
+    grab();
+  };
+  $('search').onclick = search;
+  $('again').onclick = () => {
+    menu(false);
+    if (!foot()) setMode('walk');
+    toast('', 0);
+    tour.start();
+    grab();
+  };
+  $('jump').onpointerdown = (e) => {
+    e.preventDefault();
+    jump();
+  };
   $('rain').onclick = () => setRain(!st.rain);
-  $('dash').onclick = () => (dash ? (endDash(), setMode('map')) : startDash());
+  $('dash').onclick = () => {
+    menu(false);
+    quest.on?.k === 'dash' ? quest.end() : quest.dash();
+    grab();
+  };
+  $('gau').onclick = () => {
+    menu(false);
+    quest.on?.k === 'cow' ? quest.end() : quest.cow();
+    grab();
+  };
   $('info').onclick = () => {
+    menu(false);
     $('about').hidden = false;
     $('wild').textContent = `Spotted so far: ${
       WILD.filter((w) => w.seen)
@@ -1291,23 +1386,7 @@ function inputs() {
     hits();
     if (innerWidth <= 640) $('hits').hidden = true;
   };
-  $('mini').onclick = (e) => {
-    if (!foot() || dash) return;
-    const r = $('mini').getBoundingClientRect(),
-      k = 352 / r.width / 0.95,
-      x = (e.clientX - r.left - r.width / 2) * k,
-      y = (e.clientY - r.top - r.height / 2) * k,
-      a = -(P.cy + Math.PI),
-      n = graph.N[graph.near(P.x + x * Math.cos(a) - y * Math.sin(a), P.z + x * Math.sin(a) + y * Math.cos(a))];
-    V.from(700);
-    if (P.on?.K.wet) {
-      P.leave();
-      sync();
-    }
-    P.place(n[0], n[1]);
-    P.look();
-    W.dirty = true;
-  };
+  $('mini').onclick = () => quest.on?.k !== 'dash' && setMode('map');
   addEventListener('resize', () => {
     size();
     render();
@@ -1340,16 +1419,16 @@ function show(o) {
   b.hidden = !o;
   if (o && b.dataset.t !== o.t) {
     b.dataset.t = o.t;
-    b.innerHTML = (mobile ? '' : '<kbd>E</kbd>') + esc(o.t);
+    b.innerHTML = (mobile ? '' : `<kbd>${o.key || 'E'}</kbd>`) + esc(o.t);
   }
 }
 function reach(dt) {
   if ((offT -= dt) > 0) return;
   offT = 0.12;
   const tk = talk.offer(),
-    of = talk.on ? null : P.offer(life);
-  show(talk.on ? tk : tk && !(of && /^(Ride the|Get off|Get out|Jump)/.test(of.t)) ? tk : of);
-  $('fist').hidden = !(mobile && mode === 'walk' && !P.wet && !P.tree);
+    of = talk.on ? null : quest.offer() || P.offer(life);
+  show(talk.on ? tk : tk && !(of && /^(Ride the|Get off|Get out|Jump|Mark )/.test(of.t)) ? tk : of);
+  thumbs();
   if (P.wet && poolAt(P.x, P.z))
     once(
       'pool',
@@ -1375,13 +1454,25 @@ function sync() {
   dock();
   W.dirty = true;
 } // keeps the dock in step with what you are on
+// off the ground there is one thing to do: get down
+const DOWN = {
+  map: { t: 'Walk here', key: '1' },
+  drone: { t: 'Land here', key: '1' },
+  ride: { t: 'Get off the tum-tum' },
+};
 function act() {
-  if (!foot() || !offer) return;
+  if (!foot()) {
+    setMode('walk');
+    grab();
+    return;
+  }
+  if (!offer) return;
+  did.acted++;
   const o = offer,
     on = P.on;
   show(null);
   offT = 0.25;
-  if (/^(Talk to|Bye,)/.test(o.t)) {
+  if (o.quiet || /^(Talk to|Bye,)/.test(o.t)) {
     o.go();
     return;
   }
@@ -1449,6 +1540,17 @@ function step(dt) {
   t += dt;
   U.uTime.value = t;
   U.uSelP.value.w += ((mode === 'map' ? selW : 0) - U.uSelP.value.w) * Math.min(1, dt * 5);
+  if (!foot() && offer !== DOWN[mode]) show(DOWN[mode]);
+  if (talk.on !== step.talk) {
+    step.talk = talk.on; // while you talk the mouse is free to pick an answer
+    if (talk.on) {
+      step.had = locked();
+      release();
+      stick.rest();
+    } else if (step.had) grab();
+  }
+  if (edgeX && !menuOpen() && !talk.on && mode !== 'map') turn(edgeX * dt * 700, 0, 0.0027);
+  tour.tick(dt);
   const run = kk('ShiftLeft', 'ShiftRight') || stick.run,
     lr = kk('ArrowRight') - kk('ArrowLeft'),
     ud = kk('ArrowUp') - kk('ArrowDown');
@@ -1546,7 +1648,10 @@ function step(dt) {
     const ix = cyF ? 0 : kk('KeyD') - kk('KeyA') + (eyes && !car ? 0 : lr) + stick.x,
       iz = kk('KeyW') - kk('KeyS') + ud + stick.y;
     if (cyF && stick.x) P.cy -= stick.x * dt * 1.5;
+    const x0 = P.x,
+      z0 = P.z;
     P.step(dt, ix, cyF ? Math.max(iz, -0.25) : iz, run, st.rain, P.cy + (eyes ? 0 : aside(dt, ix || iz)));
+    did.walked += Math.min(1, Math.hypot(P.x - x0, P.z - z0));
     if (P.out) {
       P.out = 0;
       V.from(480);
@@ -1580,7 +1685,7 @@ function step(dt) {
       U.uWho.value.y -= 0.35;
     }
     P.hide((inside && !V.gliding) || cam.position.distanceTo(P.eye(fw)) < 1.3);
-    if (dash) tickDash(dt);
+    quest.tick(dt);
     for (const w of WILD)
       if (!w.seen && w.g.some((g) => Math.hypot(P.x - g.position.x, P.z - g.position.z) < (w.lake ? 30 : 15))) {
         w.seen = 1;
@@ -1676,6 +1781,21 @@ function loop(now) {
     }
   }
 }
+// you begin on your own feet, where something is going on, and can walk off at once
+const START = { x: 181.4, z: 107.2, yaw: -1.12 }; // the lawn before Convocation Hall, on graduation day
+function begin() {
+  const y = floorAt(START.x, START.z);
+  ctl.target.set(START.x, y, START.z);
+  cam.position.set(START.x - Math.sin(START.yaw) * 5, y + 2.6, START.z - Math.cos(START.yaw) * 5);
+  back = { ...START, y };
+  setMode('walk');
+  V.S.blend = null; // no flight in: the first picture is already the right one
+  savedCam = [ctl.target.clone(), new THREE.Vector3(START.x + 150, y + 430, START.z + 290)]; // how high the map opens the first time
+  if (!toured()) {
+    toast('', 0);
+    tour.start();
+  }
+}
 async function start(prev) {
   try {
     boot3d();
@@ -1710,6 +1830,23 @@ async function start(prev) {
     life.folk = makeFolk(scene, P, items, graph);
     life.folk.onSalute = () =>
       once('guard', '<strong>Watchman</strong>“Beta, ID card?” Never mind, he waved you through. Do not start a fight in front of him.');
+    {
+      let at = -9;
+      const CRY = {
+        leopard: [
+          'Leopard! Bhaago! | Leopard! Run!',
+          'Arre baap re, tendua! | Good lord, a leopard!',
+          'Yeh billi nahi hai! | That is not a cat!',
+        ],
+        croc: ['Magarmachh! | Crocodile!', 'Paani se door! | Away from the water!', 'Selfie baad mein, bhaag! | Selfie later, run!'],
+      };
+      life.folk.onScare = (a, k) => {
+        if (t - at < 1.6 || a.g.position.distanceTo(cam.position) > 26) return;
+        at = t;
+        const [s, g] = CRY[k][(Math.random() * 3) | 0].split(' | ');
+        talk.pop(a, { t: s, g }, 2.4);
+      };
+    }
     fight = P.fight = life.fight = makeFight(scene, P, life, props.parked);
     fight.onHit = (o) => {
       talk.hurt(o);
@@ -1722,6 +1859,28 @@ async function start(prev) {
     fight.onDown = () => once('down', '<strong>You have been floored</strong>Give it a moment, you will get up again.');
     V = makeViews(cam);
     talk = makeTalk({ P, cam, life, items, graph, draw, clearRoute, say: (h) => toast(h), now: () => st, box: $('talk'), boards });
+    quest = makeMissions({
+      scene,
+      P,
+      life,
+      graph,
+      find,
+      items,
+      draw,
+      clearRoute,
+      routeMat,
+      toast,
+      talk: () => talk,
+      setMode: (...a) => (tour?.end(), select(null), setMode(...a)),
+      setHour,
+      hud: $('hud'),
+      changed: () => {
+        $('dash').textContent = quest.on?.k === 'dash' ? 'Give up the dash' : '8:30 dash';
+        $('gau').textContent = quest.on?.k === 'cow' ? 'Leave the cow be' : 'Proxy for Gau Mata';
+      },
+      dist,
+      esc,
+    });
     makeLabels();
     doubt.setup((q) => {
       $('about').hidden = true;
@@ -1729,12 +1888,14 @@ async function start(prev) {
       setMode('walk', { x: n[0], z: n[1] }, { x: q.x, z: q.z });
     });
     miniBase();
+    document.body.classList.toggle('touch', mobile);
+    tour = makeTour({ box: $('tour'), touch: mobile, did });
     inputs();
     dock();
     size();
     st.rain = !!prev?.rain;
     W.rainOn = st.rain;
-    $('rain').setAttribute('aria-pressed', st.rain);
+    $('rain').setAttribute('aria-checked', st.rain);
     setHour(prev?.hour ?? 8.5);
     (prev?.seen || []).forEach((k) => {
       const w = WILD.find((w) => w.k === k);
@@ -1744,8 +1905,7 @@ async function start(prev) {
       cam.position.fromArray(prev.cam);
       ctl.target.fromArray(prev.tgt);
     } else if (!fromHash()) {
-      const n = innerWidth < innerHeight;
-      flyTo(new THREE.Vector3(-90, 45, 40), n ? new THREE.Vector3(-420, 1500, 1900) : new THREE.Vector3(-430, 700, 1330), 3200);
+      begin();
     }
     step(0.001);
     render(true);
@@ -1754,6 +1914,7 @@ async function start(prev) {
       loop(n);
     });
     $('boot').style.opacity = 0;
+    $('boot').style.pointerEvents = 'none'; // a tap in the first second must reach the map
     setTimeout(() => $('boot').remove(), 750);
     window.claude?.hot?.snapshot?.(() => ({
       hour: st.hour,
@@ -1785,6 +1946,13 @@ async function start(prev) {
       fight,
       talk,
       act,
+      jump,
+      menu,
+      did,
+      stick,
+      get tour() {
+        return tour;
+      },
       cheat,
       items,
       get offer() {
@@ -1799,7 +1967,7 @@ async function start(prev) {
       setRain,
       step,
       render,
-      startDash,
+      quest,
       R,
       roofAt,
       keys,
@@ -1814,9 +1982,6 @@ async function start(prev) {
       },
       get route() {
         return route;
-      },
-      get dash() {
-        return dash;
       },
       get q() {
         return q;

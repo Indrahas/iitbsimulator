@@ -186,10 +186,10 @@
       }
       #side {
         position: fixed;
-        left: 14px;
+        left: 122px;
         top: 14px;
         width: 312px;
-        max-height: calc(100% - 112px);
+        max-height: calc(100% - 100px);
         display: flex;
         flex-direction: column;
         gap: 10px;
@@ -200,38 +200,6 @@
       }
       #find {
         overflow: hidden;
-        flex: none;
-      }
-      #find header {
-        background: var(--sign);
-        color: #fff;
-        padding: 10px 14px 9px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      h1 {
-        margin: 0;
-        font:
-          700 23px/1.05 'Baloo 2',
-          Mukta,
-          sans-serif;
-        flex: 1;
-      }
-      h1 small {
-        display: block;
-        font:
-          500 14px/1.2 Mukta,
-          sans-serif;
-        opacity: 0.92;
-        margin-top: 2px;
-      }
-      #info {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        border: 2px solid rgba(255, 255, 255, 0.75);
-        font-weight: 700;
         flex: none;
       }
       #q {
@@ -381,84 +349,282 @@
         font-size: 16px;
         color: var(--ink);
       }
-      #dock {
+      kbd {
+        display: inline-block;
+        min-width: 22px;
+        padding: 0 6px;
+        border-radius: 6px;
+        background: var(--fill);
+        color: var(--dim);
+        font:
+          600 13px/21px Mukta,
+          sans-serif;
+        text-align: center;
+      }
+      .touch kbd {
+        display: none !important;
+      }
+      svg path,
+      svg circle {
+        vector-effect: non-scaling-stroke;
+      }
+      #menub {
         position: fixed;
-        left: 50%;
-        bottom: max(14px, env(safe-area-inset-bottom));
-        transform: translateX(-50%);
+        left: max(14px, env(safe-area-inset-left));
+        top: max(14px, env(safe-area-inset-top));
+        height: 48px;
+        min-width: 48px;
+        padding: 0 11px;
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 7px 10px;
-        width: max-content;
-        max-width: calc(100% - 20px);
+        justify-content: center;
+        gap: 9px;
+        border-radius: 14px;
+        background: var(--bg);
+        box-shadow: 0 4px 18px rgba(10, 25, 20, 0.28);
+        z-index: 2;
       }
-      #modes,
-      #lens {
-        display: flex;
+      #menub svg {
+        width: 26px;
+        height: 26px;
+      }
+      #menub svg,
+      #modes svg,
+      #jump svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #menu {
+        position: fixed;
+        left: 14px;
+        top: 14px;
+        width: 340px;
+        max-height: calc(100% - 28px);
+        overflow: auto;
+        padding: 14px 16px 16px;
+        z-index: 4;
+      }
+      #menu header {
+        margin-bottom: 12px;
+        padding-right: 40px;
+      }
+      h1 {
+        margin: 0;
+        font:
+          700 23px/1.05 'Baloo 2',
+          Mukta,
+          sans-serif;
+      }
+      h1 small {
+        display: block;
+        margin-top: 2px;
+        font:
+          500 14px/1.2 Mukta,
+          sans-serif;
+        color: var(--dim);
+      }
+      #modes {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      #modes button {
+        display: grid;
+        justify-items: center;
+        gap: 3px;
+        padding: 9px 0 8px;
+        border-radius: 11px;
         background: var(--fill);
-        border-radius: 9px;
-        padding: 3px;
-      }
-      #modes button,
-      #lens button {
-        height: 44px;
-        padding: 0 14px;
-        border-radius: 7px;
         font-weight: 600;
-        font-size: 15px;
+        font-size: 13.5px;
+        line-height: 1.2;
         white-space: nowrap;
       }
+      #modes svg {
+        width: 27px;
+        height: 27px;
+        stroke-width: 1.7;
+      }
+      #modes kbd {
+        background: none;
+        line-height: 14px;
+      }
       #modes button[aria-pressed='true'] {
-        background: var(--geru);
+        background: var(--sign);
         color: #fff;
       }
+      #modes button[aria-pressed='true'] kbd {
+        color: #fff;
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 46px;
+        border-top: 1px solid var(--line);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .line > span {
+        width: 70px;
+        flex: none;
+      }
+      #lens {
+        display: flex;
+        flex: 1;
+        padding: 3px;
+        border-radius: 9px;
+        background: var(--fill);
+      }
       #lens button {
+        flex: 1;
+        height: 34px;
+        border-radius: 7px;
         font-weight: 500;
-        padding: 0 11px;
+        font-size: 14.5px;
+        white-space: nowrap;
       }
       #lens button[aria-pressed='true'] {
         background: var(--bg);
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
         font-weight: 600;
       }
-      #sky {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      #time {
-        display: flex;
-        align-items: center;
-        gap: 10px;
+      #hour {
+        flex: 1;
+        height: 44px;
+        margin: 0;
+        accent-color: var(--sign);
       }
       #time output {
-        font-weight: 600;
-        font-size: 15px;
-        width: 68px;
+        width: 64px;
         text-align: right;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
-      #hour {
-        width: 128px;
-        height: 44px;
-        accent-color: var(--geru);
-        margin: 0;
+      .sw {
+        width: 50px;
+        height: 30px;
+        margin-left: auto;
+        padding: 3px;
+        border-radius: 15px;
+        background: light-dark(#a9b0aa, #55645e);
+        transition: background 0.15s;
       }
-      #rain,
-      #dash {
-        height: 44px;
-        padding: 0 13px;
-        border-radius: 9px;
+      .sw i {
+        display: block;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #fff;
+        transition: transform 0.15s;
+      }
+      .sw[aria-checked='true'] {
+        background: var(--sign);
+      }
+      .sw[aria-checked='true'] i {
+        transform: translateX(20px);
+      }
+      #go {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      #go .wide {
+        grid-column: 1 / -1;
+      }
+      #hud b.s {
+        font-size: 21px;
+      }
+      #keys {
+        margin-top: 12px;
+      }
+      #keys summary {
+        cursor: pointer;
         font-weight: 600;
         font-size: 15px;
-        background: var(--fill);
+      }
+      #keys dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 7px 12px;
+        margin: 9px 0 0;
+        font-size: 14.5px;
+        line-height: 1.35;
+      }
+      #keys dt {
         white-space: nowrap;
       }
-      #rain[aria-pressed='true'] {
+      #keys dt kbd {
+        margin-right: 3px;
+      }
+      #keys dd {
+        margin: 0;
+      }
+      .touch #keys {
+        display: none;
+      }
+      #tour {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        width: min(400px, calc(100% - 28px));
+        padding: 13px 17px 14px;
+        z-index: 2;
+      }
+      #tour h2 {
+        margin: 0;
+        font:
+          700 20px/1.2 'Baloo 2',
+          Mukta,
+          sans-serif;
+      }
+      #tour p {
+        margin: 3px 0 0;
+      }
+      #tour p b {
+        font-weight: 700;
+      }
+      #tour .row {
+        margin-top: 10px;
+      }
+      #tour .btn {
+        min-height: 38px;
+        font-size: 14.5px;
+      }
+      .touch #tour .btn {
+        min-height: 44px;
+      }
+      #tour .btn kbd {
+        margin-left: 8px;
+        background: rgba(127, 127, 127, 0.25);
+        color: inherit;
+      }
+      #tour.ok h2::after {
+        content: ' ✓';
+        color: light-dark(#2c7a4b, #7fd3a0);
+      }
+      #tourdots {
+        position: absolute;
+        right: 16px;
+        top: 21px;
+        display: flex;
+        gap: 5px;
+      }
+      #tourdots i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--line);
+      }
+      #tourdots i.on {
         background: var(--sign);
-        color: #fff;
       }
       #mini {
         position: fixed;
@@ -495,9 +661,10 @@
       #toast {
         position: fixed;
         left: 50%;
-        bottom: 92px;
+        bottom: 90px;
         transform: translateX(-50%);
         padding: 10px 16px;
+        width: max-content;
         max-width: min(440px, calc(100% - 32px));
         text-align: center;
         font-weight: 500;
@@ -510,8 +677,8 @@
       }
       #stick {
         position: fixed;
-        left: 22px;
-        bottom: 150px;
+        left: max(24px, env(safe-area-inset-left));
+        bottom: max(26px, env(safe-area-inset-bottom));
         width: 124px;
         height: 124px;
         border-radius: 50%;
@@ -521,8 +688,8 @@
       }
       #alt {
         position: fixed;
-        right: 18px;
-        bottom: 270px;
+        right: 22px;
+        bottom: max(30px, env(safe-area-inset-bottom));
         display: grid;
         gap: 10px;
       }
@@ -584,13 +751,13 @@
       #act {
         position: fixed;
         left: 50%;
-        bottom: 208px;
+        bottom: 26px;
         transform: translateX(-50%);
         display: flex;
         align-items: center;
         gap: 9px;
         padding: 0 16px 0 11px;
-        min-height: 46px;
+        min-height: 48px;
         border-radius: 12px;
         background: var(--sign);
         color: #fff;
@@ -605,10 +772,10 @@
       }
       #fist {
         position: fixed;
-        right: 14px;
-        bottom: 312px;
-        width: 60px;
-        height: 60px;
+        right: 104px;
+        bottom: max(26px, env(safe-area-inset-bottom));
+        width: 58px;
+        height: 58px;
         display: grid;
         place-items: center;
         border-radius: 50%;
@@ -616,6 +783,33 @@
         color: #fff;
         box-shadow: 0 6px 20px rgba(10, 25, 20, 0.35);
         touch-action: none;
+      }
+      #jump {
+        position: fixed;
+        right: max(20px, env(safe-area-inset-right));
+        bottom: max(26px, env(safe-area-inset-bottom));
+        width: 72px;
+        height: 72px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        color: #1d2623;
+        box-shadow: 0 6px 20px rgba(10, 25, 20, 0.35);
+        touch-action: none;
+      }
+      #jump[hidden] {
+        display: none;
+      }
+      #jump svg {
+        width: 34px;
+        height: 34px;
+        stroke-width: 2.4;
+      }
+      #jump:active,
+      #fist:active,
+      #act:active {
+        scale: 0.94;
       }
       #act kbd {
         font:
@@ -630,7 +824,7 @@
       #talk {
         position: fixed;
         left: 50%;
-        bottom: 92px;
+        bottom: 24px;
         transform: translateX(-50%);
         width: min(760px, calc(100% - 32px));
         padding: 11px 16px 12px;
@@ -828,71 +1022,60 @@
       #credit a {
         color: inherit;
       }
-      @media (max-width: 1240px) {
-        #dock {
-          gap: 8px;
-          padding: 6px 8px;
-        }
-        #modes button {
-          padding: 0 11px;
-        }
-        #lens button {
-          padding: 0 9px;
-        }
-        #hour {
-          width: 96px;
-        }
-        #rain,
-        #dash {
-          padding: 0 11px;
-        }
-        #sky,
-        #time {
-          gap: 8px;
-        }
-        #credit {
-          bottom: auto;
-          top: 3px;
-        }
+      /* touch screens: left thumb moves, right thumb jumps, the rest of the screen looks around */
+      .touch #act {
+        left: auto;
+        right: max(20px, env(safe-area-inset-right));
+        bottom: calc(max(26px, env(safe-area-inset-bottom)) + 88px);
+        transform: none;
+        padding: 0 18px;
+        min-height: 54px;
+        max-width: calc(100% - 40px);
       }
-      @media (max-width: 1090px) {
-        #talk {
-          bottom: 150px;
-        }
-        #dock {
-          flex-wrap: wrap;
-          justify-content: center;
-          row-gap: 6px;
-        }
-        #toast {
-          bottom: 150px;
-        }
-        #act {
-          bottom: 270px;
-        }
-        #side {
-          max-height: calc(100% - 170px);
-        }
+      .touch:not(.moving) #act {
+        right: 50%;
+        bottom: max(26px, env(safe-area-inset-bottom));
+        transform: translateX(50%);
       }
-      @media (max-width: 640px) {
+      .touch.drone #act {
+        bottom: calc(max(30px, env(safe-area-inset-bottom)) + 140px);
+      }
+      .touch.ride #act {
+        bottom: max(26px, env(safe-area-inset-bottom));
+      }
+      .touch.moving #toast {
+        bottom: auto;
+        top: 128px;
+      }
+      .touch.moving:has(#hud:not([hidden])) #toast {
+        top: 166px;
+      }
+      .touch #talk {
+        bottom: max(10px, env(safe-area-inset-bottom));
+      }
+      .touch:has(#talk:not([hidden])) :is(#stick, #jump, #fist),
+      .touch:has(#menu:not([hidden])) :is(#stick, #jump, #fist, #act, #toast, #tour, #mini),
+      body:has(#menu:not([hidden])) #menub,
+      body:not(.drone, .ride).moving:has(#tour:not([hidden])) #toast,
+      .touch:has(#card:not([hidden])) #act,
+      body.moving #find,
+      body:has(#menu:not([hidden])) #tour,
+      body:is(.drone, .ride, :not(.moving)) #tour {
+        display: none;
+      }
+      .touch.moving #credit {
+        display: none;
+      }
+      @media (max-width: 760px) {
         #side {
-          left: 8px;
-          right: 8px;
-          top: 8px;
+          left: 72px;
+          right: 10px;
+          top: max(14px, env(safe-area-inset-top));
           width: auto;
           max-height: none;
         }
-        #find header {
-          padding: 7px 12px;
-        }
-        h1 {
-          font-size: 20px;
-        }
-        h1 small {
-          display: none;
-        }
         #q {
-          height: 44px;
+          height: 48px;
         }
         #cats {
           padding: 7px 10px;
@@ -901,87 +1084,41 @@
           position: fixed;
           left: 8px;
           right: 8px;
-          bottom: 202px;
-          max-height: 42vh;
+          bottom: max(10px, env(safe-area-inset-bottom));
+          max-height: 46vh;
+          z-index: 2;
         }
-        #dock {
-          width: calc(100% - 16px);
-          max-width: none;
-          bottom: 8px;
-          padding: 7px;
-          gap: 7px;
-        }
-        #modes,
-        #lens {
-          width: 100%;
-        }
-        #modes button,
-        #lens button {
-          flex: 1;
-          padding: 0 3px;
-          font-size: 14px;
-        }
-        #lens button {
-          height: 38px;
-        }
-        #sky {
-          width: 100%;
-          gap: 7px;
-        }
-        #time {
-          flex: 1;
-          gap: 6px;
-        }
-        #hour {
-          flex: 1;
-          width: 60px;
-        }
-        #time output {
-          width: 64px;
+        #menu {
+          left: 0;
+          right: 0;
+          top: auto;
+          bottom: 0;
+          width: auto;
+          max-height: 88%;
+          padding-bottom: max(18px, env(safe-area-inset-bottom));
+          border-radius: 18px 18px 0 0;
         }
         #mini {
-          width: 112px;
-          height: 112px;
-          top: auto;
-          bottom: 186px;
-          right: 14px;
+          width: 96px;
+          height: 96px;
         }
-        #stick {
-          bottom: 186px;
-        }
-        #alt {
-          bottom: 312px;
-        }
-        #act {
-          left: auto;
-          right: 14px;
-          bottom: 312px;
-          transform: none;
-          padding: 0 16px;
-          min-height: 52px;
-        }
-        #fist:not([hidden]) ~ #act {
-          right: 86px;
-          bottom: 316px;
-        }
-        #toast {
-          bottom: 206px;
-        }
-        .moving #toast {
-          bottom: auto;
-          top: 134px;
+        #tour {
+          top: 122px;
         }
         #hud {
-          top: 62px;
+          top: 76px;
+          left: 14px;
+          transform: none;
+          max-width: calc(100% - 140px);
+          padding: 7px 14px;
+          font-size: 14px;
         }
-        #rain,
-        #dash {
-          padding: 0 10px;
+        #hud b {
+          font-size: 25px;
         }
         #talk {
           left: 8px;
           right: 8px;
-          bottom: 182px;
           transform: none;
           width: auto;
           padding: 10px 12px 11px;
@@ -998,21 +1135,24 @@
           font-size: 15px;
           min-height: 44px;
         }
-        .moving #cats,
-        .moving #q {
-          display: none;
-        }
         #labels button {
           font-size: 13px;
           line-height: 20px;
         }
-        #credit {
-          top: auto;
-          bottom: 178px;
-          right: 12px;
+      }
+      @media (max-height: 480px) {
+        #menu {
+          max-height: calc(100% - 16px);
         }
-        .moving #credit {
-          display: none;
+        #mini {
+          width: 92px;
+          height: 92px;
+        }
+        #tour {
+          top: 10px;
+        }
+        .touch.moving #toast {
+          top: 12px;
         }
       }
     </style>
@@ -1028,19 +1168,18 @@
   <body>
     <canvas id="view" aria-label="3D map of the IIT Bombay campus"></canvas>
     <div id="labels"></div>
+    <button id="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><kbd>Esc</kbd>
+    </button>
     <div id="side">
       <section class="panel" id="find">
-        <header>
-          <h1>IITB virtual campus<small>आई आई टी मुंबई, पवई</small></h1>
-          <button id="info" aria-label="About this map">i</button>
-        </header>
         <input id="q" type="search" placeholder="Search hostels, labs, canteens" autocomplete="off" aria-label="Search the campus" />
         <div id="cats"></div>
         <ul id="hits" hidden></ul>
       </section>
       <section class="panel" id="card" hidden></section>
     </div>
-    <canvas id="mini" width="352" height="352" hidden aria-label="Minimap. Tap to jump there."></canvas>
+    <canvas id="mini" width="352" height="352" hidden role="button" aria-label="Minimap. Opens the map."></canvas>
     <div id="hud" class="panel" hidden></div>
     <div id="toast" class="panel" role="status" hidden></div>
     <button id="fist" aria-label="Punch" hidden>
@@ -1053,7 +1192,7 @@
           d="M11.800 11v3.500M16.800 10v4.500M21.700 11v3.500M7 14.500c0 2 1.500 3 3.500 3H16c1.800 0 2.600 1 2.600 2.200S17.600 22 16 22h-2"
           fill="none"
           stroke="#a8301a"
-          stroke-width="1.500"
+          stroke-width="1.5"
           stroke-linecap="round"
           stroke-linejoin="round"
         />
@@ -1068,25 +1207,96 @@
       <form><input type="text" maxlength="300" autocomplete="off" aria-label="Say something" /><button class="btn go">Bolo</button></form>
     </section>
     <div id="stick" hidden><i></i></div>
+    <button id="jump" aria-label="Jump" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M6 20h12" /></svg>
+    </button>
     <div id="alt" hidden><button data-k="1" aria-label="Up">▲</button><button data-k="-1" aria-label="Down">▼</button></div>
-    <nav class="panel" id="dock">
-      <div id="modes" role="group" aria-label="How to move around">
-        <button data-m="map" aria-pressed="true">Map</button><button data-m="drone" aria-pressed="false">Drone</button
-        ><button data-m="walk" aria-pressed="false">Walk</button><button data-m="cycle" aria-pressed="false">Cycle</button
-        ><button data-m="ride" aria-pressed="false">Tum-tum</button>
+    <section id="tour" class="panel" hidden aria-live="polite">
+      <div id="tourdots" aria-hidden="true"></div>
+      <h2></h2>
+      <p></p>
+      <div class="row"><button class="btn go" id="tournext"></button><button class="btn" id="tourskip"></button></div>
+    </section>
+    <aside class="panel" id="menu" hidden aria-label="Menu">
+      <header>
+        <h1>IITB virtual campus<small>आई आई टी मुंबई, पवई</small></h1>
+        <button class="x" id="menux" aria-label="Close the menu">×</button>
+      </header>
+      <div id="modes" role="group" aria-label="How to get around">
+        <button data-m="walk" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="13" cy="4" r="1.8" />
+            <path d="M12.500 8l-1 6 3 3 1 4M11.500 14l-2 3-2.500 3.500M12.500 8L9 10l-1 3M12.500 8l3 3.500 2.500.5" /></svg
+          ><span>Walk</span><kbd>1</kbd></button
+        ><button data-m="cycle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="5.5" cy="16" r="3.8" />
+            <circle cx="18.5" cy="16" r="3.8" />
+            <path d="M5.500 16l4-7h6l3 7M9.500 9l3 7h-7M12.500 16l3-7M8 7h3M15.500 9V6.500H18" /></svg
+          ><span>Cycle</span><kbd>2</kbd></button
+        ><button data-m="ride" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 17V7a2 2 0 0 1 2-2h12l4 6v6zM3 11h18M10 5v6M16 5v6" />
+            <circle cx="7.5" cy="17.5" r="2" />
+            <circle cx="16.5" cy="17.5" r="2" /></svg
+          ><span>Tum-tum</span><kbd>3</kbd></button
+        ><button data-m="drone" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 10h6v5H9zM9 10L5.500 7M15 10l3.500-3M9 15l-3.500 3M15 15l3.500 3M3 6.500h5M16 6.500h5M3 18.500h5M16 18.500h5"
+            /></svg
+          ><span>Drone</span><kbd>4</kbd></button
+        ><button data-m="map" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 4L3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20" /></svg
+          ><span>Map</span><kbd>5</kbd>
+        </button>
       </div>
-      <div id="lens" role="group" aria-label="Camera view">
-        <button aria-pressed="true">Tilted</button><button aria-pressed="false">From above</button>
-      </div>
-      <div id="sky">
-        <div id="time">
-          <output id="clock">8:30 am</output
-          ><input id="hour" type="range" min="0" max="23.75" step="0.25" value="8.5" aria-label="Time of day" />
+      <div class="line">
+        <span>View</span>
+        <div id="lens" role="group" aria-label="Camera view">
+          <button aria-pressed="true">Tilted</button><button aria-pressed="false">From above</button>
         </div>
-        <button id="rain" aria-pressed="false">Monsoon</button>
-        <button id="dash">8:30 dash</button>
+        <kbd>V</kbd>
       </div>
-    </nav>
+      <div class="line" id="time">
+        <span>Time</span><input id="hour" type="range" min="0" max="23.75" step="0.25" value="8.5" aria-label="Time of day" /><output
+          id="clock"
+          >8:30 am</output
+        >
+      </div>
+      <div class="line">
+        <span>Monsoon</span><button id="rain" class="sw" role="switch" aria-checked="false" aria-label="Monsoon"><i></i></button>
+      </div>
+      <div id="go">
+        <button class="btn" id="dash">8:30 dash</button><button class="btn" id="gau">Proxy for Gau Mata</button
+        ><button class="btn wide" id="search">Find a place</button><button class="btn" id="again">Show me around</button
+        ><button class="btn" id="info">About</button>
+      </div>
+      <details id="keys">
+        <summary>Keys</summary>
+        <dl>
+          <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt>
+          <dd>Move. The mouse looks around</dd>
+          <dt><kbd>Shift</kbd></dt>
+          <dd>Run, pedal harder, gallop</dd>
+          <dt><kbd>Space</kbd></dt>
+          <dd>Jump. In a car: hand brake</dd>
+          <dt><kbd>E</kbd></dt>
+          <dd>Do what the blue button says</dd>
+          <dt><kbd>F</kbd> or click</dt>
+          <dd>Punch</dd>
+          <dt><kbd>1</kbd> to <kbd>5</kbd></dt>
+          <dd>Walk, cycle, tum-tum, drone, map</dd>
+          <dt><kbd>V</kbd></dt>
+          <dd>Change the view</dd>
+          <dt><kbd>/</kbd></dt>
+          <dd>Find a place</dd>
+          <dt><kbd>Esc</kbd></dt>
+          <dd>Let go of the mouse, open this menu</dd>
+        </dl>
+      </details>
+    </aside>
     <div id="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>
     <section id="about" class="panel" hidden>
       <button class="x" id="aboutx" aria-label="Close">×</button>
@@ -1107,16 +1317,16 @@
           building for details. Tilted, or straight from above like a paper map.
         </li>
         <li>
-          <b>Drone</b>: free flight. W A S D to fly, E and Q for up and down, drag to look, Shift to go fast. It stops at walls instead of
-          flying through them.
+          <b>Drone</b>: free flight. W A S D to fly, Q and E for down and up, the mouse to look, Shift to go fast. It stops at walls instead
+          of flying through them.
         </li>
         <li><b>Walk</b>: on foot. My eyes is true first person at 1.6 m. Behind me shows you from the back.</li>
         <li><b>Cycle</b>: your own red cycle, faster, and you lean into turns. Same two views.</li>
         <li><b>Tum-tum</b>: sit back while the shuttle does its round. Ride in your seat or watch from outside.</li>
       </ul>
       <p>
-        V switches between the two views of each mode. The camera behind you is kept clear of walls: it swings aside, then moves closer, and
-        in a tight gap it drops into your eyes until there is room again.
+        Keys 1 to 5 pick one of them, or use the menu at the top left. V switches between the two views of each mode. The camera behind you
+        is kept clear of walls: it swings aside, then moves closer, and in a tight gap it drops into your eyes until there is room again.
       </p>
       <h3>Places you can walk into</h3>
       <ul>
@@ -1139,6 +1349,12 @@
       </ul>
       <h3>Things to do on foot</h3>
       <ul>
+        <li>
+          <b>See what is going on.</b> A graduation ceremony in Convocation Hall and family photographs outside, a dance rehearsal at the
+          open-air theatre, football and cricket at the Gymkhana, a guitar by the boathouse. Walk into the football to kick it.
+        </li>
+        <li><b>Jump.</b> Space, or the arrow button. It works on a cycle and on most animals too.</li>
+        <li><b>Frighten people.</b> Everybody but the watchmen runs from the leopard and the crocodile, more so when you ride one.</li>
         <li>
           <b>Talk to people.</b> Stand near anybody and press E. Pick a question or type your own. Ask the way to a place and they draw it
           on the road for you.
@@ -1176,7 +1392,10 @@
           friends chatting are around too, real professors stand near their departments, and children play tag at the park, the KV ground
           and the Campus School. Stop near them and they wave.
         </li>
-        <li>8:30 dash: you wake up late in a random hostel. Reach the lecture hall in time.</li>
+        <li>
+          8:30 dash: you wake up late in a random hostel. Get to LA 002 and sign the attendance sheet on the wall by row 3 before 8:30.
+        </li>
+        <li>Proxy for Gau Mata: the campus cow needs her attendance. Ride her to LA 002, stairs included, and get her marked present.</li>
         <li>Five kinds of campus wildlife are hiding out there. <span id="wild"></span></li>
       </ul>
       <h3>What is real</h3>
@@ -1248,7 +1467,7 @@
       <p>IITB virtual campus</p>
       <small id="bootmsg">Planting trees in Powai</small>
       <div><i id="bar"></i></div>
-      <em>A fan project. Not made or approved by IIT Bombay.</em>
+      <em>A fan project. Not made or approved by IIT Bombay.<br />Map data © OpenStreetMap contributors</em>
     </div>
     <script>
       addEventListener(
