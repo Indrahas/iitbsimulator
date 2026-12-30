@@ -733,7 +733,7 @@ function menu(on) {
     keys.clear();
     release();
     $('menu').scrollTop = 0;
-    $('cheats').textContent = codes ? `${codes.found} of ${codes.all.length} found` : '';
+    for (const b of $('cheats').children) b.setAttribute('aria-pressed', codes.on(b.dataset.c));
   } else shutAt = performance.now();
 }
 function turn(dx, dy, k) {
@@ -1470,11 +1470,9 @@ function inputs() {
     quest.on?.k === 'cow' ? quest.end() : quest.cow();
     grab();
   };
-  $('code').oninput = (e) => {
-    if (!code(e.target.value)) return;
-    e.target.value = '';
-    e.target.blur();
-    grab();
+  $('cheats').onclick = (e) => {
+    const c = e.target.closest('button')?.dataset.c;
+    if (c && code(c)) grab();
   };
   $('info').onclick = () => {
     menu(false);
@@ -2110,6 +2108,9 @@ async function start(prev) {
         setMode('walk');
       },
     });
+    $('cheats').innerHTML = codes.list
+      .map(([c, t]) => `<button data-c="${c}" aria-pressed="false">${c}<small>${t}</small></button>`)
+      .join('');
     makeLabels();
     doubt.setup((q) => {
       $('about').hidden = true;

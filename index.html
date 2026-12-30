@@ -681,29 +681,48 @@
         padding-top: 12px;
         border-top: 1px solid var(--line);
       }
-      #cheat {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding-top: 10px;
+      #cheat h3 {
+        margin: 14px 0 0;
+        font:
+          700 17px/1.2 'Baloo 2',
+          sans-serif;
       }
-      #cheat small {
-        display: block;
+      #cheat p {
+        margin: 2px 0 8px;
         color: var(--dim);
-        font-size: 13px;
+        font-size: 14px;
       }
-      #cheat input {
-        width: 150px;
-        min-height: 44px;
-        padding: 0 12px;
-        border: 1px solid var(--line);
+      #cheat .tp,
+      .touch #cheat .kb {
+        display: none;
+      }
+      .touch #cheat .tp {
+        display: inline;
+      }
+      #cheats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      #cheats button {
+        min-height: 48px;
+        padding: 4px 2px;
         border-radius: 9px;
         background: var(--fill);
-        color: inherit;
-        font:
-          500 16px Mukta,
-          sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        line-height: 1.2;
+      }
+      #cheats small {
+        display: block;
+        font-weight: 400;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      #cheats button[aria-pressed='true'],
+      #cheats button[aria-pressed='true'] small {
+        background: var(--sign);
+        color: #fff;
       }
       #go a.btn {
         display: grid;
@@ -1727,10 +1746,11 @@
         ><button class="btn" id="bug">Report a problem</button
         ><a class="btn" id="help" href="https://github.com/vineetgala/iitbsimulator" target="_blank" rel="noopener">Contribute</a>
       </div>
-      <label id="cheat"
-        ><span>Cheat code<small id="cheats"></small></span
-        ><input id="code" type="text" placeholder="Type it here" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"
-      /></label>
+      <section id="cheat" aria-labelledby="cheath">
+        <h3 id="cheath">Cheat codes</h3>
+        <p><span class="kb">Type one while you walk, or click it here.</span><span class="tp">Tap one.</span> Again to stop.</p>
+        <div id="cheats"></div>
+      </section>
       <details id="keys">
         <summary>Keys</summary>
         <dl>
@@ -1879,11 +1899,7 @@
           <b>Mind your step.</b> Trees, walls, vehicles, benches, animals and people are solid. Traffic brakes for you or goes round. The
           campus wall can be hopped with E.
         </li>
-        <li>
-          There are nine <b>cheat codes</b>. Type them while you walk, or in the menu. Hints, most of them in Hindi: mother cow, dog,
-          leopard, who took India to the moon, everybody dance, half a crocodile, first in class, what makes engines go faster, and what
-          everybody calls the December festival.
-        </li>
+        <li>There are nine <b>cheat codes</b>. All of them are in the menu.</li>
       </ul>
       <h3>Also here</h3>
       <ul>

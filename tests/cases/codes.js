@@ -90,14 +90,20 @@ type('nitro');
 type('moodi');
 if (!C.crew.on) bad.push('moodi');
 type('moodi');
-// the menu field, and nothing else touched on the way
+// the list in the menu: all of them are there, a tap starts one and marks it, and nothing else was touched on the way
+const but = document.querySelector('#cheats [data-c=isro]');
 document.getElementById('menub').click();
-const f = document.getElementById('code');
-f.value = 'Isro ';
-f.dispatchEvent(new Event('input'));
+but.click();
 if (!P.moon || !document.getElementById('menu').hidden) bad.push('menu');
-type('isro');
+document.getElementById('menub').click();
+if (but.getAttribute('aria-pressed') !== 'true' || document.querySelectorAll('#cheats [aria-pressed=true]').length !== 1) bad.push('mark');
+but.click();
+if (P.moon) bad.push('off');
 if (C.sound.on !== sound) bad.push('sound changed');
 if (C.mode !== mode) bad.push('mode changed');
 if (C.report.on) bad.push('report opened');
-return { ok: !bad.length && C.codes.found === C.codes.all.length, bad, found: C.codes.found, ...out };
+return {
+  ok: !bad.length && C.codes.all.join() === [...document.querySelectorAll('#cheats button')].map((b) => b.dataset.c).join(),
+  bad,
+  ...out,
+};

@@ -1,19 +1,26 @@
-// The cheat codes: typed anywhere on a keyboard, in the menu, or in the search box of the map. The same word again ends it.
-// To add one, give it a line in makeCodes with what it does; start it with a letter that is no shortcut (M is put right again).
+// The cheat codes: typed anywhere on a keyboard or in the search box of the map, or tapped in the menu. The same word again ends it.
+// To add one, give it a line in LIST and one in makeCodes with what it does; start it with a letter that is no shortcut (M is put right again).
 import { ground, lakeAt, mobile } from './core.js';
 import { party } from './moves.js';
 import { canter } from './beasts.js';
 import { near } from './solid.js';
 const { sin, cos, min, max, abs, hypot, atan2 } = Math,
   wrap = (a) => atan2(sin(a), cos(a)),
-  KEPT = 'iitb-campus-codes';
+  // what the menu says about them
+  LIST = {
+    gaumata: 'Cow herd',
+    kutta: 'Dog pack',
+    tendua: 'Leopard',
+    magar: 'Crocodiles',
+    nacho: 'All dance',
+    topper: 'Big heads',
+    isro: 'Moon jump',
+    nitro: 'Go faster',
+    moodi: 'Star cast',
+  };
 export function makeCodes({ P, life, toast, foot, walk, crew, sound }) {
   const herds = {};
-  let found = new Set(),
-    beat = -1;
-  try {
-    found = new Set(JSON.parse(localStorage.getItem(KEPT)) || []);
-  } catch {}
+  let beat = -1;
   const free = (x, z, r = 0.5) => P.room(x, z, r) && !near(x, z, 0.4) && !(lakeAt(x, z)?.lvl - ground(x, z) > 0.3);
   // an animal that keeps to its place beside you: walks when you walk, runs when you run, goes round what is in the way
   const follow = (h, i, o) => {
@@ -103,7 +110,7 @@ export function makeCodes({ P, life, toast, foot, walk, crew, sound }) {
       return bye;
     }
     if (herds[k]) end(k);
-    if (P.wet || P.tree || P.y - ground(P.x, P.z) > 1.2) return ['Not enough room here', 'Try it outside, on the ground.', true];
+    if (P.wet || P.tree || P.y - ground(P.x, P.z) > 1.2) return ['Not enough room here', 'Try it outside, on the ground.'];
     const h = (herds[k] = { l: [], bye: 0 });
     for (let i = 0; i < o.n; i++) {
       const s = place(o.from + (i % 3) * 1.4, P.cy + (i - (o.n - 1) / 2) * 0.35);
@@ -115,7 +122,7 @@ export function makeCodes({ P, life, toast, foot, walk, crew, sound }) {
     }
     if (h.l.length) return hi;
     delete herds[k];
-    return ['Not enough room here', 'Try it in the open.', true];
+    return ['Not enough room here', 'Try it in the open.'];
   };
   const flip = (set, hi, bye) => {
     let on = false;
@@ -166,6 +173,18 @@ export function makeCodes({ P, life, toast, foot, walk, crew, sound }) {
             ]
           : ['That was fun', 'They are off to the next show.'],
     };
+  const out = (k) => () => !!herds[k] && !herds[k].bye,
+    ON = {
+      gaumata: out('cow'),
+      kutta: out('dog'),
+      tendua: out('leopard'),
+      magar: out('croc'),
+      nacho: () => party.on,
+      topper: () => big,
+      isro: () => !!P.moon,
+      nitro: () => !!P.nitro,
+      moodi: () => crew.on,
+    };
   let big = false,
     size = 1;
   const heads = (k) => {
@@ -177,22 +196,15 @@ export function makeCodes({ P, life, toast, foot, walk, crew, sound }) {
   return {
     all: Object.keys(CODES),
     herds,
-    get found() {
-      return found.size;
-    },
+    list: Object.entries(LIST),
+    on: (c) => ON[c](),
     // is this the beginning of a code? Then its letters are not shortcuts
     begins: (s) => Object.keys(CODES).some((c) => c.startsWith(s)),
     run(s) {
       const c = s.trim().toLowerCase();
       if (!Object.hasOwn(CODES, c)) return false;
       if (!foot()) walk();
-      const [h, x, no] = CODES[c]();
-      if (!no) {
-        found.add(c);
-        try {
-          localStorage.setItem(KEPT, JSON.stringify([...found]));
-        } catch {}
-      }
+      const [h, x] = CODES[c]();
       toast(`<strong>${h}</strong>${x}`, 5200);
       return true;
     },
