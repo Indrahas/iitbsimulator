@@ -77,13 +77,13 @@ const sway = still.map((o) => {
 out.dancing = `${sway.filter((v) => v > 0.004).length} of ${still.length}`;
 if (!still.length || sway.filter((v) => v > 0.004).length < still.length * 0.6) bad.push('nacho');
 type('nacho');
-type('topper');
+type('maggu');
 go(1);
 const head = P.pp.b.head.scale.x,
   real = C.life.folk.all.some((o) => o.prof && o.p && o.p.b.head.scale.x > 1);
-type('topper');
+type('maggu');
 go(1);
-if (!(head > 1.7 && P.pp.b.head.scale.x === 1) || real) bad.push('topper');
+if (!(head > 1.7 && P.pp.b.head.scale.x === 1) || real) bad.push('maggu');
 type('nitro');
 if (!P.nitro) bad.push('nitro');
 type('nitro');
