@@ -545,11 +545,12 @@ export function makeFight(scene, P, life, parked) {
     for (const a of life.agents) see(a, a.g.position);
     for (const w of life.crew?.list || []) see(w, w.g.position);
     for (const w of life.folk?.list || []) see(w, w.g.position);
+    for (const w of life.people?.list || []) see(w, w.g.position);
     return b;
   }
   // is there anybody a punch could reach in a step or two? (the fist button on a phone shows only then)
   const close = () => {
-    for (const L of [life.agents, life.crew?.list || [], life.folk?.list || []])
+    for (const L of [life.agents, life.crew?.list || [], life.folk?.list || [], life.people?.list || []])
       for (const o of L) {
         const g = o.g.position;
         if (o.p && !o.prof && up(o) && o.g.visible && abs(g.x - P.x) < 3.5 && abs(g.z - P.z) < 3.5 && abs(g.y - P.y) < 1.5) return true;
@@ -575,12 +576,14 @@ export function makeFight(scene, P, life, parked) {
     Y.gd = 1.9;
     Y.o = aim(run);
     Y.near = Y.o;
+    F.swings++;
     P.fade(0.07);
     return true;
   }
-  function hurt(n, x, z) {
+  // down: another player hit you, and the campus server has done the counting
+  function hurt(n, x, z, down) {
     if (P.ko) return;
-    const big = (Y.hp -= n > 2 ? 1.7 : 1) <= 0;
+    const big = down ?? (Y.hp -= n > 2 ? 1.7 : 1) <= 0;
     Y.n = -1;
     Y.next = false;
     Y.rn = n;
@@ -612,7 +615,7 @@ export function makeFight(scene, P, life, parked) {
       d = hypot(dx, dz) || 0.01;
     if (d > (Y.n === 4 ? 1.35 : 1.18) + (o.cyc || o.sc ? 0.45 : 0) || abs(wrap(atan2(dx, dz) - P.yaw)) > 0.8) return;
     const c = chin(o),
-      big = F_hit(o, Y.n, dx / d, dz / d);
+      big = o.online ? life.people.hit(o, Y.n, dx / d, dz / d) : F_hit(o, Y.n, dx / d, dz / d);
     Y.stop = big ? 0.075 : 0.045;
     F.hits++;
     const s = calm ? 0.2 : 1;
@@ -737,6 +740,8 @@ export function makeFight(scene, P, life, parked) {
   }
   const F = {
     hits: 0,
+    swings: 0,
+    ring,
     punch,
     summon,
     hit: F_hit,

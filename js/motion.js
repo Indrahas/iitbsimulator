@@ -695,6 +695,8 @@ export function ride(p, ph, o = {}) {
   face(p, 0, -lean * 1.3);
 }
 // seated: seat = height of the cushion, floor = height under the feet; hands on laps or on a wheel
+// somebody new in the same place: measure again
+export const measure = (p) => (geo.delete(p), gd.delete(p));
 export function sit(p, o = {}) {
   const b = p.b,
     K = 1 / (p.g.scale.x || 1),

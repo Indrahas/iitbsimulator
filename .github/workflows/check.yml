@@ -12,3 +12,4 @@ jobs:
           node-version: 22
       - run: node tests/check.mjs
       - run: node tests/chat.mjs
+      - run: node tests/campus.mjs

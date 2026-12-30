@@ -2,9 +2,10 @@
 import * as THREE from 'three';
 import { D, U, ground, buildingAt, lakeAt, X0, X1, Z0, Z1 } from './core.js';
 import { person as body, bodyMat } from './bodies.js';
-import { gait, ride, umbrella, watch, ss, mix, clamp } from './motion.js';
+import { LOOKS } from './looks.js';
+import { gait, ride, umbrella, watch, measure, ss, mix, clamp } from './motion.js';
 import { shuffle, FALL, UP } from './fists.js';
-import { party, dance, scoot, astride, swim, climb, perch, fall, vault, spring, over as onto } from './moves.js';
+import { party, dance, scoot, astride, swim, climb, perch, fall, vault, spring, hail, forget, over as onto } from './moves.js';
 import { lit, rideOf, scooterOf, brolly } from './cast.js';
 import { canter } from './beasts.js';
 import { circle, each, gap, hit, near, movers } from './solid.js';
@@ -154,12 +155,7 @@ export function makePlayer(scene, { trees, parked, lake }) {
       );
     };
   } // through your own eyes only the hands stay
-  const pp = body({
-      f: 0,
-      parts: ['Mface', 'Marm', 'Hside', 'Mtee', 'Mcot', 'Mleg', 'Mfeet', 'float', 'pack', 'Mstrap'],
-      pal: { 1: ['#a07355', 4], 2: ['#e8e2d2', 10], 3: ['#2b3140', 9], 4: '#15100d', 5: ['#2a2420', 5], 7: '#a8442a', 8: '#5f2418' },
-      mat: own,
-    }),
+  const pp = body({ ...LOOKS[0], mat: own }),
     mine = lit({}, { solid: 1 }),
     RED = '#c0392b';
   const um = brolly('#1c5a9c');
@@ -388,6 +384,27 @@ export function makePlayer(scene, { trees, parked, lake }) {
       pp.b.hips.position.lerpVectors(oh, pp.b.hips.position, k);
     };
   P.fade = fade;
+  // somebody else's clothes, or somebody else altogether. Everybody holds on to pp, so it stays and gets new insides
+  P.look_ = 0;
+  P.wear = (n) => {
+    if (n === P.look_ || !LOOKS[n]) return;
+    P.look_ = n;
+    const at = pp.g.parent,
+      q = body({ ...LOOKS[n], mat: own });
+    q.g.position.copy(pp.g.position);
+    q.g.rotation.copy(pp.g.rotation);
+    at?.remove(pp.g);
+    pp.m.forEach((m) => m.geometry.dispose());
+    q.b.head.scale.copy(pp.b.head.scale);
+    Object.assign(pp, q);
+    delete pp.mo;
+    forget(pp);
+    measure(pp);
+    BN.splice(0, BN.length, ...Object.values(pp.b));
+    fd = 0;
+    L1(pp.g);
+    at?.add(pp.g);
+  };
   P.floor = floorP;
   P.nudge = (dx, dz) => {
     const r = inPlace(P.x, P.z) ? 0.34 : 0.5,
@@ -529,7 +546,10 @@ export function makePlayer(scene, { trees, parked, lake }) {
           M.color = RED;
           M.m = ownC || (ownC = OWN());
           if (left) {
-            parked.cycle.take(left);
+            if (!left.gone) {
+              P.onTake?.(left);
+              parked.cycle.take(left);
+            }
             left = null;
           }
         }
@@ -585,6 +605,7 @@ export function makePlayer(scene, { trees, parked, lake }) {
     reset();
     if (M.m) {
       const q = parked[M.k].add(x, z, yaw, new THREE.Color(M.color));
+      P.onPark?.(q);
       if (M.own) left = q;
     } else {
       M.a.rid = false;
@@ -1095,6 +1116,10 @@ export function makePlayer(scene, { trees, parked, lake }) {
       else P.ph = gait(pp, P.x, P.y, P.z, P.yaw, dt, P.t, { floor: tread, straps: !um.visible && !B }).u * TAU + 1.57;
       if (B) P.fight.pose(dt);
       else if (party.k > 0.01 && P.v < 0.2 && !P.up && !um.visible) dance(pp);
+      if (P.hi > 0) {
+        P.hi -= dt;
+        if (!B) onto(pp, min(1, P.hi * 4, (2.4 - P.hi) * 5), () => hail(pp, 'R', P.t));
+      }
       if (um.visible) {
         umbrella(pp);
         um.position.y = pp.b.hips.position.y - 0.93;
@@ -1252,6 +1277,7 @@ export function makePlayer(scene, { trees, parked, lake }) {
             t: `Ride this ${q.it.k}`,
             go: () => {
               const i = q.it;
+              P.onTake?.(i);
               parked[i.k].take(i);
               if (i === left) {
                 left = null;

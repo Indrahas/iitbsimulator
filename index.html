@@ -23,6 +23,8 @@
       content="An unofficial, explorable 3D map of the IIT Bombay campus in Powai. Look down on it, fly a drone, walk, cycle or ride the tum-tum shuttle, search hostels and departments, get walking directions, change the time of day and turn on the monsoon. A campus simulator built from open map and satellite data, with 33,000 mapped campus trees, between two lakes."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- the live campus: its server, and the only pages that use it. Copies and tests are on their own -->
+    <meta name="campus" content="wss://iitb-campus.iitbsimulator.workers.dev/campus" data-on="iitbsimulator.vercel.app" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -575,6 +577,7 @@
       #chwho input::placeholder {
         font-size: 15px;
       }
+      #ask input,
       #chform input {
         width: 100%;
         min-width: 0;
@@ -615,6 +618,184 @@
           top: 14px;
           height: calc(100% - 60px);
         }
+      }
+      /* the people who are really here */
+      #names {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      #names div {
+        position: absolute;
+        left: 0;
+        top: 0;
+        padding: 1px 8px 2px;
+        border-radius: 9px;
+        background: rgba(12, 22, 18, 0.62);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.35;
+        white-space: nowrap;
+        will-change: transform;
+      }
+      #names div[hidden] {
+        display: none;
+      }
+      #names .mate {
+        background: #c2500a;
+      }
+      body:not(.others) .onk {
+        display: none;
+      }
+      #ask {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        width: min(380px, calc(100% - 28px));
+        padding: 13px 17px 15px;
+        z-index: 5;
+      }
+      #ask h2 {
+        margin: 0;
+        font:
+          700 20px/1.25 'Baloo 2',
+          Mukta,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      #ask p {
+        margin: 2px 0 0;
+        color: var(--dim);
+      }
+      #ask form {
+        display: grid;
+        gap: 7px;
+        margin-top: 9px;
+      }
+      #ask .row,
+      #crbox .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 10px;
+      }
+      #ask .btn {
+        min-height: 42px;
+        min-width: 84px;
+      }
+      #ask .btn kbd,
+      #crbox .btn kbd {
+        margin-left: 6px;
+        background: rgba(127, 127, 127, 0.25);
+        color: inherit;
+      }
+      body:has(#ask:not([hidden])) #tour,
+      body:has(#ask:not([hidden])) #toast {
+        display: none;
+      }
+      .touch:has(#ask input:focus) :is(#stick, #jump, #fist, #act) {
+        display: none;
+      }
+      #chtabs,
+      .seg {
+        display: flex;
+        padding: 3px;
+        border-radius: 9px;
+        background: var(--fill);
+      }
+      .seg {
+        flex: 1;
+      }
+      #chtabs button,
+      .seg button {
+        position: relative;
+        flex: 1;
+        height: 34px;
+        border-radius: 7px;
+        font-weight: 500;
+        font-size: 14.5px;
+      }
+      .touch #chtabs button,
+      .touch .seg button {
+        height: 40px;
+      }
+      :is(#chtabs, .seg) button[aria-pressed='true'] {
+        background: var(--bg);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+        font-weight: 600;
+      }
+      #chtabs i {
+        margin-left: 6px;
+        padding: 0 6px;
+        border-radius: 9px;
+        background: #c0341d;
+        color: #fff;
+        font-style: normal;
+        font-size: 12.5px;
+      }
+      #chtabs i:empty {
+        display: none;
+      }
+      #crbox {
+        max-height: 45%;
+        overflow-y: auto;
+        flex: none;
+      }
+      #crbox p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.4;
+      }
+      #crbox .mate {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 3px 0;
+      }
+      #crbox .mate b {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #crbox .mate span {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      #crbox .mate b:has(+ button) {
+        flex: 1;
+      }
+      #crbox .btn {
+        min-height: 34px;
+        padding: 0 10px;
+        font-size: 14px;
+        flex: none;
+      }
+      .touch #crbox .btn {
+        min-height: 42px;
+      }
+      #chlog .note {
+        margin: 6px 0;
+        font-size: 14px;
+        color: var(--dim);
+      }
+      #onn {
+        flex: 1;
+        font-style: normal;
+        font-weight: 500;
+        color: var(--dim);
+      }
+      #outfit {
+        min-height: 38px;
+        font-size: 14.5px;
       }
       /* the see-through controls of a computer. No blur: it would cost frames over a moving picture */
       #dockbar {
@@ -1808,6 +1989,9 @@
     <link rel="modulepreload" href="js/sound.js" />
     <link rel="modulepreload" href="js/report.js" />
     <link rel="modulepreload" href="js/chat.js" />
+    <link rel="modulepreload" href="js/people.js" />
+    <link rel="modulepreload" href="js/along.js" />
+    <link rel="modulepreload" href="js/looks.js" />
     <link rel="modulepreload" href="js/timeline.js" />
     <link rel="modulepreload" href="js/stats.js" />
     <link rel="modulepreload" href="js/codes.js" />
@@ -1861,6 +2045,7 @@
   <body>
     <canvas id="view" aria-label="3D map of the IIT Bombay campus"></canvas>
     <div id="labels"></div>
+    <div id="names" aria-hidden="true"></div>
     <button id="menub" aria-label="Menu" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span></span><kbd>Esc</kbd>
     </button>
@@ -1880,7 +2065,11 @@
     <section id="chat" class="panel" role="dialog" aria-labelledby="chath" hidden>
       <button class="x" id="chatx" aria-label="Close the chat">×</button>
       <h2 id="chath">Campus chat</h2>
+      <div id="chtabs" role="group" aria-label="Who you talk to" hidden>
+        <button aria-pressed="true">Global<i></i></button><button aria-pressed="false">Crew<i></i></button>
+      </div>
       <p id="chrule">Everybody on the site can read this. Be nice. Three reports take a message down.</p>
+      <div id="crbox" hidden></div>
       <div id="chlog" role="log" tabindex="0" aria-label="Messages"></div>
       <p id="chdown" hidden>The chat is not answering. Trying again.</p>
       <p id="chnote" role="status"></p>
@@ -1942,6 +2131,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M6 20h12" /></svg>
     </button>
     <div id="alt" hidden><button data-k="1" aria-label="Up">▲</button><button data-k="-1" aria-label="Down">▼</button></div>
+    <section id="ask" class="panel" role="alertdialog" aria-label="Tag along" hidden></section>
     <section id="tour" class="panel" hidden aria-live="polite">
       <div id="tourdots" aria-hidden="true"></div>
       <h2></h2>
@@ -2012,6 +2202,15 @@
       <div class="line">
         <span>Sound</span><button id="sound" class="sw" role="switch" aria-checked="true" aria-label="Sound"><i></i></button>
       </div>
+      <div class="line" id="onl" hidden>
+        <span>Others</span><em id="onn"></em
+        ><button id="others" class="sw" role="switch" aria-checked="true" aria-label="Be on campus with other people"><i></i></button>
+      </div>
+      <div class="line" id="youl" hidden>
+        <span>You</span>
+        <div id="sex" class="seg" role="group" aria-label="Who you are"><button>Man</button><button>Woman</button></div>
+        <button class="btn" id="outfit">Next outfit</button>
+      </div>
       <div id="go">
         <button class="btn" id="dash">8:30 dash</button><button class="btn" id="gau">Proxy for Gau Mata</button
         ><button class="btn" id="search">Find a place</button><button class="btn" id="past">Timeline</button
@@ -2047,6 +2246,8 @@
           <dd>Find a place</dd>
           <dt><kbd>Y</kbd></dt>
           <dd>Campus chat</dd>
+          <dt class="onk"><kbd>Q</kbd></dt>
+          <dd class="onk">Wave</dd>
           <dt><kbd>B</kbd></dt>
           <dd>Report a problem, with a picture of what you see</dd>
           <dt><kbd>Esc</kbd></dt>
@@ -2109,6 +2310,10 @@
       <p>
         What you post in the campus chat can be read by everybody on the site, with the name you give. It goes after a week, or sooner when
         the chat is busy.
+      </p>
+      <p class="onk">
+        Others on campus see the name you give, where you are on this map and what you do here, never where you really are. Your crew's chat
+        goes to your crew only. Neither is kept. To be by yourself, switch Others off in the menu.
       </p>
       <h3>The five ways to look around</h3>
       <ul>

@@ -1,4 +1,5 @@
 // The chat of the whole campus: a name, a batch or department if you like, and a line for everybody who has the site open.
+// Its second tab is for your crew alone. That goes over the campus server (people.js) and is not kept anywhere.
 // api/_chat.mjs keeps the messages. Where it has no database, the button never shows.
 import { mobile } from './core.js';
 const $ = (i) => document.getElementById(i),
@@ -32,7 +33,9 @@ const ago = (t) => {
   const m = (Date.now() - t) / 60000;
   return m < 1 ? 'now' : m < 60 ? `${m | 0} min` : m < 1440 ? `${(m / 60) | 0} h` : `${(m / 1440) | 0} d`;
 };
-export function makeChat({ opened, sent }) {
+export function makeChat({ opened, sent, say, rename }) {
+  const RULE = $('chrule').textContent;
+  let hint = $('chsay').placeholder;
   const box = $('chat'),
     log = $('chlog'),
     note = (t) => ($('chnote').textContent = t),
@@ -53,7 +56,13 @@ export function makeChat({ opened, sent }) {
     drawn = '',
     busy = false,
     on = false,
-    editing = false;
+    editing = false,
+    tab = 0, // 0 everybody, 1 your crew
+    line = null, // the campus server: null where there is none, otherwise whether it answers
+    mates = false,
+    unread = 0,
+    waiting = '';
+  const crewLog = [];
   if (!/^[\w-]{16,40}$/.test(id)) {
     id = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
     save(localStorage, 'campus-chat-id', id);
@@ -95,7 +104,8 @@ export function makeChat({ opened, sent }) {
       b.onclick = () => act(m, what);
       h.append(b);
     };
-    if (key) (tool('Remove', 'Remove', 'remove'), tool('Ban', 'Ban the sender of', 'ban'));
+    if (m.live) void 0;
+    else if (key) (tool('Remove', 'Remove', 'remove'), tool('Ban', 'Ban the sender of', 'ban'));
     else if (!m.k && !m.own) tool('Report', 'Report', 'report');
     d.append(h, el('p', '', m.m));
     return d;
@@ -106,8 +116,22 @@ export function makeChat({ opened, sent }) {
       own = load(localStorage, 'campus-chat-own').split(' '),
       fresh = l.filter((m) => m.t > last && !own.includes(m.i)).length;
     for (const m of l) m.own = own.includes(m.i);
-    $('chatb').querySelector('i').textContent = !box.hidden || !fresh ? '' : fresh > 9 ? '9+' : fresh;
+    const all_ = fresh + unread;
+    $('chatb').querySelector('i').textContent = !box.hidden || !all_ ? '' : all_ > 9 ? '9+' : all_;
+    [...$('chtabs').children].forEach((b, i) => {
+      const n = i ? unread : fresh;
+      b.lastChild.textContent = i === tab || !n ? '' : n > 9 ? '9+' : n;
+    });
     if (box.hidden) return;
+    if (tab) {
+      const now = 'crew' + crewLog.length + ago(crewLog.at(-1)?.t || 0);
+      if (now === drawn) return;
+      const end = !drawn || log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+      drawn = now;
+      log.replaceChildren(...crewLog.map((m) => (m.note ? el('p', 'note', m.note) : row({ ...m, live: true }))));
+      if (end) log.scrollTop = 1e6;
+      return;
+    }
     if (l.length) save(localStorage, 'campus-chat-seen', (last = Math.max(last, l.at(-1).t)));
     const now = l.map((m) => m.i + ago(m.t)).join() + !!key;
     if (now === drawn) return;
@@ -125,13 +149,31 @@ export function makeChat({ opened, sent }) {
       calm = j.list.at(-1)?.i === list.at(-1)?.i ? calm + 1 : 0;
       list = j.list;
       mine = mine.filter((m) => Date.now() - m.t < 2e4);
-      $('chsay').placeholder = j.off && !key ? 'Paused for a bit' : 'Say something to everybody';
+      hint = j.off && !key ? 'Paused for a bit' : 'Say something to everybody';
+      if (!tab) $('chsay').placeholder = hint;
       draw();
       return true;
     } catch {
       return false;
     }
   };
+  // which of the two you are in
+  const turn = (n) => {
+    tab = n;
+    const crew = n === 1;
+    [...$('chtabs').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+    $('chtabs').hidden = line === null || !on; // both there, or nothing to choose
+    $('chrule').textContent = crew ? 'Only your crew can read this. It is not kept.' : RULE;
+    $('crbox').hidden = !crew;
+    $('chform').hidden = log.hidden = crew && !mates;
+    if (crew) $('chdown').hidden = true;
+    $('chsay').placeholder = crew ? 'Say something to your crew' : hint;
+    if (crew) unread = 0;
+    note('');
+    drawn = '';
+    draw();
+  };
+  [...$('chtabs').children].forEach((b, i) => (b.onclick = () => turn(i)));
   // quick while the chat is open and people talk, slow otherwise, and not at all in a hidden tab
   const tick = async () => {
     clearTimeout(timer);
@@ -141,9 +183,10 @@ export function makeChat({ opened, sent }) {
     if (r && !on) {
       on = true;
       $('chatb').hidden = false;
+      turn(tab);
     }
     if (!on) return;
-    if (!box.hidden && !busy) $('chdown').hidden = r;
+    if (!box.hidden && !busy) $('chdown').hidden = r || tab === 1;
     clearTimeout(timer);
     timer = setTimeout(tick, box.hidden ? 60000 : calm > 20 ? 15000 : 6000);
   };
@@ -171,17 +214,17 @@ export function makeChat({ opened, sent }) {
     draw();
   };
   const open = () => {
-    if (!on) return;
+    if (!on && line === null) return;
     opened();
     box.hidden = false;
     drawn = '';
     calm = 0;
     editing = false;
     who();
-    draw();
+    turn(!on || (mates && unread) ? 1 : tab);
     fit();
     tick();
-    if (!mobile) ($('chwho').hidden ? $('chsay') : $('chname')).focus();
+    if (!mobile && !$('chform').hidden) ($('chwho').hidden ? $('chsay') : $('chname')).focus();
   };
   $('chatb').onclick = () => (box.hidden ? open() : close());
   $('chatx').onclick = close;
@@ -214,6 +257,18 @@ export function makeChat({ opened, sent }) {
       return $('chname').focus();
     }
     if (!m) return $('chsay').focus();
+    if (n !== load(localStorage, 'campus-chat-name') || b !== load(localStorage, 'campus-chat-dept')) rename?.(n, b);
+    if (tab) {
+      save(localStorage, 'campus-chat-name', n);
+      save(localStorage, 'campus-chat-dept', b);
+      editing = false;
+      who();
+      note('');
+      $('chsay').value = '';
+      waiting = m;
+      say(m);
+      return;
+    }
     busy = $('chsend').disabled = true;
     const r = await call({ n, b, m });
     busy = $('chsend').disabled = false;
@@ -235,15 +290,48 @@ export function makeChat({ opened, sent }) {
     sent();
   };
   setTimeout(tick, 2500); // after the map has settled
+  const push = (m) => {
+    crewLog.push({ t: Date.now(), ...m });
+    if (crewLog.length > 80) crewLog.shift();
+    if (!m.note && !m.mine && (box.hidden || !tab)) unread++;
+    draw();
+  };
   return {
     open,
     close,
+    // ---- for along.js
+    crew: (m, own) => {
+      if (own) waiting = '';
+      push({ n: m.n, m: m.m, mine: own });
+    },
+    note: (t) => push({ note: t }),
+    crewed(v) {
+      if (v === mates) return;
+      mates = v;
+      if (!v) crewLog.length = unread = 0;
+      if (v || tab) turn(1); // a new crew is what you want to talk to
+    },
+    line(v) {
+      line = v;
+      $('chatb').hidden = false;
+      turn(on ? tab : 1);
+    },
+    refused(why) {
+      note(why === 'private' ? 'Leave out phone numbers and email addresses.' : WHY[why]);
+      if (waiting && !$('chsay').value) $('chsay').value = waiting;
+      waiting = '';
+    },
+    renamed(n, b) {
+      $('chname').value = n;
+      $('chdept').value = b;
+      who();
+    },
     tick,
     get on() {
       return !box.hidden;
     },
     get ready() {
-      return on;
+      return on || line !== null;
     },
   };
 }

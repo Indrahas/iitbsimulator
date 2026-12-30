@@ -27,6 +27,8 @@ import { makeMissions } from './missions.js';
 import { makeSound } from './sound.js';
 import { makeReport } from './report.js';
 import { makeChat } from './chat.js';
+import { makePeople } from './people.js';
+import { makeAlong } from './along.js';
 import { timeline } from './timeline.js';
 import { stats } from './stats.js';
 import { makeCodes } from './codes.js';
@@ -113,6 +115,8 @@ let sel = null,
   q = lite ? 0 : 2,
   sound = null,
   report = null,
+  people = null, // everybody else who is on campus right now
+  along = null,
   chat = null,
   codes = null,
   quest = null, // the missions: js/missions.js
@@ -1172,6 +1176,7 @@ function mini() {
     route.P.forEach((q, i) => g[i ? 'lineTo' : 'moveTo']((q[0] - X0) * mm.k, (q[1] - Z0) * mm.k));
     g.stroke();
   }
+  people?.on && people.mini(g, mm.k, z / mm.k);
   g.restore();
   g.save();
   g.translate(s / 2, s / 2);
@@ -1317,6 +1322,7 @@ function inputs() {
   );
   const typing = () => /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && document.activeElement.type !== 'range';
   addEventListener('keydown', (e) => {
+    if (along?.on && !(typing() && e.key !== 'Escape') && along.key(e)) return void e.preventDefault();
     if (e.key === 'Escape') {
       if (report.on) report.close();
       else if (chat?.on) chat.close();
@@ -1370,6 +1376,10 @@ function inputs() {
     if (foot() && e.code === 'KeyF') {
       e.preventDefault();
       if (!e.repeat) swing();
+      return;
+    }
+    if (along?.on && mode === 'walk' && e.code === 'KeyQ' && !e.repeat) {
+      P.hi = 2.4;
       return;
     }
     if (e.code === 'KeyH' && !mobile && !e.repeat) {
@@ -1594,8 +1604,9 @@ function reach(dt) {
   if ((offT -= dt) > 0) return;
   offT = 0.12;
   const tk = talk.offer(),
-    of = talk.on ? null : quest.offer() || P.offer(life);
-  show(talk.on ? tk : tk && !(of && /^(Ride the|Get off|Get out|Jump|Mark )/.test(of.t)) ? tk : of);
+    pe = talk.on || !along ? null : along.offer(),
+    of = talk.on ? null : quest.offer() || (pe && !pe.mate ? pe : P.offer(life) || pe);
+  show(talk.on ? tk : tk && !(of && /^(Ride the|Get off|Get out|Jump|Mark |Tag along|Follow|Stop following)/.test(of.t)) ? tk : of);
   thumbs();
   if (P.wet && poolAt(P.x, P.z))
     once(
@@ -1727,6 +1738,8 @@ function step(dt) {
   let cut = 0,
     ex = 1;
   life.tick(dt, t, cam, mode === 'ride' ? bus : null, foot());
+  people?.tick(dt, t);
+  along?.tick(dt);
   codes?.tick(dt);
   fight.fx(dt, cam);
   props.tick(cam.position);
@@ -1821,7 +1834,11 @@ function step(dt) {
     if (cyF && stick.x) P.cy -= stick.x * dt * 1.5;
     const x0 = P.x,
       z0 = P.z;
-    P.step(dt, ix, cyF ? Math.max(iz, -0.25) : iz, run, st.rain, P.cy + (eyes ? 0 : aside(dt, ix || iz)));
+    const go = along?.lead(dt, Math.hypot(ix, iz) > 0.1);
+    if (go) {
+      P.step(dt, 0, go.stop ? 0 : 1, go.run, st.rain, go.view ?? P.yaw);
+      if (eyes && !go.stop && performance.now() - P.free > 1200) P.cy += V.wrap(P.yaw - P.cy) * Math.min(1, dt * 2.5);
+    } else P.step(dt, ix, cyF ? Math.max(iz, -0.25) : iz, run, st.rain, P.cy + (eyes ? 0 : aside(dt, ix || iz)));
     did.walked += Math.min(1, Math.hypot(P.x - x0, P.z - z0));
     if (P.out) {
       P.out = 0;
@@ -1916,6 +1933,10 @@ function render(first) {
     labels();
     doubt.draw(cam, mode !== 'map' && mode !== 'drone');
   }
+  if (along?.on) {
+    along.names(0.016);
+    along.map(m);
+  }
   if (!m && lodT % 2 && (!mobile || route)) mini();
 }
 function loop(now) {
@@ -1979,6 +2000,15 @@ function begin() {
   ctl.target.set(START.x, y, START.z);
   cam.position.set(START.x - Math.sin(START.yaw) * 5, y + 2.6, START.z - Math.cos(START.yaw) * 5);
   back = { ...START, y };
+  if (people.at)
+    // with others about, not everybody on the very same spot
+    for (let i = 0; i < 40; i++) {
+      const x = START.x + (Math.random() - 0.5) * 9,
+        z = START.z + (Math.random() - 0.5) * 9;
+      if (P.room(x, z, 1.2) < 11 || P.near(x, z, 0.9)) continue;
+      Object.assign(back, { x, z, y: floorAt(x, z) });
+      break;
+    }
   setMode('walk');
   V.S.blend = null; // no flight in: the first picture is already the right one
   savedCam = [ctl.target.clone(), new THREE.Vector3(START.x + 150, y + 430, START.z + 290)]; // how high the map opens the first time
@@ -2049,6 +2079,7 @@ async function start(prev) {
     fight = P.fight = life.fight = makeFight(scene, P, life, props.parked);
     fight.onHit = (o, big) => {
       sound.hit(big);
+      if (o.online) return;
       talk.hurt(o);
       once(
         'hit',
@@ -2099,6 +2130,33 @@ async function start(prev) {
         release();
       },
       sent: () => stats.hit('chat/sent'),
+      say: (m) => people.send({ t: 'say', m }),
+      rename: (name, dept) => people.send({ t: 'me', name, dept }),
+    });
+    people = makePeople({
+      scene,
+      P,
+      life,
+      parked: props.parked,
+      cam,
+      foot,
+      mode: () => mode,
+      busAt: () => bus.g.position,
+      heard: (m) => along.heard(m),
+    });
+    along = makeAlong({
+      people,
+      P,
+      cam,
+      chat: () => chat,
+      toast,
+      setMode: (...a) => (select(null), setMode(...a)),
+      mode: () => mode,
+      foot,
+      crewUp: () => {
+        keys.clear();
+        release();
+      },
     });
     report = makeReport({
       view: () => (render(), [$('view'), $('view').width, $('view').height]),
@@ -2196,6 +2254,7 @@ async function start(prev) {
       last = n;
       loop(n);
       requestAnimationFrame(() => boot.done()); // the picture is really there
+      along.start?.();
     });
     // a phone may take the graphics memory away while you are in another app
     $('view').addEventListener('webglcontextlost', (e) => e.preventDefault());
@@ -2276,6 +2335,12 @@ async function start(prev) {
       },
       get report() {
         return report;
+      },
+      get people() {
+        return people;
+      },
+      get along() {
+        return along;
       },
       set q(v) {
         q = v;

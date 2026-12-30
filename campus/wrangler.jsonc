@@ -1,0 +1,11 @@
+{
+  "name": "iitb-campus",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": { "bindings": [{ "name": "CAMPUS", "class_name": "Campus" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Campus"] }],
+  "vars": {
+    "SITES": "https://iitbsimulator.vercel.app", // pages that may connect
+    "DAY": "80000", // requests a day before we close until tomorrow. The free plan has 100000 for the whole account. "0" on a paid plan
+  },
+}

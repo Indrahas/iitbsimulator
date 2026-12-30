@@ -281,6 +281,7 @@ export function vault(p, u, W, D) {
 }
 // ---- showing off. Each of these runs on top of a standing body whose feet already know where they are
 const B4 = new WeakMap();
+export const forget = (p) => B4.delete(p); // it has other bones now
 export function over(p, k, fn) {
   if (k <= 0.01) return;
   let o = B4.get(p);

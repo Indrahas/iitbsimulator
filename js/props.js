@@ -613,7 +613,7 @@ export function makeProps(scene) {
         F_.dirty = false;
       },
     };
-    a.forEach((p) => add(...p));
+    a.forEach((p, i) => (add(...p).id = k[0] + i)); // the same number on every computer
     return F_;
   };
   const parked = {

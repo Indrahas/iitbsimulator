@@ -13,6 +13,6 @@ return JSON.stringify({
   cars: Object.keys(C.props || {}).join(),
   failed: performance
     .getEntriesByType('resource')
-    .filter((r) => r.responseStatus >= 400)
+    .filter((r) => r.responseStatus >= 400 && !r.name.endsWith('/api/chat')) // the test server has no chat
     .map((r) => r.name),
 });

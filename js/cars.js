@@ -3966,6 +3966,29 @@ class Shape {
     for (const m of [this.mb, this.mf, this.mw]) m.dispose();
   }
 }
+// somebody else's car, wherever they say it is
+export class Guest {
+  constructor(k, hex) {
+    this.c = { k, T: TYPES[k], col: new THREE.Color(hex), me: 0.9, x: 0, z: 0, yaw: 0, y: 0 };
+    this.B = LOT.ghost(this.c);
+    this.S = new Shape(LOT.scene, this.c);
+    this.g = this.S.g;
+  }
+  put(x, y, z, yaw, v, dt, D) {
+    const B = this.B,
+      w = wrap(yaw - B.yaw);
+    B.yaw = yaw;
+    B.x = x + sin(yaw) * B.zc;
+    B.z = z + cos(yaw) * B.zc;
+    B.rest(y);
+    B.st += (clamp(abs(v) > 1 && dt ? (w / dt / v) * 2.6 : 0, -0.5, 0.5) - B.st) * min(1, dt * 6);
+    this.pw = (this.pw || 0) + (v * dt) / this.c.T.R;
+    B.pw.fill(this.pw);
+    this.S.lod(D > (mobile ? 16 : 34));
+    this.S.pose(B, { lamp: U.uNight.value > 0.25 ? 1 : 0, brk: v < this.v - 0.02 ? 1 : 0, drv: 1 });
+    this.v = v;
+  }
+}
 // puts a model (Shape or cab) where the solver says: wheels on the ground, body on its springs
 function seatOn(o, B) {
   const s = sin(B.yaw),

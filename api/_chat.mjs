@@ -52,7 +52,7 @@ const short = (w) => w.replace(/(.)\1+/g, '$1'),
     for (const x of set) if (/(.)\1\1/.test(b) && short(x) === short(b)) return true;
     return false;
   };
-const clean = (s, n) =>
+export const clean = (s, n) =>
   (typeof s === 'string' ? s : '')
     .normalize('NFC')
     .replace(/[\p{Cc}\p{Cf}\p{Co}\p{Zl}\p{Zp}]/gu, (c) => (c === '\u200d' || c === '\u200c' ? c : ' ')) // hidden signs, but not those inside emoji and Hindi
@@ -77,6 +77,9 @@ export const stars = (s) =>
 const NOT_YOU = /^(admin|administrator|moderator|mod|maker|official|iitb|iitbombay|director|vineetgala)$/,
   PROF = /^\s*prof(essor)?\b/i; // nobody speaks for a teacher
 
+// may somebody go by this name? Gives the reason if not
+export const named = (n, mod) =>
+  n.length < 2 || !/\p{L}/u.test(n) ? 'name' : !mod && (NOT_YOU.test(bare(n)) || PROF.test(n)) ? 'taken' : judge(n);
 export async function chat(req, { db, admin, salt = '' }, ip) {
   const get = req.method === 'GET';
   if (!get && req.method !== 'POST') return answer(405, { error: 'method' });
@@ -166,10 +169,10 @@ export async function chat(req, { db, admin, salt = '' }, ip) {
     const n = clean(q.n, 24),
       b = clean(q.b, 20),
       m = clean(q.m, LONG);
-    if (n.length < 2 || !/\p{L}/u.test(n)) return answer(400, { error: 'name' });
+    const odd = named(n, mod);
+    if (odd) return answer(400, { error: odd });
     if (!m) return answer(400, { error: 'empty' });
-    if (!mod && (NOT_YOU.test(bare(n)) || PROF.test(n))) return answer(400, { error: 'taken' });
-    const no = judge(n) || judge(b) || (mod ? null : judge(m));
+    const no = judge(b) || (mod ? null : judge(m));
     if (no) return answer(400, { error: no });
     const l = await list();
     if (l[0]?.i === 'off' && !mod) return answer(503, { error: 'paused' });
