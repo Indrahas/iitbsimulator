@@ -10,6 +10,16 @@
   "updates": [
     {
       "date": "2026-12-30",
+      "title": "Cricket, for everybody",
+      "changes": [
+        "Play cricket with others on the Gymkhana ground, at Hostel 2 and Hostel 3 and on the western ground. Alone or with friends: the computer plays whoever is missing.",
+        "Bat, bowl, keep wicket and field. Captains pick the teams, and a PIN keeps a game among friends.",
+        "Watching or waiting to bat? Guess the next ball.",
+        "A second way to play, with power-ups."
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "title": "Everybody on one campus",
       "changes": [
         "Others who are on the site walk around with you, up to 500 at once.",
