@@ -1,0 +1,56 @@
+{
+  "people": [{ "name": "vineetgala", "github": "vineetgala", "made": ["Started the map"] }],
+  "updates": [
+    {
+      "date": "2026-12-30",
+      "title": "Cheat codes, and open to everyone",
+      "by": ["vineetgala"],
+      "changes": [
+        "Eight new cheat codes, and a box for them in the menu.",
+        "Report a problem from inside the map, with a picture of what you see.",
+        "The code is on GitHub. Fix your hostel and your name goes on this page."
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Faster, with sound",
+      "by": ["vineetgala"],
+      "changes": [
+        "The campus plan draws itself while the map loads.",
+        "Smaller download, and it runs lighter on slow phones and laptops.",
+        "Birds, crickets, water, rain, traffic and footsteps."
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "People worth talking to",
+      "by": ["vineetgala"],
+      "changes": [
+        "Longer conversations, with follow-up questions.",
+        "The time of day follows the clock in Mumbai.",
+        "See-through buttons on computers and a clearer screen on phones."
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Two missions and a livelier campus",
+      "by": ["vineetgala"],
+      "changes": [
+        "8:30 dash: get to LA 002 and mark yourself present.",
+        "Proxy for Gau Mata: ride the cow into class.",
+        "Convocation, dance practice, football, cricket and a guitar.",
+        "People run from the leopard and the crocodile."
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "First version",
+      "by": ["vineetgala"],
+      "changes": [
+        "The whole campus on foot, by cycle, by tum-tum, by drone and as a map.",
+        "Hostels, departments, the Convocation Hall and both lakes, with interiors where a source was found.",
+        "Climb trees, swim, and ride the cow, the dogs, the leopard and the crocodile."
+      ]
+    }
+  ]
+}

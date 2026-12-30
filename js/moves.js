@@ -325,6 +325,9 @@ export function stand(p, t, side = 1, wave = 0) {
     grip(p, o, 0.22, 0.3, 0.2);
   }
 }
+// the dance code: k eases in and out, t is the same for everybody, so the whole campus keeps the beat
+export const party = { on: false, k: 0, t: 0 };
+export const dance = (p) => over(p, party.k, () => groove(p, Math.abs(Math.round((p.seed || 0) * 7)) % 4, party.t));
 // dance, one bar every 2.2 seconds. n picks the figure
 export function groove(p, n, t) {
   const b = p.b,

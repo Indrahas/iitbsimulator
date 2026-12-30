@@ -26,6 +26,8 @@ import { makeTour, toured } from './tour.js';
 import { makeMissions } from './missions.js';
 import { makeSound } from './sound.js';
 import { makeReport } from './report.js';
+import { timeline } from './timeline.js';
+import { makeCodes } from './codes.js';
 const $ = (i) => document.getElementById(i),
   esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const CAT = {
@@ -109,6 +111,7 @@ let sel = null,
   q = lite ? 0 : 2,
   sound = null,
   report = null,
+  codes = null,
   quest = null, // the missions: js/missions.js
   drag = null;
 const lens = { map: 0, walk: 1, cycle: 1, ride: 0 },
@@ -730,6 +733,7 @@ function menu(on) {
     keys.clear();
     release();
     $('menu').scrollTop = 0;
+    $('cheats').textContent = codes ? `${codes.found} of ${codes.all.length} found` : '';
   } else shutAt = performance.now();
 }
 function turn(dx, dy, k) {
@@ -1265,7 +1269,7 @@ function inputs() {
     } else if (e.pointerType === 'mouse' && mode !== 'map') {
       edgeX = noLock ? (e.clientX < innerWidth * 0.07 ? -1 : e.clientX > innerWidth * 0.93 ? 1 : 0) : 0;
       // some browsers report one wild jump when they take the mouse
-      if (!menuOpen() && !talk?.on && $('about').hidden && Math.abs(e.movementX) < 400 && Math.abs(e.movementY) < 400)
+      if (!menuOpen() && !talk?.on && $('about').hidden && !timeline.on && Math.abs(e.movementX) < 400 && Math.abs(e.movementY) < 400)
         turn(e.movementX, e.movementY, 0.0027);
       cv.style.cursor = '';
     } else if (mode === 'map' && !e.buttons && e.pointerType === 'mouse' && performance.now() - hv > 70) {
@@ -1309,6 +1313,7 @@ function inputs() {
       if (report.on) report.close();
       else if (talk?.on) talk.close();
       else if (!$('about').hidden) $('about').hidden = true;
+      else if (timeline.on) timeline.close();
       else if (locked()) (release(), menu(true));
       else if (menuOpen()) menu(false);
       else if (mode === 'map' && sel) select(null);
@@ -1326,10 +1331,8 @@ function inputs() {
       return;
     }
     if (e.key.length === 1) {
-      typed = (typed + e.key.toLowerCase()).slice(-CODE.length);
-      if (typed === CODE) {
-        typed = '';
-        cheat();
+      if (!e.repeat && spell(e.key)) {
+        e.preventDefault();
         return;
       }
     }
@@ -1467,6 +1470,12 @@ function inputs() {
     quest.on?.k === 'cow' ? quest.end() : quest.cow();
     grab();
   };
+  $('code').oninput = (e) => {
+    if (!code(e.target.value)) return;
+    e.target.value = '';
+    e.target.blur();
+    grab();
+  };
   $('info').onclick = () => {
     menu(false);
     $('about').hidden = false;
@@ -1482,6 +1491,11 @@ function inputs() {
     $('about').hidden = true;
     report.open();
   };
+  $('past').onclick = () => {
+    menu(false);
+    timeline.open();
+  };
+  $('storyx').onclick = timeline.close;
   $('aboutx').onclick = () => ($('about').hidden = true);
   $('act').onclick = act;
   $('fist').onpointerdown = (e) => {
@@ -1495,11 +1509,10 @@ function inputs() {
     }
   };
   $('q').oninput = () => {
-    if ($('q').value.trim().toLowerCase() === CODE) {
+    if (code($('q').value)) {
       $('q').value = '';
       $('q').blur();
       $('hits').hidden = true;
-      cheat();
     } else hits();
   };
   $('q').onfocus = hits;
@@ -1546,8 +1559,7 @@ function fromHash() {
   return !!i;
 }
 // ---- things to do: ride, climb, swim. What is in reach shows up as a button, E presses it
-const CODE = 'moodi',
-  told = new Set(),
+const told = new Set(),
   once = (k, h, ms = 5600) => {
     if (told.has(k)) return;
     told.add(k);
@@ -1555,7 +1567,8 @@ const CODE = 'moodi',
   };
 let offer = null,
   offT = 0,
-  typed = '';
+  typed = '',
+  typedAt = 0;
 function show(o) {
   const b = $('act');
   offer = o;
@@ -1640,19 +1653,24 @@ function swing() {
   const w = P.on ? 'Get off first' : P.wet ? 'Not in the water' : P.tree ? 'Not up here' : '';
   if (w && !P.ko) toast(`<strong>${w}</strong>You need both feet on the ground to throw a punch.`, 3200);
 }
-function cheat() {
-  if (!foot()) {
-    lens.walk = 1;
-    select(null);
-    setMode('walk');
+// typed on the keyboard: true if the letter belongs to a cheat code, so that it does nothing else
+function spell(k) {
+  const n = performance.now();
+  typed = (n - typedAt < 1200 ? typed : '') + k.toLowerCase();
+  typedAt = n;
+  while (typed && !codes.begins(typed)) typed = typed.slice(1);
+  if (typed.length < 2) return false;
+  const m = typed[0] === 'm'; // the first letter had already switched the sound
+  if (codes.run(typed)) {
+    typed = '';
+    if (m) setSound(!sound.on);
   }
-  const on = crew.call();
-  toast(
-    on
-      ? `<strong>Mood Indigo guest list</strong>${crew.far ? 'They are waving at you from the shore.' : 'The star cast is here, and they asked for you.'}`
-      : '<strong>That was fun</strong>They are off to the next show.',
-    5200,
-  );
+  return true;
+}
+function code(s) {
+  if (!codes.run(s)) return false;
+  menu(false);
+  return true;
 }
 // ---- loop
 let last = performance.now(),
@@ -1695,6 +1713,7 @@ function step(dt) {
   let cut = 0,
     ex = 1;
   life.tick(dt, t, cam, mode === 'ride' ? bus : null, foot());
+  codes?.tick(dt);
   fight.fx(dt, cam);
   props.tick(cam.position);
   tickPlaces(cam.position);
@@ -2078,6 +2097,19 @@ async function start(prev) {
       },
       toast,
     });
+    codes = makeCodes({
+      P,
+      life,
+      crew,
+      toast,
+      foot,
+      sound: () => sound,
+      walk() {
+        lens.walk = 1;
+        select(null);
+        setMode('walk');
+      },
+    });
     makeLabels();
     doubt.setup((q) => {
       $('about').hidden = true;
@@ -2157,7 +2189,10 @@ async function start(prev) {
       get tour() {
         return tour;
       },
-      cheat,
+      code,
+      get codes() {
+        return codes;
+      },
       items,
       get offer() {
         return offer;

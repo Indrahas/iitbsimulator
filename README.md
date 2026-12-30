@@ -6,7 +6,7 @@ A fan-made, just-for-fun 3D map of the IIT Bombay campus. **Not made or approved
 
 ![The campus from above](tex/share.jpg)
 
-Something wrong? Press B, or Menu, "Report a problem". It takes a picture for you. You can also [open an issue](https://github.com/vineetgala/iitb-virtual-campus/issues/new/choose), also when you want something taken out, your name for example.
+Something wrong? Press B, or Menu, "Report a problem". It takes a picture for you. You can also [open an issue](https://github.com/vineetgala/iitbsimulator/issues/new/choose), also when you want something taken out, your name for example.
 
 Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md). You do not need to code: a photo of a place we got wrong is worth a lot.
 
@@ -82,10 +82,11 @@ Solid things are circles and boxes in one grid (`js/solid.js`). Everything that 
 - `js/folk.js`: who stands where: posts at hostels, halls and gates, friends talking, children playing tag
 - `js/fight.js`: who gets hit, how they take it, and who runs, stares or hits back. Children are left out of it
 - `js/fists.js`: punches, footwork, falling and getting up
-- `js/crew.js`: the cheat code
+- `js/codes.js`: the cheat codes, and the animals that follow you. `js/crew.js`: the guests of one of them
 - `js/lake.js`: floating water hyacinth that parts around a swimmer, wake and spray
 - `js/life.js`: routes, traffic that gives way, wildlife
 - `js/sound.js`: all the sound, worked out in code: air, birds, crickets, water, rain, traffic, steps. No recordings
+- `js/timeline.js`, `data/timeline.json`: who changed what, and when
 - `js/report.js`: "Report a problem". `api/` and `functions/` pass a report on to a private Discord channel, when `REPORT_WEBHOOK` is set at the host
 - `js/split.js`: cuts big meshes into squares, so that only what is in view is drawn
 - `js/bodies.js`: puts people and animals together from sculpted parts, plus skin, cloth, hair, fur and scales

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { D, U, ground, rng, mobile, buildingAt, lakeAt } from './core.js';
 import { gait, ride, phone, watch } from './motion.js';
-import { scoot, over } from './moves.js';
+import { scoot, over, party, dance } from './moves.js';
 import { someone, rideOf, scooterOf, auto, tumtum, shelter, PHONE, mat } from './cast.js';
 import { beast, WILD } from './beasts.js';
 import { movers, each, gap, hit } from './solid.js';
@@ -511,6 +511,25 @@ export function makeLife(scene, graph, spots, P) {
     folk: null,
     fight: null,
     nodes: graph.N,
+    // one more animal, for the cheat codes. The caller gives it a tick; drop takes it away again
+    call(k, x, z, i) {
+      const w = WILD.find((w) => w.k === k),
+        a = beast(k, i % 3, R, x, z, P, { x, z, lakeY: 0 }, true);
+      a.g.traverse((o) => o.layers.set(1));
+      a.g.position.set(x, ground(x, z), z);
+      scene.add(a.g);
+      a.settle = () => a.b.root.rotation.set(0, 0, 0);
+      Object.assign(a, { kind: k, m: body(a, k), roam: 0, land: k === 'croc' });
+      w.a.push(a);
+      beasts.push(a);
+      return a;
+    },
+    drop(a) {
+      const w = WILD.find((w) => w.k === a.kind);
+      scene.remove(a.g);
+      w.a.splice(w.a.indexOf(a), 1);
+      beasts.splice(beasts.indexOf(a), 1);
+    },
     // a dog that sits or lies gets up before it carries you
     saddle(a) {
       if (!a.low) return a;
@@ -629,6 +648,7 @@ export function makeLife(scene, graph, spots, P) {
       this.crew?.track(track, body);
       this.folk?.track(track, body, cam);
       agents.forEach((a, i) => {
+        if (party.on && a.p && !a.cyc && !a.sc && !a.f && !(a.rush > 0)) a.wait = max(a.wait || 0, 0.4);
         if (a === mine) a.wait = min(a.wait || 0, 6);
         const D_ = a.D,
           far = D_ > (a.stops || !a.p ? 1400 : 420);
@@ -695,7 +715,8 @@ export function makeLife(scene, graph, spots, P) {
         watch(p, y, n, dt);
         fy = G_.y;
         gait(p, G_.x, G_.y, G_.z, a.g.rotation.y, dT, t, { lock: D_ < 34, floor: D_ < 34 ? floorA : null });
-        if (shelter(p, U.uWet.value > 0.4 && !(a.rush > 0)));
+        if (party.k > 0.01 && a.v < 0.2) dance(p);
+        else if (shelter(p, U.uWet.value > 0.4 && !(a.rush > 0)));
         else if (p.ph) phone(p);
         else if (p.way && D_ < 70 && !(a.rush > 0)) carry(p);
         if (a.tk > 0.02 && !p.ph) over(p, min(1, a.tk), () => chat(p, t * 1.35));

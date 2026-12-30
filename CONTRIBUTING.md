@@ -44,4 +44,11 @@ Fork, make a branch, open a pull request against `main`. For something big, open
 
 One place or one topic each. Add a before and after picture, and the source. The code is formatted with Prettier (settings in `.prettierrc`): `npx prettier --write js index.html tests tools`.
 
+## Your name in the map
+
+The menu has a Timeline. Add yourself in the same pull request, in `data/timeline.json`:
+
+- `people`: `{ "name": "any name you like", "github": "your-name", "made": ["Hostel 5"] }`. Leave `github` out for no link.
+- `updates`, at the top: the date, a title, `by` with your GitHub name, and one line for each thing a visitor would notice.
+
 By contributing you agree that your code is under the MIT licence, and changes to map data are under the ODbL.

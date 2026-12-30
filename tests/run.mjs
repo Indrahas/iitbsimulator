@@ -13,6 +13,8 @@ const JUDGE = {
   missions: (r) => r.ok,
   buttons: (r) => r.ok,
   report: (r) => r.ok,
+  codes: (r) => r.ok,
+  timeline: (r) => r.ok,
   talk: (r) => (r = JSON.parse(r)) && r.prof?.length && r.folk?.length && r.walk?.length && !!r.after,
   tales: (r) =>
     (r = JSON.parse(r)) &&

@@ -1,8 +1,8 @@
 // Report a problem: a form with a picture of what you see. It goes to the makers through /api/report where that is set up
 // (see api/_report.mjs), and otherwise, or if you prefer, to a new issue on GitHub that is already filled in.
 import { chip, lite, mobile } from './core.js';
-const OPEN = false; // turn on once everybody can open the repository. Until then a report is shared by hand
-const REPO = 'https://github.com/vineetgala/iitb-virtual-campus',
+const OPEN = true; // whether everybody can open the repository. If not, a report is shared by hand
+const REPO = 'https://github.com/vineetgala/iitbsimulator',
   KINDS = [
     ['broken', 'Something is broken', 'What happened? What did you do just before?', 'bug.yml'],
     ['place', 'A place looks wrong', 'What is different on the real campus? A photo helps a lot.', 'place.yml'],

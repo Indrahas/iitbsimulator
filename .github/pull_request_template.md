@@ -10,4 +10,5 @@
 
 - [ ] `node tests/check.mjs` says "All fine"
 - [ ] I walked through what I changed, and it still runs smoothly
+- [ ] I added myself to `data/timeline.json`, if I want my name in the map
 - [ ] No photos or video frames made by other people

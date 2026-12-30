@@ -4,12 +4,12 @@ import { D, U, ground, buildingAt, lakeAt, X0, X1, Z0, Z1 } from './core.js';
 import { person as body, bodyMat } from './bodies.js';
 import { gait, ride, umbrella, watch, ss, mix, clamp } from './motion.js';
 import { shuffle, FALL, UP } from './fists.js';
-import { scoot, astride, swim, climb, perch, fall, vault, spring, over as onto } from './moves.js';
+import { party, dance, scoot, astride, swim, climb, perch, fall, vault, spring, over as onto } from './moves.js';
 import { lit, rideOf, scooterOf, brolly } from './cast.js';
 import { canter } from './beasts.js';
 import { circle, each, gap, hit, near, movers } from './solid.js';
 import { weedy, poolShut, poolOffer, poolDip, poolKeep, poolOver } from './lake.js';
-import { floorAt, solidAt, inPlace } from './inside.js';
+import { floorAt, solidAt, inPlace, sightAt } from './inside.js';
 import { Drive } from './cars.js';
 const { sin, cos, min, max, abs, hypot, atan2, PI } = Math,
   TAU = PI * 2,
@@ -336,7 +336,7 @@ export function makePlayer(scene, { trees, parked, lake }) {
     if (P.up > 0 || P.air || P.tree || P.ko || P.wet || P.fight?.busy) return false;
     const v = HOP[P.on ? P.on.k : 'foot'];
     if (!v) return false;
-    P.vy = v;
+    P.vy = P.moon ? v * 1.35 : v;
     P.up = 0.001;
     P.hopT = 0;
     return true;
@@ -345,8 +345,13 @@ export function makePlayer(scene, { trees, parked, lake }) {
     P.land = max(0, (P.land || 0) - dt * 5);
     if (!P.up) return;
     P.hopT += dt;
-    P.vy -= 11.5 * dt;
+    P.vy -= (P.moon ? 2.1 : 11.5) * dt;
     P.up += P.vy * dt;
+    // moon jumps go high enough to meet a ceiling
+    if (P.moon && P.up > 0.9 && sightAt(P.x, P.y + P.up + 1.9, P.z)) {
+      P.vy = min(P.vy, -0.5);
+      P.up = max(0.001, P.up - 6 * dt);
+    }
     if (P.up <= 0) {
       P.up = P.vy = 0;
       P.land = 1;
@@ -951,7 +956,8 @@ export function makePlayer(scene, { trees, parked, lake }) {
     }
     if (!wet) P.weed = 0;
     const wade = !M && dep > 0 ? clamp(dep / 1.25, 0, 1) : 0,
-      top = M ? (run ? K.run : K.top) : wet ? (run ? 3.1 : 1.7) * (1 - 0.4 * P.weed) : (run ? 6 : 1.9) * (1 - 0.62 * wade);
+      top = M ? (run ? K.run : K.top) : wet ? (run ? 3.1 : 1.7) * (1 - 0.4 * P.weed) : (run ? 6 : 1.9) * (1 - 0.62 * wade),
+      fast = P.nitro && !(K?.indoor && inPlace(P.x, P.z)) ? 1.8 : 1;
     if (m > 0.08) {
       const dx = sin(view) * iz - cos(view) * ix,
         dz = cos(view) * iz + sin(view) * ix,
@@ -960,12 +966,13 @@ export function makePlayer(scene, { trees, parked, lake }) {
       P.lean = clamp(-d * 0.4, -0.3, 0.3);
     } else P.lean = 0;
     P.v +=
-      (top * (m > 0.08 ? m : 0) - P.v) *
+      (top * fast * (m > 0.08 ? m : 0) - P.v) *
       min(1, dt * (M ? (m > 0.08 ? K.up : brake ? 3.4 : K.down) : wet ? 1.5 : m <= 0.08 ? 7 : P.v > 1.6 ? 3.6 : 6.5));
     if (m <= 0.08 && !wet) P.v = max(0, P.v - dt * (M ? 0.8 : 1.6));
     const r = M ? (K.indoor && inPlace(P.x, P.z) ? K.indoor : K.room) : wet ? 0.5 : inPlace(P.x, P.z) ? 0.34 : 0.55,
-      s = P.v * dt;
-    if (P.v > 0.02) {
+      cuts = P.nitro ? 1 + Math.floor((P.v * dt) / 0.3) : 1, // short steps, so that speed does not carry you through a wall
+      s = (P.v * dt) / cuts;
+    for (let n = 0; n < cuts && P.v > 0.02; n++) {
       const R0 = open(P.x, P.z, r);
       let ok = false;
       for (const t of [0, 0.35, -0.35, 0.75, -0.75, 1.15, -1.15, 1.45, -1.45]) {
@@ -1087,6 +1094,7 @@ export function makePlayer(scene, { trees, parked, lake }) {
       } else if (st) shuffle(pp, P.x, P.y, P.z, P.yaw, dt, { floor: tread });
       else P.ph = gait(pp, P.x, P.y, P.z, P.yaw, dt, P.t, { floor: tread, straps: !um.visible && !B }).u * TAU + 1.57;
       if (B) P.fight.pose(dt);
+      else if (party.k > 0.01 && P.v < 0.2 && !P.up && !um.visible) dance(pp);
       if (um.visible) {
         umbrella(pp);
         um.position.y = pp.b.hips.position.y - 0.93;
@@ -1127,7 +1135,9 @@ export function makePlayer(scene, { trees, parked, lake }) {
       ? o.set(eye.x, eye.y - 0.25, eye.z)
       : o.set(
           P.x,
-          P.y + (P.on ? max(0.9, P.on.K.eye - 0.15) : P.wet ? 1.55 : P.ko ? 1.45 - 0.75 * (P.ko.low || 0) : 1.45) + P.up * 0.6,
+          P.y +
+            (P.on ? max(0.9, P.on.K.eye - 0.15) : P.wet ? 1.55 : P.ko ? 1.45 - 0.75 * (P.ko.low || 0) : 1.45) +
+            P.up * (P.moon ? 0.95 : 0.6),
           P.z,
         );
   // ---- what is within reach right now? {t: what to say, go: what happens}
@@ -1168,7 +1178,7 @@ export function makePlayer(scene, { trees, parked, lake }) {
       };
     for (const a of life.beasts) {
       const k = a.kind;
-      if (a.rid || !KIND[k] || (!KIND[k].wet && P.wet)) continue;
+      if (a.rid || a.land || !KIND[k] || (!KIND[k].wet && P.wet)) continue;
       const g = a.g.position,
         d = hypot(g.x - P.x, g.z - P.z);
       if (d < (k === 'croc' ? 3.2 : k === 'cow' ? 2.4 : 2))

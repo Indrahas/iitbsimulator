@@ -465,6 +465,14 @@ export function makeSound({ P, cam, now, mode, ctx = null }) {
     },
     sing: (b, v = 0.05) => G && sing(b, v),
     birds: Object.keys(BIRDS),
+    // one of the eight strokes in a bar of the dance code: a low drum, a high one, a shaker
+    beat(n) {
+      if (!on || G?.c.state !== 'running') return;
+      const k = n & 7;
+      if (k === 0 || k === 3 || k === 4) thud(98, 0.2, k ? 0.12 : 0.17);
+      if (k === 2 || k === 6 || k === 7) thud(330, 0.07, 0.06);
+      puff('highpass', 6200, 0.5, 0.04, k & 1 ? 0.012 : 0.022);
+    },
     hit(big) {
       if (!on || G?.c.state !== 'running') return;
       thud(big ? 130 : 165, 0.13, big ? 0.3 : 0.2);

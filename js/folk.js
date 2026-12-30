@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { D, U, ground, buildingAt, lakeAt, rng, mobile } from './core.js';
 import { gait, watch, sit, ss, mix } from './motion.js';
-import { over, hail } from './moves.js';
+import { over, hail, party, dance } from './moves.js';
 import {
   guard,
   lathi,
@@ -549,12 +549,16 @@ export function makeFolk(scene, P, items, graph) {
           fl = o.lv != null ? (x, z) => floorAt(x, z, g.y, true) : (x, z) => ground(x, z) + L;
         watch(p, abs(lx) < 2 ? lx : 0, ln, d_);
         if (o.seat) {
-          const w = o.flee || (o.law && seen && you < 3.4) || (o.stare && o.law) || b > 0.2 || o.sal > 0 ? 0 : 1;
+          const w = o.flee || (o.law && seen && you < 3.4) || (o.stare && o.law) || b > 0.2 || o.sal > 0 || (party.on && !o.prof) ? 0 : 1;
           o.k += (w - o.k) * min(1, d_ * (w ? 1.6 : 4));
         }
         if (D_ < 90 || b > 0.1) gait(p, g.x, g.y, g.z, p.g.rotation.y, d_, t, { lock: D_ < 34, floor: D_ < 34 ? fl : null });
         else continue;
         const still = b < 0.15;
+        if (party.k > 0.01 && still && !o.prof && !(o.seat && o.k > 0.1)) {
+          dance(p);
+          continue;
+        }
         if (o.act && !o.flee && !(o.tk > 0.3)) {
           if (o.seat && o.k > 0.01 && still) rest(o, p);
           o.act(p, t, o);

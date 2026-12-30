@@ -681,6 +681,37 @@
         padding-top: 12px;
         border-top: 1px solid var(--line);
       }
+      #cheat {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 10px;
+      }
+      #cheat small {
+        display: block;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      #cheat input {
+        width: 150px;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--fill);
+        color: inherit;
+        font:
+          500 16px Mukta,
+          sans-serif;
+      }
+      #go a.btn {
+        display: grid;
+        place-items: center;
+        color: inherit;
+        text-align: center;
+        text-decoration: none;
+      }
       #go .wide {
         grid-column: 1 / -1;
       }
@@ -858,7 +889,7 @@
         border-radius: 50%;
         background: rgba(255, 255, 255, 0.5);
       }
-      #about {
+      :is(#about, #story) {
         position: fixed;
         inset: 0;
         margin: auto;
@@ -871,28 +902,68 @@
         -webkit-user-select: text;
         z-index: 5;
       }
-      #about h2 {
+      :is(#about, #story) h2 {
         margin: 0 40px 6px 0;
         font:
           700 26px/1.1 'Baloo 2',
           sans-serif;
       }
-      #about h3 {
+      :is(#about, #story) h3 {
         margin: 16px 0 4px;
         font:
           700 18px/1.2 'Baloo 2',
           sans-serif;
       }
-      #about p,
-      #about li {
+      :is(#about, #story) :is(p, li) {
         margin: 4px 0;
       }
-      #about ul {
+      :is(#about, #story) ul {
         padding-left: 20px;
         margin: 4px 0;
       }
-      #about a {
+      :is(#about, #story) a {
         color: light-dark(#1c5a9c, #8dbdf0);
+      }
+      #story #makers {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0;
+      }
+      #makers li {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 10px;
+      }
+      #makers span,
+      #story .when {
+        color: var(--dim);
+      }
+      #story #updates {
+        list-style: none;
+        margin: 18px 0 0 6px;
+        padding: 0;
+        border-left: 2px solid var(--line);
+      }
+      #updates > li {
+        position: relative;
+        margin: 0;
+        padding: 0 0 20px 20px;
+      }
+      #updates > li:last-child {
+        padding-bottom: 0;
+      }
+      #updates > li::before {
+        content: '';
+        position: absolute;
+        left: -7px;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--sign);
+      }
+      #updates h3 {
+        margin: 0;
       }
       #act {
         position: fixed;
@@ -1489,6 +1560,8 @@
     <link rel="modulepreload" href="js/missions.js" />
     <link rel="modulepreload" href="js/sound.js" />
     <link rel="modulepreload" href="js/report.js" />
+    <link rel="modulepreload" href="js/timeline.js" />
+    <link rel="modulepreload" href="js/codes.js" />
     <link rel="modulepreload" href="js/split.js" />
     <link rel="modulepreload" href="js/leaves.js" />
     <link rel="modulepreload" href="js/species.js" />
@@ -1649,9 +1722,15 @@
       </div>
       <div id="go">
         <button class="btn" id="dash">8:30 dash</button><button class="btn" id="gau">Proxy for Gau Mata</button
-        ><button class="btn wide" id="search">Find a place</button><button class="btn" id="again">Show me around</button
-        ><button class="btn" id="info">About</button><button class="btn wide" id="bug">Report a problem</button>
+        ><button class="btn" id="search">Find a place</button><button class="btn" id="past">Timeline</button
+        ><button class="btn" id="again">Show me around</button><button class="btn" id="info">About</button
+        ><button class="btn" id="bug">Report a problem</button
+        ><a class="btn" id="help" href="https://github.com/vineetgala/iitbsimulator" target="_blank" rel="noopener">Contribute</a>
       </div>
+      <label id="cheat"
+        ><span>Cheat code<small id="cheats"></small></span
+        ><input id="code" type="text" placeholder="Type it here" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"
+      /></label>
       <details id="keys">
         <summary>Keys</summary>
         <dl>
@@ -1705,6 +1784,17 @@
       <p id="rpub"></p>
       <p id="rnote" role="status"></p>
     </section>
+    <section id="story" class="panel" aria-labelledby="storyh" hidden>
+      <button class="x" id="storyx" aria-label="Close">×</button>
+      <h2 id="storyh">Who built this</h2>
+      <ul id="makers"></ul>
+      <p>
+        Want your name here? Fix a hostel, a lab or a tree.
+        <a href="https://github.com/vineetgala/iitbsimulator/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">See how</a>
+      </p>
+      <p id="storyno" role="status" hidden>The timeline did not load. Close this and open it again.</p>
+      <ol id="updates"></ol>
+    </section>
     <section id="about" class="panel" hidden>
       <button class="x" id="aboutx" aria-label="Close">×</button>
       <h2>About this map</h2>
@@ -1714,7 +1804,8 @@
       </p>
       <p>
         Should something here be corrected or taken out, a name for example?
-        <button class="lnk" id="bug2">Send a report</button>.
+        <button class="lnk" id="bug2">Send a report</button>. The code is open:
+        <a href="https://github.com/vineetgala/iitbsimulator" target="_blank" rel="noopener">fix your hostel on GitHub</a>.
       </p>
       <h3>The five ways to look around</h3>
       <ul>
@@ -1789,7 +1880,9 @@
           campus wall can be hopped with E.
         </li>
         <li>
-          There is a cheat code. Hint: type what everybody calls the December festival. On a phone, go to Map and type it in the search box.
+          There are nine <b>cheat codes</b>. Type them while you walk, or in the menu. Hints, most of them in Hindi: mother cow, dog,
+          leopard, who took India to the moon, everybody dance, half a crocodile, first in class, what makes engines go faster, and what
+          everybody calls the December festival.
         </li>
       </ul>
       <h3>Also here</h3>

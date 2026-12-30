@@ -51,6 +51,20 @@ for (const f of all.filter((f) => /\.(m?js|json|html|md|py|yml|txt)$/.test(f)))
     bad.push(`${f}: holds a personal folder path or a key`);
 for (const p of JSON.parse(read('data/profs.json')))
   if (!/^https?:\/\//.test(p.source || '')) bad.push(`data/profs.json: ${p.name} has no source`);
+{
+  const { people, updates } = JSON.parse(read('data/timeline.json')),
+    names = new Set(people.map((p) => p.github));
+  for (const p of people) if (!p.name || !p.made?.length) bad.push('data/timeline.json: a person needs a name and what they made');
+  updates.forEach((u, i) => {
+    const w = `data/timeline.json, "${u.title}"`;
+    if (!u.title || !/^\d{4}-\d\d-\d\d$/.test(u.date) || isNaN(new Date(u.date)))
+      bad.push(`${w}: needs a title and a date like 2026-12-30`);
+    if (i && u.date > updates[i - 1].date) bad.push(`${w}: the newest goes on top`);
+    if (!u.by?.length || !u.changes?.length) return bad.push(`${w}: needs by and changes`);
+    for (const n of [...u.by, ...u.changes.flatMap((c) => c.by || [])])
+      if (!names.has(n)) bad.push(`${w}: ${n} is not in the list of people`);
+  });
+}
 
 console.log(bad.length ? bad.join('\n') : `All fine: ${all.length} files checked`);
 process.exit(bad.length ? 1 : 0);
