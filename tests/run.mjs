@@ -15,6 +15,7 @@ const JUDGE = {
   report: (r) => r.ok,
   codes: (r) => r.ok,
   timeline: (r) => r.ok,
+  stats: (r) => r.ok,
   talk: (r) => (r = JSON.parse(r)) && r.prof?.length && r.folk?.length && r.walk?.length && !!r.after,
   tales: (r) =>
     (r = JSON.parse(r)) &&

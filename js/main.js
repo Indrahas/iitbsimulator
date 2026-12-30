@@ -27,6 +27,7 @@ import { makeMissions } from './missions.js';
 import { makeSound } from './sound.js';
 import { makeReport } from './report.js';
 import { timeline } from './timeline.js';
+import { stats } from './stats.js';
 import { makeCodes } from './codes.js';
 const $ = (i) => document.getElementById(i),
   esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
@@ -202,6 +203,11 @@ function index() {
 }
 const find = (n) => items.find((i) => i.n === n) || items.find((i) => i.n.includes(n));
 let R, scene, cam, ctl;
+stats.start();
+addEventListener('click', (e) => {
+  const h = e.target.closest?.('a[href^="http"]')?.hostname;
+  if (/linkedin|github/.test(h)) stats.hit('click/' + (h.includes('github') ? 'github' : 'linkedin'), true);
+});
 function boot3d() {
   R = new THREE.WebGLRenderer({ canvas: $('view'), antialias: false, powerPreference: 'high-performance' });
   R.shadowMap.enabled = true;
@@ -1660,6 +1666,7 @@ function spell(k) {
   if (typed.length < 2) return false;
   const m = typed[0] === 'm'; // the first letter had already switched the sound
   if (codes.run(typed)) {
+    stats.hit('cheat/' + typed);
     typed = '';
     if (m) setSound(!sound.on);
   }
@@ -1667,6 +1674,7 @@ function spell(k) {
 }
 function code(s) {
   if (!codes.run(s)) return false;
+  stats.hit('cheat/' + s.trim().toLowerCase());
   menu(false);
   return true;
 }
@@ -2059,6 +2067,7 @@ async function start(prev) {
       toast,
       talk: () => talk,
       setMode: (...a) => (tour?.end(), select(null), setMode(...a)),
+      won: (k) => stats.hit(`mission/${k}-done`, true),
       setHour,
       goLive: () => {
         clearTimeout(liveT);
@@ -2123,6 +2132,26 @@ async function start(prev) {
     inputs();
     dock();
     setLevel(level);
+    stats.hit('loaded', true);
+    stats.watch(() => {
+      const b = foot() && buildingAt(P.x, P.z);
+      return {
+        mode: mode === 'ride' ? 'tum-tum' : mode,
+        at: b ? items.find((i) => i.gid === b.gid)?.n : sel?.n,
+        doing: [
+          foot() && P.on && P.on.k !== 'cycle' && 'ride/' + P.on.k,
+          foot() && P.wet && 'swim',
+          foot() && P.tree && 'climb',
+          talk?.on && 'talk',
+          fight?.busy && 'punch',
+          quest?.on && 'mission/' + quest.on.k,
+          report.on && 'open/report',
+          timeline.on && 'open/timeline',
+          !$('about').hidden && 'open/about',
+          level === LEVELS.length - 1 && 'slow-device',
+        ],
+      };
+    });
     st.rain = !!prev?.rain;
     W.rainOn = st.rain;
     $('rain').setAttribute('aria-checked', st.rain);

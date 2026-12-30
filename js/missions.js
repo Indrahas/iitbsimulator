@@ -24,6 +24,7 @@ export function makeMissions({
   talk,
   setMode,
   setHour,
+  won,
   goLive,
   hud,
   changed,
@@ -353,11 +354,13 @@ export function makeMissions({
         const m = max(1, round(((q.t / q.T) * 600) / 6) / 10);
         signed.push(['You', 'pen']);
         write();
+        won('dash');
         M.end(`<strong>Present! ${m} campus minute${m === 1 ? '' : 's'} to spare</strong>Attendance marked in LA 002.`);
         voice('Aa gaye? Baith jaiye. Aage ki row khaali hai.', 'You made it? Sit down. The front row is free.', 'p', 22);
       } else {
         signed.push(['Gau Mata', 'hoof']);
         write();
+        won('cow');
         M.end('<strong>Gau Mata: present</strong>She is on the sheet in LA 002.');
         voice(
           'Yeh gaay andar kaise aayi? ... Theek hai, bahar le jaiye araam se.',
