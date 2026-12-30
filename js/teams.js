@@ -159,7 +159,7 @@ export function makeTeams({ box, state, send, opened, closed, watch }) {
         ),
         !g.pin && on && btn('Watch on TV', () => (watch(g.id), close()), { 'data-k': 'w' + g.id }),
       ),
-      on && h('p', { text: 'A match is on: you come in when it is over.' }),
+      on && h('p', { text: 'A match is on: you come in before the next ball.' }),
     );
   }
   function lounge() {
@@ -210,7 +210,7 @@ export function makeTeams({ box, state, send, opened, closed, watch }) {
             {},
             m[2] + (m === me ? ' (you)' : ''),
             T.cap === m[0] && h('i', { text: G.lead === t ? 'leader' : 'captain' }),
-            m[4] ? h('i', { text: 'next match' }) : null,
+            m[4] ? h('i', { text: 'next ball' }) : null,
             !m[1] && h('i', { text: 'line dropped' }),
           ),
           h('small', { text: stat(m) }),
@@ -304,7 +304,7 @@ export function makeTeams({ box, state, send, opened, closed, watch }) {
       G.res && idle && h('p', { cls: 'res' }, h('b', { text: result(G) }), G.res.name ? ` Best player: ${G.res.name}.` : ''),
       G.pin && h('p', {}, 'Private game. The PIN is ', h('b', { text: G.pin }), '.'),
       idle && !both && h('p', { text: 'Start now and the computer is the other team. Or wait: whoever joins it first gives it a name.' }),
-      me?.[4] ? h('p', { text: 'You are in from the next match on.' }) : null,
+      me?.[4] ? h('p', { text: 'You come in as soon as this ball is over.' }) : null,
       h('div', { cls: 'sides' }, side(G, 0, G.M, me), side(G, 1, G.M, me)),
       me &&
         idle && [

@@ -83,7 +83,7 @@ async function part(name, body) {
   }
 }
 const DO = {
-  async bat({ page, meetUp, go, bowl, hit }) {
+  async bat({ page, G, meetUp, go, bowl, hit }) {
     const [a, b] = await Promise.all([page('Rohan', 2, 0), page('Asha', 11, 0)]);
     await a.pic('1-nobody');
     await meetUp(a, [b]);
@@ -93,8 +93,18 @@ const DO = {
     is('bowler', await b.do(`return until(() => K.role === 'bowl')`));
     is('no cycling off', await a.do(`C.setMode('cycle'); key('Digit4'); return C.mode === 'walk'`));
     is('the students make room', await a.do(`return C.life.folk.match === true`));
+    G().dl += 60e3; // pictures take a while, and the ball would be bowled for her
     await wait(1300);
     await Promise.all([a.pic('3-batter'), b.pic('3-bowler')]);
+    const side = `(P.x - GROUNDS[0].x) * -GROUNDS[0].s + (P.z - GROUNDS[0].z) * GROUNDS[0].c`;
+    is('over the wicket', await b.do(`return ${side} < -0.5`));
+    is(
+      'round the wicket',
+      await b.do(`key('KeyF', 'f'); return until(() => ${side} > 0.15 && document.querySelector('#crk [aria-pressed=true]'), 3000)`),
+    );
+    await wait(400);
+    await Promise.all([a.pic('3-round-batter'), b.pic('3-round')]);
+    is('and back', await b.do(`key('KeyF', 'f'); return until(() => ${side} < -0.55, 3000)`));
     // a shot along the ground with a run
     bowl(b);
     const run = hit(a, 'hit', 0.9, `await wait(300); K.press('run');`);
@@ -112,8 +122,8 @@ const DO = {
     const I = `await wait(300); return JSON.stringify(X.G.I)`;
     is('same score', (await a.do(I)) === (await b.do(I)));
     // straight through
-    const L = await b.do(`return [2, 2.5, 3, 3.5, 4].find((L) => delivery({ st: 'medium', L, v: 0.1, turn: 0, pace: 0 }, {}).bowled)`);
-    bowl(b, { L, v: 0.1 });
+    const L = await b.do(`return [2, 2.5, 3, 3.5, 4].find((L) => delivery({ st: 'medium', L, v: 0, turn: 0, pace: 0 }, {}).bowled)`);
+    bowl(b, { L, v: 0 });
     is('bowled', await a.do(`return until(() => K.ball?.dead?.why === 'bowled', 15000)`));
     is('says so', /Bowled/.test(await a.do(`await wait(250); return $('crm').textContent`)));
     await a.pic('6-bowled');
@@ -173,8 +183,10 @@ const DO = {
     );
     await c.pic('1-list');
     is(
-      'comes in later',
-      await c.do(`btn('Join Tansa').click(); return until(() => X.G?.me && X.G.M.find((m) => m[0] === X.G.me)[4] === 1) && !K.lock`),
+      'comes in between two balls',
+      await c.do(
+        `btn('Join Tansa').click(); return until(() => X.G?.me && K.lock && /keep|field|bowl/.test(K.role) && $('crp').hidden, 25000)`,
+      ),
     );
     is('TV', await d.do(`btn('Watch on TV').click(); return until(() => document.body.classList.contains('cricket'))`));
     is('guesses', await d.do(`return until(() => K.press('g0'), 12000)`));
@@ -223,10 +235,11 @@ const DO = {
         `K.ask(); await until(() => btn('New game')); btn('New game').click(); put({ team: 'Secret' }); btn('With a PIN').click(); put({ pin: '4821' }); $('crp').querySelector('form').requestSubmit(); return until(() => X.G?.pin === '4821')`,
       ),
     );
+    is('starts it alone', await b.do(`btn('Start the match').click(); return until(() => K.lock)`));
     const join = (pin) =>
       `K.ask(); await until(() => btn('Join Secret') || $('crp').querySelector('[name=pin]')); btn('Join Secret')?.click(); put({ pin: '${pin}' }); $('crp').querySelector('form').requestSubmit();`;
     is('the wrong one', await d.do(join('1111') + `return until(() => /PIN is not right/.test($('crp').textContent))`));
-    is('the right one', await d.do(join('4821') + `return until(() => X.G?.me && X.G.pin === '4821')`));
+    is('the right one, and in the match', await d.do(join('4821') + `return until(() => X.G?.me && X.G.pin === '4821' && K.lock, 25000)`));
   },
   async power({ page, meetUp, go, bowl, hit }) {
     const [a, b] = await Promise.all([page('Rohan', 2, 1, { width: 844, height: 390, phone: true }), page('Asha', 11, 1)]);
@@ -292,12 +305,12 @@ const DO = {
     await wait(700);
     await a.pic('2-computer-bats');
     is(
-      'Asha waits for the next match',
+      'Asha takes over from the computer',
       await b.do(
-        `K.ask(); await until(() => btn('Bring')); btn('Bring').click(); put({ team: 'Tansa' }); $('crp').querySelector('form').requestSubmit(); return until(() => X.G?.me && !K.lock)`,
+        `K.ask(); await until(() => btn('Bring')); btn('Bring').click(); put({ team: 'Tansa' }); $('crp').querySelector('form').requestSubmit(); return until(() => X.G?.me && K.lock && K.role === 'bat' && X.G.ph === 'ready', 25000)`,
       ),
     );
-    await b.pic('3-waits');
+    await b.pic('3-comes-in');
     await a.do(`K.ask(); return true`);
     await wait(200);
     await a.pic('4-leaving');
@@ -306,20 +319,14 @@ const DO = {
       'walks away',
       await a.do(`const x = P.x, z = P.z; key('KeyW', 'w'); await wait(900); C.keys.clear(); return Math.hypot(P.x - x, P.z - z) > 0.5`),
     );
-    is(
-      'Asha can start alone',
-      await b.do(`await until(() => X.G.st === 'lobby'); K.teams.open(); await until(() => btn('Start the match')); return true`),
-    );
+    is('Asha plays on against the computer', await b.do(`return K.lock && X.G.st === 'play' && X.G.r.b === 0`));
     is(
       'Rohan is back',
       await a.do(
         `K.ask(); await until(() => btn('Bring')); btn('Bring').click(); put({ team: 'Hostel 5' }); $('crp').querySelector('form').requestSubmit(); return until(() => X.G?.me)`,
       ),
     );
-    Object.assign(G(), { nr: 1, first: 0 }); // Asha bats
-    is('starts together', await b.do(go));
-    is('Rohan bowls', await a.do(`return until(() => K.role === 'bowl')`));
-    G().I[0].r = 5;
+    is('Rohan bowls', await a.do(`return until(() => K.role === 'bowl' && X.G.ph === 'ready', 25000)`));
     await bowl(a);
     await a.do(`return until(() => K.T > -0.5)`);
     is('and leaves with the ball on its way', await a.do(leave));

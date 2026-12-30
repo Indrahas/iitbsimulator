@@ -35,7 +35,7 @@ The camera behind you is a boom tested against walls and ground every frame (`js
 | W, S, Shift | On a mount: go, brake, speed. In a tree: up, down. In the lake: swim, front crawl |
 | F, or the fist button | Punch, on foot. Keep pressing for a combination, or hit while running. People reel, fall, flee or hit back |
 | Space, or the arrow button | Jump, also on a cycle, a scooter and most animals |
-| T, on a cricket ground | Cricket: start a game or join one. Every button in a match shows its key. One person is enough, the computer plays the rest. You can leave at any time and it takes your place |
+| T, on a cricket ground | Cricket: start a game or join one. Every button in a match shows its key. One person is enough, the computer plays the rest. You can join and leave at any time, between two balls |
 | 1 to 5 | Walk, cycle, tum-tum, drone, map |
 | H | Hides or shows the see-through buttons on a computer |
 | Mouse | Looks around, no button held. Click once to keep it in the game, Esc lets go and opens the menu |

@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { ground, mobile } from './core.js';
 import { sightAt, PLACES } from './inside.js';
 import { GROUNDS, S, C, RUNUP, LAG, HOLD, NPC, STYLES, SHOTS, POWERS, at, when, meet, delivery, shot, rope, rim, men } from './ball.mjs';
-import { keeperAt, spot, toWorld, toLocal, yawOf, fakes, ghosts, along as part } from './ball.mjs';
+import { keeperAt, spot, toWorld, toLocal, yawOf, fakes, ghosts, along as part, hand } from './ball.mjs';
 import { makePitch, MARK, TEAM } from './pitch.js';
 import { makeTeams, h, ov, clock, result } from './teams.js';
 const { sin, cos, min, max, abs, hypot, PI } = Math,
@@ -49,7 +49,8 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
     fell = null, // {e, t}: which stumps were hit
     triedAt = 0,
     checkT = 0,
-    walked = false;
+    walked = false,
+    lane = hand(0) - 0.25; // on which side of the stumps the bowler runs in, the ball is in the right hand
   const o_ = {}, // a place on the way of a ball, for a moment
     aim = { a: 0, L: 4, v: 0, turn: 0 }, // where the shot goes; where the ball lands
     bt = { u: C + 0.3, v: 0 }; // the bat
@@ -123,7 +124,7 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
         queued = null;
       }
       stage();
-      if (was?.id !== m.id || was.st !== m.st || was.inn !== m.inn) turnOf(was, m);
+      if (was?.id !== m.id || was.st !== m.st || was.inn !== m.inn || (locked() && !walked)) turnOf(was, m);
       station();
       teams.draw();
     },
@@ -354,7 +355,7 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
       [u, v] = {
         bat: () => [C + 0.3, 0.45],
         non: () => [-END, LANE[1]],
-        bowl: () => [-MARK, 0.2],
+        bowl: () => [-MARK, lane],
         keep: () => keeperAt(g, st),
         field: () => spot(g, G.r.out.indexOf(G.me)),
         wait: () => outside(g),
@@ -413,7 +414,9 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
       return abs(at(b.D, t, o_).v) < 2.4 ? t : Infinity;
     },
     sprint = () => ((b?.on || X.G?.on)?.bowl === 'sprint' ? 1.4 : 1);
+  const round = () => (b ? b.d.round : X.G?.r && X.G.M.find((m) => m[0] === X.G.r.b)?.[13]);
   function clockwork(dt) {
+    lane = mix(lane, hand(round()) - 0.25, min(1, dt * 7));
     if (!b) return;
     if (loose() && b.lag < LAG) b.lag = min(LAG, b.lag + dt * 0.25);
     T = (now() - b.t0) / 1000 - b.lag;
@@ -470,7 +473,7 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
   }
   function runup() {
     const k = b ? clamp((T + RUNUP) / RUNUP, 0, 1) ** 1.2 : 0;
-    return [mix(-MARK, -C - 0.1, k) + (b ? 1.7 * ss(0, 0.7, T) : 0), 0.2];
+    return [mix(-MARK, -C - 0.1, k) + (b ? 1.7 * ss(0, 0.7, T) : 0), lane];
   }
   // the two between the wickets. i: 0 the striker, 1 the other one. Null until they have started
   function runner(i) {
@@ -627,7 +630,7 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
       P.step(dt, 0, 0, false, false, P.cy);
       P.v = min(8, sp); // what the others are told
       P.hide(false);
-      if (role === 'bowl') shoot(dt, max(u - 4.6, 0.6 - g.ru), v - 1, 3.4, 0, 0, -0.9);
+      if (role === 'bowl') shoot(dt, max(u - 4.6, 0.6 - g.ru), v + (round() ? -1 : 1), 3.4, 0, 0, -0.9);
       else if (role === 'bat') {
         if (kick) shoot(dt, S + 5, -0.8, 4.6, Q.u, Q.v, Q.y * 0.7 + 0.4, 4);
         else shoot(dt, S + 4.1, bt.v * 0.5 - 0.75, 2.8, 1, -0.1, -0.35);
@@ -725,6 +728,11 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
       Object.entries(STYLES).forEach(([k, s], i) =>
         add('s' + k, 'Digit' + (i + 1), s.n, () => send({ do: 'style', st: k }), { cls: 'st', on: st === k }),
       );
+      add('round', 'KeyF', 'Round the wicket', () => send({ do: 'round', on: mine()[13] ? 0 : 1 }), {
+        cls: 'st',
+        on: !!mine()[13],
+        title: 'From the other side of the stumps',
+      });
       pows('bowl');
       add('left', 'KeyQ', STYLES[st].turns[0], () => (aim.turn = aim.turn === -1 ? 0 : -1), { on: aim.turn === -1 });
       add('right', 'KeyE', STYLES[st].turns[2], () => (aim.turn = aim.turn === 1 ? 0 : 1), { on: aim.turn === 1 });
@@ -1069,7 +1077,7 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
     if (!r.b) {
       if (b && T < 0.7) put(NPC.bowl, ...runup(), S, 0, true);
       else if (b) field(NPC.bowl, -C + 2.5, 0);
-      else put(NPC.bowl, -MARK, 0.2, S, 0);
+      else put(NPC.bowl, -MARK, lane, S, 0);
     }
     if (!r.w) field(NPC.keep, ...keeperAt(g, st));
     for (let i = 0; i < r.np; i++) field(NPC.out - i, ...spot(g, r.out.length + i));
@@ -1080,7 +1088,7 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
       if (w) put(n, w.u, w.v, w.u + w.to, w.v, w.go);
       else put(n, C + 0.3, (b?.s?.v ?? 0) + 0.45, C + 0.3, -5);
     }
-    put('ump', -S - 2.2, -0.75, S, 0);
+    put('ump', -S - 2.2, round() ? -0.75 : 0.9, S, 0); // out of the bowler's way
   }
   function draw(g, dt, t) {
     const on = b?.on || X.G.on || {},
