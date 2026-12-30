@@ -1946,8 +1946,8 @@ function loop(now) {
   if (raw > 1) return;
   const dt = Math.min(0.05, raw);
   step(dt);
+  pace(raw); // before the picture: another size empties the canvas, and that would flash
   render();
-  pace(raw);
 }
 // Every 45 frames: too slow, one level down; smooth for a while, one level up again
 const PACE = { sum: 0, n: 0, slow: 0, fast: 0, from: null, idle: 0, stuck: false, wait: 2, bad: LEVELS.length, cool: 20 };
