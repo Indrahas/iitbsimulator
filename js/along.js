@@ -55,6 +55,7 @@ export function makeAlong({ people, P, cam, chat, toast, setMode, mode, foot, cr
     asking = null, // {id, till}: who wants to come along with you
     asked = 0, // whom you asked
     after = null, // what to do once you have a name
+    opening = false, // the page has just opened and wants a name
     fol = null,
     going = 0,
     t = 0;
@@ -89,6 +90,9 @@ export function makeAlong({ people, P, cam, chat, toast, setMode, mode, foot, cr
     if (box.contains(document.activeElement)) document.activeElement.blur();
     box.hidden = true;
     box.replaceChildren();
+    if (opening)
+      askName(null); // somebody asked for something in between
+    else if (lost && people.why) toast(...alas(people.why)); // the card was in front of it
   };
   const button = (text, go, cls = 'btn', key) => {
     const b = el('button', text, cls);
@@ -129,25 +133,47 @@ export function makeAlong({ people, P, cam, chat, toast, setMode, mode, foot, cr
       d = el('input');
     Object.assign(n, { type: 'text', maxLength: 24, placeholder: 'Your name', autocomplete: 'off' });
     n.setAttribute('aria-label', 'Your name');
-    Object.assign(d, { type: 'text', maxLength: 20, placeholder: 'Batch / dept (optional)', autocomplete: 'off' });
+    Object.assign(d, { type: 'text', maxLength: 20, placeholder: 'Batch / dept, if any', autocomplete: 'off' });
     d.setAttribute('aria-label', 'Batch or department, optional');
-    const note = el('p', `Right now you are ${me.name}.`),
+    n.value = named();
+    d.value = load('campus-chat-dept');
+    const note = el('p', opening ? 'Others see your name above your head. A nickname is fine.' : `Right now you are ${me.name}.`),
       ok = el('button', 'Go', 'btn go');
     f.onsubmit = (e) => {
       e.preventDefault();
+      // nothing typed: in as a guest. The same as last time: nothing to tell anybody
+      if (opening && (!n.value.trim() || (n.value.trim() === named() && d.value.trim() === load('campus-chat-dept').trim()))) return shut();
       if (n.value.trim().length < 2) return n.focus();
       naming = { note, name: n.value.trim(), dept: d.value.trim() };
+      if (!people.on) return keepName(); // it goes along when the line comes up
       people.send({ t: 'me', name: naming.name, dept: naming.dept });
     };
+    const both = el('div', '', 'both'),
+      seg = el('div', '', 'seg');
+    both.append(n, d);
+    if (opening) {
+      seg.setAttribute('role', 'group');
+      seg.setAttribute('aria-label', 'Who you are');
+      ['Man', 'Woman'].forEach((x, i) => {
+        const b = button(x, () => pick(i));
+        b.className = '';
+        b.type = 'button';
+        seg.append(b);
+      });
+      const o = button('Next outfit', () => next(LOOKS[look].f, look));
+      o.type = 'button';
+      const w = row(seg, o);
+      w.classList.add('look');
+      f.append(both, w);
+    } else f.append(both);
     f.append(
-      n,
-      d,
       row(
         ok,
         button(
           'Skip',
           (e) => {
             e.preventDefault();
+            if (opening) return shut();
             const q = after;
             hide();
             after = null;
@@ -157,12 +183,32 @@ export function makeAlong({ people, P, cam, chat, toast, setMode, mode, foot, cr
         ),
       ),
     );
-    box.replaceChildren(el('h2', 'What do they call you?'), note, f);
+    box.replaceChildren(el('h2', opening ? 'Who are you today?' : 'What do they call you?'), note, f);
     box.hidden = false;
+    faces();
     crewUp();
     if (!mobile) n.focus();
   }
+  // the card of the start goes away, and you turn round to where you are looking
+  function shut() {
+    opening = false;
+    after = null;
+    if (foot()) P.yaw = P.cy;
+    hide();
+  }
   let naming = null;
+  function keepName() {
+    const { name, dept } = naming,
+      q = after;
+    naming = after = null;
+    if (opening && foot()) P.yaw = P.cy;
+    opening = false;
+    save('campus-chat-name', name);
+    save('campus-chat-dept', dept);
+    chat().renamed(name, dept);
+    hide();
+    q?.();
+  }
   const tag = (o) => {
     const go = () => {
       people.send({ t: 'ask', to: o.id });
@@ -290,6 +336,7 @@ export function makeAlong({ people, P, cam, chat, toast, setMode, mode, foot, cr
   const lone = (why) =>
     `${LONE[why][0]}. ${LONE[why][1]}` +
     (why === 'rest' ? ` It opens again at ${new Date(till).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.` : '');
+  const alas = (why) => [`<strong>${LONE[why][0]}</strong>${lone(why).slice(LONE[why][0].length + 2)}`, 7000];
   function draw() {
     const L = mates(),
       b = $('crbox'),
@@ -369,15 +416,7 @@ export function makeAlong({ people, P, cam, chat, toast, setMode, mode, foot, cr
       );
     } else if (m.t === 'who') {
       if (naming && m.who.some((w) => w[0] === me.id)) {
-        const { name, dept } = naming;
-        naming = null;
-        save('campus-chat-name', name);
-        save('campus-chat-dept', dept);
-        chat().renamed(name, dept);
-        const q = after;
-        after = null;
-        hide();
-        q?.();
+        keepName();
       }
       draw();
     } else if (m.t === 'crew') {
@@ -409,8 +448,10 @@ export function makeAlong({ people, P, cam, chat, toast, setMode, mode, foot, cr
       if (m.t === 'lone') {
         till = m.till;
         lost = true;
-        toast(`<strong>${LONE[m.why][0]}</strong>${lone(m.why).slice(LONE[m.why][0].length + 2)}`, 7000);
+        toast(...alas(m.why));
       }
+      // the name was typed while the line was still coming up
+      if (m.t === 'hi' && named() && /^Guest \d+$/.test(me.name)) people.send({ t: 'me', name: named(), dept: load('campus-chat-dept') });
       if (m.t === 'hi' && lost) {
         lost = false;
         toast('<strong>You are with the others now</strong>');
@@ -539,16 +580,15 @@ export function makeAlong({ people, P, cam, chat, toast, setMode, mode, foot, cr
   };
   const faces = () => {
     const f = LOOKS[look].f;
-    [...$('sex').children].forEach((b, i) => b.setAttribute('aria-pressed', i === f));
+    for (const s of [$('sex'), box.querySelector('.seg')])
+      if (s) [...s.children].forEach((b, i) => b.setAttribute('aria-pressed', i === f));
   };
   const next = (f, from) => {
     const L = LOOKS.map((_, i) => i).filter((i) => LOOKS[i].f === f);
     wear(L[(L.indexOf(from) + 1) % L.length]);
   };
-  $('sex').onclick = (e) => {
-    const i = [...$('sex').children].indexOf(e.target);
-    if (i >= 0 && LOOKS[look].f !== i) next(i, -1);
-  };
+  const pick = (i) => i >= 0 && LOOKS[look].f !== i && next(i, -1);
+  $('sex').onclick = (e) => pick([...$('sex').children].indexOf(e.target));
   $('outfit').onclick = () => next(LOOKS[look].f, look);
   $('others').onclick = () => {
     alone = !alone;
@@ -569,6 +609,10 @@ export function makeAlong({ people, P, cam, chat, toast, setMode, mode, foot, cr
   const start = () => {
     draw();
     if (!alone) people.connect(() => ({ name: named(), dept: load('campus-chat-dept'), look, ...(code && { crew: code }) }));
+    // every time: nobody signs in here, so this is where you say who you are. What you chose last time is filled in
+    opening = true;
+    if (foot()) P.yaw = P.cy + Math.PI; // you see your face while you choose
+    askName(null);
   };
   const A = {
     on: true,
@@ -580,6 +624,7 @@ export function makeAlong({ people, P, cam, chat, toast, setMode, mode, foot, cr
     map,
     stop,
     draw,
+    shut,
     follow,
     goTo,
     get following() {
@@ -609,7 +654,7 @@ export function makeAlong({ people, P, cam, chat, toast, setMode, mode, foot, cr
     // the keys of the card, before anything else gets them
     key(e) {
       if (box.hidden) return false;
-      if (e.key === 'Escape' && !asking) return (hide(), (after = null), true);
+      if (e.key === 'Escape' && !asking) return (shut(), true);
       if (!asking || e.repeat) return false;
       if (e.code === 'Enter') return (answer(true), true);
       if (e.code === 'KeyX') return (answer(false), true);

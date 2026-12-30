@@ -8,8 +8,9 @@ const $ = (i) => document.getElementById(i),
   };
 campus.tour?.end?.();
 $('menub').click();
-const by = $('by').querySelector('a'),
-  maker = $('by').getClientRects().length > 0 && by.href === 'https://www.linkedin.com/in/vineetgala';
+// the maker is named at the bottom of About and nowhere else
+const name = /vineet gala|linkedin/i,
+  maker = !name.test($('menu').textContent) && name.test($('about').lastElementChild.textContent) && !$('by').querySelector('a');
 dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape' }));
 await wait(400);
 await open();
@@ -17,7 +18,7 @@ const shown = !$('story').hidden && $('menu').hidden && $('storyno').hidden,
   d = await (await fetch('data/timeline.json')).json(),
   dates = [...document.querySelectorAll('#updates time')].map((t) => t.dateTime),
   order = dates.length === d.updates.length && dates.every((t, i) => !i || t <= dates[i - 1]),
-  named = [...document.querySelectorAll('#updates > li')].every((l) => l.querySelector('.when a[href^="https://github.com/"]')),
+  named = [...document.querySelectorAll('#updates > li')].every((l, i) => !!l.querySelector('.when a') === !!d.updates[i].by?.length),
   people = $('makers').children.length === d.people.length,
   r = $('story').getBoundingClientRect(),
   fits = r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight && $('story').scrollWidth <= $('story').clientWidth;
@@ -27,7 +28,7 @@ await open();
 $('storyx').click();
 const o = {
   maker,
-  linked: !!$('makers').querySelector('a[href="https://www.linkedin.com/in/vineetgala"]'),
+  quiet: !name.test($('story').textContent) && !$('story').querySelector('a[href*="linkedin"]'),
   shown,
   order,
   named,

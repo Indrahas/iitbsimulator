@@ -1,5 +1,6 @@
 // "Timeline" in the menu: what changed, when, and who did it. All of it comes from data/timeline.json, newest first.
-// A change is a text, or {text, by} when somebody other than the names under the title did it. `by` holds GitHub names.
+// A change is a text, or {text, by} when somebody other than the names under the title did it. `by` holds GitHub names;
+// without it, it was the maker of the map.
 const $ = (i) => document.getElementById(i),
   el = (tag, text, cls) => {
     const e = document.createElement(tag);
@@ -17,7 +18,7 @@ const $ = (i) => document.getElementById(i),
   all = (l) => l.flatMap((n, i) => (i ? [', ', who(n)] : [who(n)])),
   // noon keeps the day the same in every time zone
   day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
-  authors = (u) => new Set([...u.by, ...u.changes.flatMap((c) => c.by || [])]);
+  authors = (u) => new Set([...(u.by || []), ...u.changes.flatMap((c) => c.by || [])]);
 let ready = null;
 function fill({ people, updates }) {
   $('makers').replaceChildren(
@@ -44,7 +45,7 @@ function fill({ people, updates }) {
         time = el('time', day(u.date)),
         ul = el('ul');
       time.dateTime = u.date;
-      p.append(time, ' · ', ...all(u.by));
+      p.append(time, ...(u.by?.length ? [' · ', ...all(u.by)] : []));
       for (const c of u.changes) {
         const q = el('li', c.text || c);
         if (c.by) q.append(' ', ...all(c.by));

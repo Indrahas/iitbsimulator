@@ -37,7 +37,7 @@ try {
     page('a', { look: 2, ...(half === 'rides' && { name: 'Rohan' }) }),
     page('b', { look: 11, name: 'Asha' }),
   ]));
-  const enter = `C.tour?.end?.(); C.lens.walk = 1; C.setHour(10); if (C.mode !== 'walk') C.setMode('walk'); return until(() => F.on);`;
+  const enter = `A.shut(); C.tour?.end?.(); C.lens.walk = 1; C.setHour(10); if (C.mode !== 'walk') C.setMode('walk'); return until(() => F.on);`;
   is('both connect', (await Promise.all([a.do(enter), b.do(enter)])).every(Boolean));
   // face to face on open ground
   const spot = JSON.parse(await a.do(`P.place(P.x, P.z, null); return JSON.stringify([P.x, P.z])`));
@@ -110,7 +110,7 @@ try {
     is(
       'friend lands next to you',
       await c.do(
-        `C.tour?.end?.(); return (await until(() => F.me.crew === '${code}', 9000)) && (await until(() => { const o = other('Rohan'), w = o && F.where(o); return w && Math.hypot(w.x - P.x, w.z - P.z) < 12; }, 9000))`,
+        `A.shut(); C.tour?.end?.(); return (await until(() => F.me.crew === '${code}', 9000)) && (await until(() => { const o = other('Rohan'), w = o && F.where(o); return w && Math.hypot(w.x - P.x, w.z - P.z) < 12; }, 9000))`,
       ),
     );
     is('link gone from the address', await c.do(`return !location.search`));

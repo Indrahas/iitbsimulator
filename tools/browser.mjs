@@ -47,6 +47,11 @@ function chrome() {
   return found;
 }
 
+// a test that is stopped halfway takes its browsers with it
+const running = new Set();
+for (const sig of ['SIGALRM', 'SIGTERM', 'SIGINT', 'SIGHUP']) process.once(sig, () => process.exit(1));
+process.on('exit', () => running.forEach((p) => p.kill()));
+
 export async function open(url, { width = 1280, height = 800, phone = false, cpu = 1, net = null, before = '' } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iitb-test-'));
   const flags = [
@@ -61,7 +66,9 @@ export async function open(url, { width = 1280, height = 800, phone = false, cpu
   ];
   if (process.platform === 'darwin') flags.push('--use-angle=metal');
   const proc = spawn(chrome(), [...flags, 'about:blank'], { stdio: 'ignore' });
+  running.add(proc);
   const gone = new Promise((r) => proc.once('exit', r));
+  gone.then(() => running.delete(proc));
   const close = async () => {
     proc.kill();
     await Promise.race([gone, wait(4000)]);

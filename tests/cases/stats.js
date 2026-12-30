@@ -30,8 +30,8 @@ await wait(1300);
 C.setMode('map');
 await wait(1300);
 document.addEventListener('click', (e) => e.preventDefault());
-document.querySelector('#by a').click();
-for (const k of ['/from/wa-h5', '/cheat/maggu', '/cheat/gaumata', '/ride/cow', '/mode/map', '/click/linkedin'])
+document.querySelector('#help').click();
+for (const k of ['/from/wa-h5', '/cheat/maggu', '/cheat/gaumata', '/ride/cow', '/mode/map', '/click/github'])
   if (!out.includes(k)) bad.push('no ' + k);
 if (out.some((k) => /nonsense/.test(k))) bad.push('typed text');
 for (let i = 0; i < 30; i++) stats.hit('x/' + i);

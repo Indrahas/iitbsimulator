@@ -60,8 +60,8 @@ for (const p of JSON.parse(read('data/profs.json')))
     if (!u.title || !/^\d{4}-\d\d-\d\d$/.test(u.date) || isNaN(new Date(u.date)))
       bad.push(`${w}: needs a title and a date like 2026-12-30`);
     if (i && u.date > updates[i - 1].date) bad.push(`${w}: the newest goes on top`);
-    if (!u.by?.length || !u.changes?.length) return bad.push(`${w}: needs by and changes`);
-    for (const n of [...u.by, ...u.changes.flatMap((c) => c.by || [])])
+    if (!u.changes?.length) return bad.push(`${w}: needs changes`);
+    for (const n of [...(u.by || []), ...u.changes.flatMap((c) => c.by || [])])
       if (!names.has(n)) bad.push(`${w}: ${n} is not in the list of people`);
   });
 }

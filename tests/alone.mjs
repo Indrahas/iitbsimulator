@@ -19,9 +19,13 @@ const stage = async (name, o, f) => {
   if (o.ill) s.ill.how = o.ill;
   let b;
   try {
-    b = await open(s.url, { width: 1000, height: 640, before: `localStorage.setItem('campus-tour','1');` });
+    b = await open(s.url, {
+      width: 1000,
+      height: 640,
+      before: o.fresh ? o.before || '' : `localStorage.setItem('campus-chat-name','Asha');`,
+    });
     const run = (code) => b.run(KIT + code);
-    await run(`C.tour?.end?.(); if (C.mode !== 'walk') C.setMode('walk');`);
+    if (!o.fresh) await run(`A.shut(); C.tour?.end?.(); if (C.mode !== 'walk') C.setMode('walk');`);
     await f(
       (what, ok) => is(name + ': ' + what, ok),
       run,
@@ -58,6 +62,9 @@ await Promise.all([
     is('walks meanwhile', await run(`return walks()`));
     is('told', await run(`return until(() => F.why === 'down', 26000)`));
   }),
+]);
+// three browsers at a time: more of them make each other slow
+await Promise.all([
   stage('used up', { most: 0.5 }, async (is, run, s, pic) => {
     is('told', await run(`return until(() => F.why === 'rest')`));
     is('says when', await run(`return says(/done for today.*opens again at \\d/i)`));
@@ -65,6 +72,77 @@ await Promise.all([
     is('walks', await run(`return walks()`));
     is('does not keep asking', s.world.spent < 1.2);
   }),
+  stage('first visit', { fresh: true }, async (is, run, s, pic) => {
+    is(
+      'asks for a name',
+      await run(`return until(() => !$('ask').hidden && /Who are you/.test($('ask').textContent) && !!$('ask').querySelector('input'))`),
+    );
+    is('the tour waits', await run(`return getComputedStyle($('tour')).display === 'none'`));
+    await pic('a-name');
+    is(
+      'no bad name',
+      await run(
+        `await until(() => F.on); const f = $('ask').querySelector('form'); f.querySelector('input').value = 'www.x.com'; f.requestSubmit(); await wait(500); return !$('ask').hidden`,
+      ),
+    );
+    is(
+      'man or woman',
+      await run(
+        `const s = $('ask').querySelector('.seg'), f = +(s.children[0].ariaPressed === 'true'); s.children[f].click(); await wait(100); return s.children[f].ariaPressed === 'true' && $('sex').children[f].ariaPressed === 'true' && +localStorage.getItem('campus-look') >= 8 === !!f`,
+      ),
+    );
+    is(
+      'another outfit',
+      await run(
+        `const l = localStorage.getItem('campus-look'); [...$('ask').querySelectorAll('button')].find((e) => e.textContent === 'Next outfit').click(); await wait(200); return l !== localStorage.getItem('campus-look')`,
+      ),
+    );
+    is(
+      'takes it',
+      await run(
+        `const f = $('ask').querySelector('form'); f.querySelector('input').value = 'Kabir'; f.requestSubmit(); return until(() => $('ask').hidden && F.me.name === 'Kabir')`,
+      ),
+    );
+    is('then the tour', await run(`return !$('tour').hidden && getComputedStyle($('tour')).display !== 'none'`));
+  }),
+  stage('skip, with the server down', { fresh: true, ill: 'refuse' }, async (is, run) => {
+    is('asks', await run(`return until(() => !$('ask').hidden)`));
+    is('waits', await run(`return until(() => F.why === 'down')`));
+    is(
+      'skips',
+      await run(
+        `[...$('ask').querySelectorAll('button')].find((e) => e.textContent.startsWith('Skip')).click(); return $('ask').hidden && !localStorage.getItem('campus-chat-name')`,
+      ),
+    );
+    is('and then says so', await run(`return says(/Could not reach/, 500)`));
+  }),
+]);
+await Promise.all([
+  stage(
+    'comes back',
+    {
+      fresh: true,
+      before: `localStorage.setItem('campus-chat-name','Kabir');localStorage.setItem('campus-look','11');localStorage.setItem('iitb-campus-toured','1');`,
+    },
+    async (is, run, s, pic) => {
+      is(
+        'asks again, filled in',
+        await run(
+          `return until(() => !$('ask').hidden && $('ask').querySelector('input')?.value === 'Kabir' && $('ask').querySelector('.seg').children[1].ariaPressed === 'true')`,
+        ),
+      );
+      is('already in with that name', await run(`return until(() => F.on && F.me.name === 'Kabir')`));
+      is('faces you', await run(`await wait(900); return Math.cos(P.yaw - P.cy) < -0.9`));
+      await pic('a-back');
+      is(
+        'one press and off',
+        await run(
+          `$('ask').querySelector('form').requestSubmit(); await wait(100); return $('ask').hidden && Math.cos(P.yaw - P.cy) > 0.9`,
+        ),
+      );
+      is('walks', await run(`return walks()`));
+    },
+  ),
   stage('a bug', {}, async (is, run) => {
     is('in', await run(`return until(() => F.on)`));
     await run(

@@ -675,6 +675,19 @@
         gap: 7px;
         margin-top: 9px;
       }
+      #ask .both {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .touch #ask .both {
+        grid-template-columns: 1fr;
+      }
+      #ask .look {
+        flex-wrap: nowrap;
+        align-items: center;
+        margin-top: 0;
+      }
       #ask .row,
       #crbox .row {
         display: flex;
@@ -1065,16 +1078,6 @@
         gap: 8px;
         padding-top: 12px;
         border-top: 1px solid var(--line);
-      }
-      #by {
-        margin: 2px 0 0;
-        font-size: 14.5px;
-        line-height: 1.4;
-      }
-      #by a {
-        display: inline-block;
-        padding: 4px 0;
-        color: light-dark(#1c5a9c, #8dbdf0);
       }
       #cheat h3 {
         margin: 14px 0 0;
@@ -2147,9 +2150,6 @@
       <header>
         <div>
           <h1>IITB virtual campus<small>आई आई टी मुंबई, पवई</small></h1>
-          <p id="by">
-            Made by <b>Vineet Gala</b> · <a href="https://www.linkedin.com/in/vineetgala" target="_blank" rel="noopener">LinkedIn</a>
-          </p>
         </div>
         <button class="x" id="menux" aria-label="Close the menu">×</button>
       </header>
@@ -2466,6 +2466,7 @@
         windows and wall colours of the ordinary buildings, rooftop tanks and solar panels, lamp posts, parked cars, traffic, people, and
         any animal that lets you ride it.
       </p>
+      <p id="by">Started by Vineet Gala.</p>
     </section>
     <div id="boot">
       <canvas id="bootmap" aria-hidden="true"></canvas>
