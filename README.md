@@ -2,6 +2,8 @@
 
 A fan-made, just-for-fun 3D map of the IIT Bombay campus. **Not made or approved by IIT Bombay.** Plain HTML and JavaScript with three.js, no build step.
 
+Made by [Vineet Gala](https://www.linkedin.com/in/vineetgala).
+
 **[Open the map](https://iitbsimulator.vercel.app)**, on a phone or a computer.
 
 ![The campus from above](tex/share.jpg)

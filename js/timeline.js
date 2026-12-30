@@ -26,6 +26,13 @@ function fill({ people, updates }) {
         n = updates.filter((u) => p.github && authors(u).has(p.github)).length,
         b = el('b');
       b.append(p.github ? who(p.github, p.name) : p.name);
+      if (p.linkedin) {
+        const a = el('a', 'LinkedIn');
+        a.href = 'https://www.linkedin.com/in/' + encodeURIComponent(p.linkedin);
+        a.target = '_blank';
+        a.rel = 'noopener';
+        b.append(' · ', a);
+      }
       li.append(b, el('span', p.made.join(', ') + (n ? ` · ${n} update${n > 1 ? 's' : ''}` : '')));
       return li;
     }),

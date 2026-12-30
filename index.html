@@ -681,6 +681,16 @@
         padding-top: 12px;
         border-top: 1px solid var(--line);
       }
+      #by {
+        margin: 2px 0 0;
+        font-size: 14.5px;
+        line-height: 1.4;
+      }
+      #by a {
+        display: inline-block;
+        padding: 4px 0;
+        color: light-dark(#1c5a9c, #8dbdf0);
+      }
       #cheat h3 {
         margin: 14px 0 0;
         font:
@@ -1687,7 +1697,12 @@
     </div>
     <aside class="panel" id="menu" hidden aria-label="Menu">
       <header>
-        <h1>IITB virtual campus<small>आई आई टी मुंबई, पवई</small></h1>
+        <div>
+          <h1>IITB virtual campus<small>आई आई टी मुंबई, पवई</small></h1>
+          <p id="by">
+            Made by <b>Vineet Gala</b> · <a href="https://www.linkedin.com/in/vineetgala" target="_blank" rel="noopener">LinkedIn</a>
+          </p>
+        </div>
         <button class="x" id="menux" aria-label="Close the menu">×</button>
       </header>
       <div id="modes" role="group" aria-label="How to get around">

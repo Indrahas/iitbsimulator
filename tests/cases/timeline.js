@@ -7,6 +7,11 @@ const $ = (i) => document.getElementById(i),
     await wait(600);
   };
 campus.tour?.end?.();
+$('menub').click();
+const by = $('by').querySelector('a'),
+  maker = $('by').getClientRects().length > 0 && by.href === 'https://www.linkedin.com/in/vineetgala';
+dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape' }));
+await wait(400);
 await open();
 const shown = !$('story').hidden && $('menu').hidden && $('storyno').hidden,
   d = await (await fetch('data/timeline.json')).json(),
@@ -20,5 +25,15 @@ dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape' }));
 const esc = $('story').hidden && $('menu').hidden;
 await open();
 $('storyx').click();
-const o = { shown, order, named, people, fits, esc, cross: $('story').hidden };
+const o = {
+  maker,
+  linked: !!$('makers').querySelector('a[href="https://www.linkedin.com/in/vineetgala"]'),
+  shown,
+  order,
+  named,
+  people,
+  fits,
+  esc,
+  cross: $('story').hidden,
+};
 return { ok: Object.values(o).every(Boolean), ...o };
