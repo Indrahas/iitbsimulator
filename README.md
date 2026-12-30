@@ -90,6 +90,7 @@ Solid things are circles and boxes in one grid (`js/solid.js`). Everything that 
 - `js/sound.js`: all the sound, worked out in code: air, birds, crickets, water, rain, traffic, steps. No recordings
 - `js/timeline.js`, `data/timeline.json`: who changed what, and when
 - `js/stats.js`: visitor numbers, sent only from the public address. Open the site with `?nocount` to leave your own browser out, and share `?from=some-name` links to see which one people used
+- `js/chat.js` and `api/_chat.mjs`: the campus chat. It shows once the host has a Redis database (on Vercel: Storage, Upstash for Redis). `CHAT_ADMIN`, 12 letters or more, is the moderator's password: type `/mod` and the password in the chat to remove and ban, `/pause` and `/resume` to stop and start it
 - `js/report.js`: "Report a problem". `api/` and `functions/` pass a report on to a private Discord channel, when `REPORT_WEBHOOK` is set at the host
 - `js/split.js`: cuts big meshes into squares, so that only what is in view is drawn
 - `js/bodies.js`: puts people and animals together from sculpted parts, plus skin, cloth, hair, fur and scales

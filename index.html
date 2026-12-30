@@ -393,6 +393,7 @@
         height: 26px;
       }
       #menub svg,
+      #chatb svg,
       #modes svg,
       #barmodes svg,
       #jump svg {
@@ -411,6 +412,209 @@
       }
       .touch #menub span::before {
         content: 'Controls';
+      }
+      #chatb {
+        position: fixed;
+        right: max(14px, env(safe-area-inset-right));
+        top: max(14px, env(safe-area-inset-top));
+        height: 48px;
+        min-width: 48px;
+        padding: 0 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 14px;
+        background: var(--bg);
+        box-shadow: 0 4px 18px rgba(10, 25, 20, 0.28);
+        font-weight: 600;
+        font-size: 15px;
+        z-index: 2;
+      }
+      #chatb[hidden],
+      #chat[hidden],
+      #chat [hidden] {
+        display: none;
+      }
+      #chatb svg {
+        width: 25px;
+        height: 25px;
+      }
+      #chatb i {
+        position: absolute;
+        right: -5px;
+        top: -5px;
+        min-width: 22px;
+        padding: 0 5px;
+        border-radius: 11px;
+        background: #c0341d;
+        color: #fff;
+        font-style: normal;
+        font-size: 13px;
+        line-height: 22px;
+        text-align: center;
+      }
+      #chatb i:empty {
+        display: none;
+      }
+      #chat {
+        position: fixed;
+        right: 14px;
+        top: 14px;
+        width: 350px;
+        height: min(560px, calc(100% - 60px));
+        padding: 13px 15px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 3;
+      }
+      #chat h2 {
+        margin: 0 40px 0 0;
+        font:
+          700 21px/1.2 'Baloo 2',
+          Mukta,
+          sans-serif;
+      }
+      #chat > p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.35;
+        color: var(--dim);
+      }
+      #chat > #chnote {
+        color: inherit;
+        font-weight: 600;
+      }
+      #chnote:empty {
+        display: none;
+      }
+      #chlog {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 8px 0;
+      }
+      #chlog .none {
+        margin: 12px 0;
+        color: var(--dim);
+      }
+      #chlog .m + .m {
+        margin-top: 9px;
+      }
+      #chlog .h {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 7px;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      #chlog .h b {
+        font-size: 15px;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+      #chlog .h i {
+        padding: 0 6px;
+        border-radius: 6px;
+        background: var(--sign);
+        color: #fff;
+        font-style: normal;
+        font-size: 12px;
+      }
+      #chlog .h button {
+        padding: 0 3px;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      #chlog .h button:first-of-type {
+        margin-left: auto;
+      }
+      #chlog .h button:hover {
+        text-decoration: underline;
+      }
+      .touch #chlog .h button {
+        padding: 5px 8px;
+      }
+      #chlog .m p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      #chform,
+      #chwho {
+        display: grid;
+        gap: 7px;
+      }
+      #chwho {
+        grid-template-columns: 1fr 1.6fr;
+      }
+      #chas {
+        font-size: 14px;
+        color: var(--dim);
+        overflow-wrap: anywhere;
+      }
+      #chedit {
+        margin-left: 8px;
+        color: light-dark(#1c5a9c, #8fc0f2);
+        font-weight: 600;
+        text-decoration: underline;
+      }
+      #chline {
+        display: flex;
+        gap: 7px;
+      }
+      #chsend {
+        flex: none;
+      }
+      #chwho input::placeholder {
+        font-size: 15px;
+      }
+      #chform input {
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        padding: 0 11px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--fill);
+        color: inherit;
+        font:
+          500 16px Mukta,
+          sans-serif;
+      }
+      /* below the small map, wherever that shows */
+      body:has(#mini:not([hidden])):not(.touch) :is(#chatb, #chat),
+      .touch.routed:has(#mini:not([hidden])) #chatb {
+        top: 206px;
+      }
+      body:has(#mini:not([hidden])):not(.touch) #chat {
+        height: min(480px, calc(100% - 240px));
+      }
+      body:has(#chat:not([hidden])):not(.touch) #chatb {
+        display: none;
+      }
+      .touch #chat {
+        z-index: 4;
+      }
+      .touch #chatb :is(span, kbd) {
+        display: none;
+      }
+      .touch:has(#chat:not([hidden])) :is(#stick, #jump, #fist, #act, #toast, #tour, #mini, #alt, #chatb),
+      body:has(#menu:not([hidden])) #chatb,
+      body:has(#about:not([hidden])) #chatb {
+        display: none;
+      }
+      @media (max-height: 600px) {
+        body:has(#mini:not([hidden])):not(.touch) #chat {
+          top: 14px;
+          height: calc(100% - 60px);
+        }
       }
       /* the see-through controls of a computer. No blur: it would cost frames over a moving picture */
       #dockbar {
@@ -1458,6 +1662,20 @@
         body:not(.moving) #menub span {
           display: none;
         }
+        /* the search takes the top of the map: the chat goes under the menu button */
+        body:not(.moving) #chatb {
+          right: auto;
+          left: max(14px, env(safe-area-inset-left));
+          top: calc(max(14px, env(safe-area-inset-top)) + 58px);
+        }
+        .touch.routed:has(#mini:not([hidden])) #chatb {
+          top: 118px;
+        }
+        .touch #chat {
+          left: 8px;
+          right: 8px;
+          width: auto;
+        }
         #side {
           left: 72px;
           right: 10px;
@@ -1589,6 +1807,7 @@
     <link rel="modulepreload" href="js/missions.js" />
     <link rel="modulepreload" href="js/sound.js" />
     <link rel="modulepreload" href="js/report.js" />
+    <link rel="modulepreload" href="js/chat.js" />
     <link rel="modulepreload" href="js/timeline.js" />
     <link rel="modulepreload" href="js/stats.js" />
     <link rel="modulepreload" href="js/codes.js" />
@@ -1654,6 +1873,44 @@
       <section class="panel" id="card" hidden></section>
     </div>
     <canvas id="mini" width="352" height="352" hidden role="button" aria-label="Minimap. Opens the map."></canvas>
+    <button id="chatb" aria-label="Chat with everybody" aria-controls="chat" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4zM8 9h8M8 12h5" /></svg><span>Chat</span><kbd>Y</kbd
+      ><i></i>
+    </button>
+    <section id="chat" class="panel" role="dialog" aria-labelledby="chath" hidden>
+      <button class="x" id="chatx" aria-label="Close the chat">×</button>
+      <h2 id="chath">Campus chat</h2>
+      <p id="chrule">Everybody on the site can read this. Be nice. Three reports take a message down.</p>
+      <div id="chlog" role="log" tabindex="0" aria-label="Messages"></div>
+      <p id="chdown" hidden>The chat is not answering. Trying again.</p>
+      <p id="chnote" role="status"></p>
+      <form id="chform">
+        <div id="chwho">
+          <input id="chname" type="text" maxlength="24" autocomplete="off" placeholder="Your name" aria-label="Your name" />
+          <input
+            id="chdept"
+            type="text"
+            maxlength="20"
+            autocomplete="off"
+            placeholder="Batch / dept (optional)"
+            aria-label="Batch or department, optional"
+          />
+        </div>
+        <div id="chas" hidden>As <span></span> <button type="button" class="lnk" id="chedit">Change</button></div>
+        <div id="chline">
+          <input
+            id="chsay"
+            type="text"
+            maxlength="240"
+            autocomplete="off"
+            enterkeyhint="send"
+            placeholder="Say something to everybody"
+            aria-label="Your message"
+          />
+          <button class="btn go" id="chsend">Send</button>
+        </div>
+      </form>
+    </section>
     <div id="hud" class="panel" hidden></div>
     <div id="toast" class="panel" role="status" hidden></div>
     <button id="fist" aria-label="Punch" hidden>
@@ -1788,6 +2045,8 @@
           <dd>Hide or show the buttons at the bottom left</dd>
           <dt><kbd>/</kbd></dt>
           <dd>Find a place</dd>
+          <dt><kbd>Y</kbd></dt>
+          <dd>Campus chat</dd>
           <dt><kbd>B</kbd></dt>
           <dd>Report a problem, with a picture of what you see</dd>
           <dt><kbd>Esc</kbd></dt>
@@ -1846,6 +2105,10 @@
       <p>
         We count visits and what gets used, such as rides and places opened, with Vercel Web Analytics. No cookies, no names, and nothing
         you type.
+      </p>
+      <p>
+        What you post in the campus chat can be read by everybody on the site, with the name you give. It goes after a week, or sooner when
+        the chat is busy.
       </p>
       <h3>The five ways to look around</h3>
       <ul>

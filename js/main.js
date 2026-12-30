@@ -26,6 +26,7 @@ import { makeTour, toured } from './tour.js';
 import { makeMissions } from './missions.js';
 import { makeSound } from './sound.js';
 import { makeReport } from './report.js';
+import { makeChat } from './chat.js';
 import { timeline } from './timeline.js';
 import { stats } from './stats.js';
 import { makeCodes } from './codes.js';
@@ -112,6 +113,7 @@ let sel = null,
   q = lite ? 0 : 2,
   sound = null,
   report = null,
+  chat = null,
   codes = null,
   quest = null, // the missions: js/missions.js
   drag = null;
@@ -1317,6 +1319,7 @@ function inputs() {
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (report.on) report.close();
+      else if (chat?.on) chat.close();
       else if (talk?.on) talk.close();
       else if (!$('about').hidden) $('about').hidden = true;
       else if (timeline.on) timeline.close();
@@ -1371,6 +1374,11 @@ function inputs() {
     }
     if (e.code === 'KeyH' && !mobile && !e.repeat) {
       bar(!barOn);
+      return;
+    }
+    if (e.code === 'KeyY' && !e.repeat && chat?.ready && $('about').hidden) {
+      e.preventDefault();
+      chat.open();
       return;
     }
     if (e.code === 'KeyB' && !e.repeat) {
@@ -2083,6 +2091,15 @@ async function start(prev) {
     });
     await nap(0.96);
     sound = makeSound({ P, cam, now: () => st, mode: () => mode });
+    chat = makeChat({
+      opened: () => {
+        menu(false);
+        talk?.on && talk.close();
+        keys.clear();
+        release();
+      },
+      sent: () => stats.hit('chat/sent'),
+    });
     report = makeReport({
       view: () => (render(), [$('view'), $('view').width, $('view').height]),
       facts: () => {
@@ -2145,6 +2162,7 @@ async function start(prev) {
           talk?.on && 'talk',
           fight?.busy && 'punch',
           quest?.on && 'mission/' + quest.on.k,
+          chat.on && 'open/chat',
           report.on && 'open/report',
           timeline.on && 'open/timeline',
           !$('about').hidden && 'open/about',
@@ -2253,6 +2271,9 @@ async function start(prev) {
         return sound;
       },
       setSound,
+      get chat() {
+        return chat;
+      },
       get report() {
         return report;
       },
