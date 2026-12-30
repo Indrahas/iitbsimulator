@@ -1208,6 +1208,7 @@ function inputs() {
   const cv = $('view'),
     ray = new THREE.Raycaster(),
     ndc = new THREE.Vector2();
+  const idle = new Map(); // more fingers on the picture, each as in drag
   let dn = null,
     hv = 0;
   const hit = (e) => {
@@ -1254,10 +1255,13 @@ function inputs() {
       else if (e.button === 0 && mode === 'walk') swing();
       return;
     }
-    // the stick comes to the thumb: it can start anywhere in the lower left
-    if (mobile && !s.hidden && stick.id == null && e.clientX < innerWidth * 0.45 && e.clientY > innerHeight * 0.45) {
-      const r = s.getBoundingClientRect(),
-        w = r.width / 2 + 6,
+    // the stick comes to the thumb: it can start anywhere in the lower left. Not while you aim at cricket: there it is only the stick itself
+    const r = s.getBoundingClientRect(),
+      left = cricket?.aiming
+        ? Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width / 2 + 10
+        : e.clientX < innerWidth * 0.45 && e.clientY > innerHeight * 0.45;
+    if (mobile && !s.hidden && stick.id == null && left) {
+      const w = r.width / 2 + 6,
         x = Math.max(w, e.clientX),
         y = Math.min(innerHeight - w, e.clientY);
       s.style.transform = `translate(${x - r.left - r.width / 2}px,${y - r.top - r.height / 2}px)`;
@@ -1269,7 +1273,9 @@ function inputs() {
       return;
     }
     dn = [e.clientX, e.clientY];
-    if (mode !== 'map' && !drag) {
+    // a thumb that rests somewhere must not keep the other one from aiming
+    if (mode !== 'map' && (!drag || cricket?.aiming)) {
+      if (drag) idle.set(drag[2], drag);
       drag = [e.clientX, e.clientY, e.pointerId];
       try {
         cv.setPointerCapture(e.pointerId);
@@ -1279,6 +1285,12 @@ function inputs() {
   cv.addEventListener('contextmenu', (e) => e.preventDefault());
   cv.addEventListener('pointermove', (e) => {
     if (e.pointerId === stick.id) return mv(e);
+    if (idle.has(e.pointerId)) {
+      const d = idle.get(e.pointerId);
+      if (drag) idle.set(drag[2], drag);
+      idle.delete(e.pointerId);
+      drag = d;
+    }
     if (drag && e.pointerId === drag[2]) {
       turn(e.clientX - drag[0], e.clientY - drag[1], 0.0052 * (cam.fov / 62));
       drag[0] = e.clientX;
@@ -1310,6 +1322,7 @@ function inputs() {
       else select(null);
     }
     dn = null;
+    idle.delete(e.pointerId);
     if (!drag || e.pointerId === drag[2]) drag = null;
   };
   cv.addEventListener('pointerup', up);

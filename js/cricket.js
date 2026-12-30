@@ -609,8 +609,9 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
           r = runner(i);
         if (!i && !r) {
           if (!loose()) {
-            bt.v = clamp(bt.v - ix * dt * 1.8, -1.6, 1.6);
-            bt.u = clamp(bt.u - iz * dt * 1.8, 4.9, S - 0.4);
+            const calm = (x) => (abs(x) < 0.25 ? 0 : x); // a thumb that only rests on the stick
+            bt.v = clamp(bt.v - calm(ix) * dt * 1.8, -1.6, 1.6);
+            bt.u = clamp(bt.u - calm(iz) * dt * 1.8, 4.9, S - 0.4);
           }
           aim.a = clamp(aim.a + lr * dt * 1.9, -3.1, 3.1);
           [u, v] = [bt.u, bt.v + 0.45];
@@ -802,7 +803,7 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
         aim.v = clamp(aim.v + dx * 1.1, -1.6, 1.6);
         aim.L = clamp(aim.L + dy * 3, 1.5, 9);
       }
-    } else aim.a = clamp(aim.a + dx * 1.15, -3.1, 3.1);
+    } else aim.a = clamp(aim.a + dx * (mobile ? 2.6 : 1.15), -3.1, 3.1); // a thumb has little room
     return true;
   }
 
@@ -838,7 +839,7 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
     if (!playing()) return !G?.me && tv ? 'Watching. Press the scoreboard to join a game.' : '';
     if (role === 'bat' && !b)
       return mobile
-        ? 'You bat. Stick to move, slide on the right to aim.'
+        ? 'You bat. Stick to move, slide anywhere else to aim.'
         : 'You bat. A and D to move, the mouse to aim, then press as the ring closes.';
     if (role === 'bat' && !loose()) return `${STYLES[b.d.st].n}. ${STYLES[b.d.st].turns[b.d.turn + 1]}`;
     if (role === 'bowl' && !b) {
@@ -1172,6 +1173,10 @@ export function makeCricket({ scene, people, P, V, cam, life, along, sound, toas
     count: (f) => (stats = f),
     get lock() {
       return locked();
+    },
+    // the batter and the bowler aim with a finger
+    get aiming() {
+      return playing() && fixed() && role !== 'non';
     },
     get role() {
       return role;

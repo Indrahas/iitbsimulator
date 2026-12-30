@@ -241,7 +241,7 @@ const DO = {
     is('the wrong one', await d.do(join('1111') + `return until(() => /PIN is not right/.test($('crp').textContent))`));
     is('the right one, and in the match', await d.do(join('4821') + `return until(() => X.G?.me && X.G.pin === '4821' && K.lock, 25000)`));
   },
-  async power({ page, meetUp, go, bowl, hit }) {
+  async power({ page, G, meetUp, go, bowl, hit }) {
     const [a, b] = await Promise.all([page('Rohan', 2, 1, { width: 844, height: 390, phone: true }), page('Asha', 11, 1)]);
     await meetUp(a, [b]);
     is('power-ups on', await a.do(`btn('Power-ups').click(); return until(() => X.G.mode === 'special')`));
@@ -265,6 +265,24 @@ const DO = {
       ),
     );
     await Promise.all([a.pic('3-batter'), b.pic('3-bowler')]);
+    // real touches: a finger anywhere on the picture aims and does not move the batter, only the stick does. A second thumb changes nothing
+    G().dl += 30e3;
+    const touch = (type, L) => a.send('Input.dispatchTouchEvent', { type, touchPoints: L.map(([x, y], id) => ({ x, y, id })) }),
+      [x0, y0] = await a.do(`const r = $('stick').getBoundingClientRect(); return [r.left + 62, r.top + 62]`),
+      slide = async (x, y, ...rest) => {
+        await a.do(`K.aim.a = K.bt.v = 0`);
+        if (rest.length) await touch('touchStart', rest);
+        for (let i = 0; i <= 5; i++) await touch(i ? 'touchMove' : 'touchStart', [...rest, [x + i * 10, y]]);
+        await wait(200);
+        const r = await a.do(`const r = [Math.abs(K.aim.a) > 0.4, Math.abs(K.bt.v) > 0.05].join(); K.aim.a = K.bt.v = 0; return r`);
+        await touch('touchEnd', []);
+        return r;
+      };
+    is('aims next to the batter', (await slide(355, 270)) === 'true,false');
+    is('aims on the right', (await slide(560, 130)) === 'true,false');
+    is('aims with a thumb on the stick', (await slide(560, 130, [x0, y0])) === 'true,false');
+    is('aims with a thumb next to the stick', (await slide(560, 130, [x0 + 20, y0 - 95])) === 'true,false');
+    is('the stick moves', (await slide(x0, y0)) === 'false,true');
     // the thumbs find everything, and nothing is under something else
     is(
       'buttons in the picture',
