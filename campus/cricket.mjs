@@ -129,8 +129,9 @@ export class Cricket {
       off: 0,
       name: p.name,
       team,
-      wait: g.st !== 'lobby' && g.st !== 'break',
+      wait: this.on(g), // until the ball that is being played is over
       style: 'medium',
+      round: 0, // over the wicket
       ...blank(),
       pts: 0,
     });
@@ -138,6 +139,7 @@ export class Cricket {
     this.keys.set(p.key, g);
     p.cr = g;
     p.n = n;
+    if (g.ph === 'ready') this.comeIn(g);
     this.news(g);
   }
   // somebody is out of the game for good
@@ -160,8 +162,6 @@ export class Cricket {
       g.lead = 1 - m.team;
       if (!this.on(g)) T.name = '';
     }
-    // only those are left who wait for the next match: no use in letting the computer play on by itself
-    if (this.on(g) && [...g.m.values()].every((o) => o.wait)) return this.lobby(g);
     this.news(g);
   }
   // the computer does the job of somebody who has left, from this moment on. In the outfield it is there for the next ball
@@ -248,6 +248,7 @@ export class Cricket {
         m.bb,
         m.ct,
         m.pts,
+        m.round,
       ]),
       ...(g.I && { inn: g.inn, I: g.I.map((I) => ({ bat: I.bat, r: I.r, w: I.w, b: I.b, x: I.x, max: I.max, over: I.over })) }),
       ...(g.st === 'pick' && { deal: g.deal }),
@@ -338,6 +339,7 @@ export class Cricket {
     return true;
   }
   innings(g, inn) {
+    this.admit(g);
     if (!inn && g.mode === 'special')
       for (const T of g.T)
         for (const k of ['bat', 'bowl']) {
@@ -364,8 +366,36 @@ export class Cricket {
     g.st = 'play';
     this.ready(g, true);
   }
-  // who does what for the next ball. Whoever has left is replaced, by the computer if nobody else is there
+  // whoever came in the middle of a match plays from now on
+  admit(g) {
+    for (const m of g.m.values()) m.wait = false;
+  }
+  // somebody comes while the bowler still thinks about the ball: they take over from the computer at once
+  comeIn(g) {
+    const { s, b } = g.r;
+    this.admit(g);
+    this.roles(g);
+    if (g.r.s === s && g.r.b === b) return;
+    // somebody new bats or bowls: time to look around, but coming and going does not hold up the match for ever
+    g.since = this.now;
+    g.dl = Math.min(g.open + 2 * SLOW, this.now + (g.r.b ? SLOW : MIN[g.mode] + 1200));
+  }
+  // the next ball
   ready(g, over) {
+    this.admit(g);
+    this.roles(g, true, over);
+    g.ph = 'ready';
+    g.since = g.open = this.now;
+    g.dl = this.now + (g.bowler ? SLOW : MIN[g.mode] + 1200);
+    g.on = { bat: null, bowl: null };
+    g.guess = new Map();
+    g.b = null;
+    const left = g.overs * 6 - g.I[g.inn].b;
+    if (g.mode === 'special' && g.I[g.inn].b) for (const k of ['bat', 'bowl']) this.tryPower(g, k, left);
+    this.news(g);
+  }
+  // who does what. Whoever has left is replaced, by the computer if nobody else is there
+  roles(g, turn, over) {
     const I = g.I[g.inn],
       bats = this.live(g, I.bat).map((m) => m.n),
       field = this.live(g, 1 - I.bat).map((m) => m.n),
@@ -374,7 +404,7 @@ export class Cricket {
     for (const n of bats) if (!g.q.includes(n) && !g.bat.includes(n)) g.q.push(n);
     g.bat = g.bat.map((n) => (bats.includes(n) ? n : g.q.shift() || 0));
     // your turn is over after some balls, if somebody is waiting for theirs
-    if (g.stint[g.bat[0]] >= STINT && g.q.length) {
+    if (turn && g.stint[g.bat[0]] >= STINT && g.q.length) {
       g.stint[g.bat[0]] = 0;
       g.q.push(g.bat[0]);
       g.bat[0] = g.q.shift();
@@ -388,14 +418,6 @@ export class Cricket {
       keeper = field.length > 1 ? field[(i + 1) % field.length] : 0,
       out = field.filter((n) => n !== g.bowler && n !== keeper);
     g.r = { s: g.bat[0], o: g.bat[1], b: g.bowler, w: keeper, out, np: Math.max(0, G.men - 2 - out.length), q: g.q };
-    g.ph = 'ready';
-    g.since = this.now;
-    g.dl = this.now + (g.bowler ? SLOW : MIN[g.mode] + 1200);
-    g.on = { bat: null, bowl: null };
-    g.guess = new Map();
-    g.b = null;
-    if (g.mode === 'special' && I.b) for (const k of ['bat', 'bowl']) this.tryPower(g, k, g.overs * 6 - I.b);
-    this.news(g);
   }
   // a team that is all computer uses its powers too, spread over the balls that are left but rather early: it may be out soon
   tryPower(g, k, balls) {
@@ -414,11 +436,12 @@ export class Cricket {
   waiting(g, now) {
     if (now < g.dl) return;
     const r = () => this.w.random(),
-      st = g.m.get(g.r.b)?.style || Object.keys(STYLES)[this.rnd(3)];
-    this.bowl(g, { st, L: 2.5 + r() * 4.5, v: (r() + r() - 1) * 0.6, turn: this.rnd(3) - 1, pace: r() });
+      m = g.m.get(g.r.b),
+      st = m?.style || Object.keys(STYLES)[this.rnd(3)];
+    this.bowl(g, { st, round: m?.round, L: 2.5 + r() * 4.5, v: (r() + r() - 1) * 0.6, turn: this.rnd(3) - 1, pace: r() });
   }
   bowl(g, d) {
-    d = { st: d.st, L: r3(d.L), v: r3(d.v), turn: d.turn, pace: r3(d.pace) };
+    d = { st: d.st, round: d.round ? 1 : 0, L: r3(d.L), v: r3(d.v), turn: d.turn, pace: r3(d.pace) };
     const P = delivery(d, g.on),
       b = (g.b = {
         d,
@@ -485,8 +508,8 @@ export class Cricket {
     const b = g.b,
       G = GROUNDS[g.ground];
     const alone = !g.m.get(g.r.s)?.p;
-    // told ahead of time, like the shot of a person: the pages are LAG behind and have it when they need it
-    if (alone && !b.bat && !b.past && T + LAG >= b.bot.t) this.swing(g, b, b.bot);
+    // told ahead of time, like the shot of a person: the pages are LAG behind, and a slow line needs a bit more
+    if (alone && !b.bat && !b.past && T + LAG + 0.3 >= b.bot.t) this.swing(g, b, b.bot);
     if (!b.hit && !b.past && T > b.D.tS + GRACE) {
       if (b.D.bowled) return this.dead(g, T, { why: 'bowled', out: g.r.s || NPC.bat, by: g.r.b });
       b.past = true;
@@ -904,7 +927,13 @@ const DO = {
     if (!me || g.st !== 'play' || g.ph !== 'ready' || g.r.b !== me.n || now - g.since < MIN[g.mode] - 300) return;
     const d = { st: me.style, L: num(m.L, 1.5, 9), v: num(m.v, -1.6, 1.6), turn: Math.sign(num(m.turn, -1, 1)), pace: num(m.pace, 0, 1) };
     if (Object.values(d).includes(null)) return;
-    this.bowl(g, d);
+    this.bowl(g, { ...d, round: me.round });
+  },
+  // over or round the wicket: it stays like that until you change it
+  round(p, m, now, g, me) {
+    if (!me) return;
+    me.round = m.on ? 1 : 0;
+    this.news(g);
   },
   bat(p, m, now, g, me) {
     const b = g?.b;

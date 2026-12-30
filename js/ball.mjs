@@ -109,13 +109,16 @@ export function at(P, t, o = {}) {
   return o;
 }
 
-// ---- the throw. d: {st: style, L: metres before the stumps where it lands, v: how far to the side, turn: -1, 0, 1, pace: 0..1}
+// where the ball leaves the hand: over the wicket the bowler's arm is next to the stumps, round it they run in on the other side of them
+export const hand = (round) => (round ? 0.45 : -0.35);
+// ---- the throw. d: {st: style, L: metres before the stumps where it lands, v: how far to the side, turn: -1, 0, 1, pace: 0..1,
+// round: 1 for round the wicket}
 // on: the powers in use, {bat, bowl}
 export function delivery(d, on = {}) {
   const K = STYLES[d.st],
     speed = (K.v + K.dv * d.pace) * (on.bowl === 'fire' ? 1.45 : 1) * (on.bat === 'slow' ? 0.68 : 1),
     u0 = -C + 0.3,
-    v0 = 0.45,
+    v0 = hand(d.round),
     y0 = 2.05,
     tb = (S - d.L - u0) / speed,
     dy = (0.5 * G * tb * tb - (y0 - R)) / tb,

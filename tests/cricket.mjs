@@ -74,6 +74,7 @@ const bat = (g, o = {}) => {
 };
 // a fielder who stood there all along
 const stand = (g, f, x, z) => (f.go(x, z), g.b.from.set(f.n, [x, z]));
+const jobs = (g) => [g.r.s, g.r.o, g.r.b, g.r.w, ...g.r.out, ...g.q];
 const over = (g) => until(() => g.ph !== 'ball', 40e3);
 
 // ---- making a game, joining it, and who may do what
@@ -205,6 +206,26 @@ const over = (g) => until(() => g.ph !== 'ball', 40e3);
   over(g);
   is('six', g.I[0].r === 7 && who(g, g.r.s).last('dead').why === 'six' && g.m.get(g.r.s).r === 6);
 }
+// ---- over and round the wicket
+{
+  const { g } = two(),
+    f = who(g, g.r.b),
+    s = who(g, g.r.s);
+  bowl(g);
+  is('over the wicket to begin with', g.b.d.round === 0 && at(g.b.D, 0).v < 0);
+  over(g);
+  until(() => inPlay(g));
+  s.cr1('round', { on: 1 });
+  f.cr1('round', { on: 1 });
+  run(200);
+  is('everybody is told who bowls round it', s.last('game').M.find((m) => m[0] === f.n)[13] === 1);
+  bowl(g);
+  is('round the wicket', g.b.d.round === 1 && at(g.b.D, 0).v > 0 && f.last('bowl').d.round === 1);
+  is('and it lands on the marker all the same', Math.abs(at(g.b.D, g.b.D.tb).v - straight.v) < 0.01);
+  over(g);
+  until(() => g.ph === 'ball');
+  is('also when it is bowled for you', g.b.d.round === 1);
+}
 // ---- running
 const early = (g, f) => {
   // a soft one that nobody of the computer's gets to in a hurry
@@ -335,7 +356,7 @@ for (const [dive, out] of [
   is('the next one starts by itself', g.st === 'play' && g.I[0].bat === 1 - first && g.nr === 2);
   const d = person('d');
   d.cr1('join', { id: g.id });
-  is('during a match you wait', d.cr === g && g.m.get(d.n).wait && !W.cricket.live(g, g.m.get(d.n).team).some((m) => m.n === d.n));
+  is('while the bowler thinks you come in at once', d.cr === g && !g.m.get(d.n).wait && jobs(g).includes(d.n));
   // the line drops
   W.leave(b);
   is('the place waits', g.m.size === 4);
@@ -394,6 +415,55 @@ for (const job of ['s', 'b'])
     p.cr1('join', { id: g.id, name: 'Back' });
     is('and may come back', p.cr === g && g.T.every((T) => T.cap));
   }
+// ---- coming in the middle of a match: between two balls, never while one is on its way
+for (const pin of ['', '4321'])
+  for (const [when, team] of [
+    ['ready', 0],
+    ['ready', 1],
+    ['ball', 0],
+    ['ball', 1],
+    ['after', 1],
+  ]) {
+    fresh(4);
+    const a = person('a').cr1('make', { g: 0, name: 'Solo', ...(pin && { pin }) }),
+      g = a.cr;
+    a.cr1('set', { overs: 2 }).cr1('start');
+    if (when !== 'ready') until(() => g.ph === when);
+    const b = person('b'),
+      was = { ...g.r };
+    if (pin) {
+      b.cr1('join', { id: g.id, team, name: 'New', pin: '9999' });
+      is('not without the PIN', !b.cr && b.why() === 'pin');
+    }
+    b.cr1('join', { id: g.id, team, name: 'New', pin });
+    const m = g.m.get(b.n),
+      what = `${pin ? 'private, ' : ''}${when}, team ${team}`;
+    if (when === 'ready') is(`in at once (${what})`, !m.wait && jobs(g).includes(b.n));
+    else {
+      is(`waits for the ball (${what})`, m.wait && !jobs(g).includes(b.n) && g.r.s === was.s && g.r.b === was.b);
+      b.cr1('take', { at: 1, x: G.x, z: G.z }).cr1('run', { at: 1 });
+      until(() => g.ph === 'ready' || g.st !== 'play');
+      is(`then in (${what})`, g.st !== 'play' || (!m.wait && jobs(g).includes(b.n)));
+    }
+    is(`nobody loses their job (${what})`, g.st !== 'play' || jobs(g).includes(a.n));
+    // whoever comes to bowl has all the time for it
+    if (g.r?.b === b.n) is(`time to bowl (${what})`, g.dl - clock > 14e3);
+    is(`to the end (${what})`, until(() => g.st === 'break', 900e3) && g.I.length === 2);
+  }
+{
+  // coming and going does not hold up the match
+  const { a, g } = two();
+  for (const p of [...g.m.values()].map((m) => m.p)) if (p !== a) p.cr1('leave');
+  const t = clock;
+  until(() => {
+    if (g.ph === 'ready')
+      person('x')
+        .cr1('join', { id: g.id, team: 1 - g.m.get(a.n).team, name: 'New' })
+        .cr1('leave');
+    return g.ph !== 'ready';
+  }, 90e3);
+  is('coming and going does not stop the bowling', clock - t <= 31e3);
+}
 // ---- alone against the computer
 {
   fresh(3);
@@ -401,24 +471,22 @@ for (const job of ['s', 'b'])
     g = a.cr;
   a.cr1('set', { overs: 2 }).cr1('start');
   is('one is enough', g.st === 'play' && g.T[1].name === 'Computer XI');
-  const jobs = new Set();
+  const did = new Set();
   let ran = 0;
   until(() => {
-    if (g.r) jobs.add(a.n === g.r.s ? 'bat' : a.n === g.r.b ? 'bowl' : 'none');
+    if (g.r) did.add(a.n === g.r.s ? 'bat' : a.n === g.r.b ? 'bowl' : 'none');
     if (g.b?.run && !g.r?.s) ran++;
     return g.st === 'break';
   }, 900e3);
-  is('you bat and bowl every ball', [...jobs].sort().join() === 'bat,bowl');
+  is('you bat and bowl every ball', [...did].sort().join() === 'bat,bowl');
   is('the computer runs', ran > 0);
   is('both may lose as many', g.res && g.I[0].max === 3 && g.I[1].max === 3);
   a.cr1('start');
   const b = person('b').cr1('join', { id: g.id, name: 'Friends' });
-  is('a friend waits for the next match, with a team name', b.cr === g && g.m.get(b.n).wait && g.T[1].name === 'Friends');
+  is('a friend comes in, with a team name', b.cr === g && !g.m.get(b.n).wait && g.T[1].name === 'Friends' && jobs(g).includes(b.n));
   a.cr1('leave');
-  is('only the friend is left: no match without anybody', g.st === 'lobby' && !g.m.get(b.n).wait && g.lead === 1);
-  run(1000);
-  b.cr1('start');
-  is('who can start one', g.st === 'play' && g.T[0].name === 'Computer XI');
+  run(100);
+  is('and plays on alone', g.st === 'play' && g.lead === 1 && jobs(g).includes(b.n) && !jobs(g).includes(a.n));
   b.cr1('leave');
   run(100);
   is('the last one closes the game', !W.cricket.games.size);
@@ -534,7 +602,7 @@ for (const job of ['s', 'b'])
   const { g } = two({ overs: 2 });
   g.I[0].b = 5;
   g.I[0].over = ['1', '1', '1', '1', '1'];
-  bowl(g, { L: 5, v: 1, turn: 0, pace: 0.5 });
+  bowl(g, { L: 5, v: 0.8, turn: 0, pace: 0.5 });
   over(g);
   until(() => inPlay(g));
   bowl(g, { L: 6, v: 1.6, turn: 1, pace: 0.5 });
@@ -596,7 +664,7 @@ for (const job of ['s', 'b'])
       last = g.since;
       faced[g.r.s] = (faced[g.r.s] || 0) + 1;
       b.add(g.r.b);
-      who(g, g.r.b).cr1('bowl', { L: 5, v: 1, turn: 0, pace: 0.5 }); // outside, not wide: nobody gets out
+      who(g, g.r.b).cr1('bowl', { L: 5, v: 0.8, turn: 0, pace: 0.5 }); // outside, not wide: nobody gets out
     }
     return false;
   }, 900e3);
@@ -679,7 +747,14 @@ for (const job of ['s', 'b'])
   let wrong = 0;
   for (let i = 0; i < 600; i++) {
     const g = GROUNDS[i % 4],
-      d = { st: ['fast', 'medium', 'spin'][i % 3], L: 1.5 + random() * 7.5, v: random() * 3.2 - 1.6, turn: (i % 3) - 1, pace: random() },
+      d = {
+        st: ['fast', 'medium', 'spin'][i % 3],
+        L: 1.5 + random() * 7.5,
+        v: random() * 3.2 - 1.6,
+        turn: (i % 3) - 1,
+        pace: random(),
+        round: i & 1,
+      },
       on = [{}, { bowl: 'fire' }, { bat: 'slow' }, { bowl: 'zigzag' }][i % 4],
       D = delivery(d, on),
       u = C + 0.3,
